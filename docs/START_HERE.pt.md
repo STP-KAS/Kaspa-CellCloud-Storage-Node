@@ -1,6 +1,6 @@
 # Ligar um nó CellCloud na Testnet-10
 
-[Abrir a página Nós](https://kaspacellcloud.vercel.app/?operator-guide=1#nodes) ·
+[Abrir a página Nós](https://kaspacell.cloud/?operator-guide=1#nodes) ·
 [Versões no GitHub](https://github.com/bananaishere/kaspa-cellcloud-node/releases) ·
 [Guide in English](PUBLIC_TESTNET.md)
 

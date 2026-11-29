@@ -1,6 +1,6 @@
 # Join the public Testnet
 
-**New operator? [Open the four-step in-app guide](https://kaspacellcloud.vercel.app/?operator-guide=1#nodes).**
+**New operator? [Open the four-step in-app guide](https://kaspacell.cloud/?operator-guide=1#nodes).**
 
 [Windows installer guide](../windows/README.md) · [Portuguese walkthrough](START_HERE.pt.md)
 
@@ -67,7 +67,7 @@ guarantee. Mainnet remains disabled.
 
 ## Detailed setup
 
-The public app is **https://kaspacellcloud.vercel.app/#nodes**. Operators run their
+The public app is **https://kaspacell.cloud/#nodes**. Operators run their
 own CellCloud storage processes. The app creator's computer is not a public node.
 Mainnet uploads and payments remain disabled. Operation is voluntary; automated
 operator rewards are not implemented.
@@ -123,7 +123,7 @@ Edit `cellcloud-node.json`, keeping the generated storage paths and quotas:
   "network": "testnet-10",
   "host": "127.0.0.1",
   "port": 8080,
-  "origins": ["https://kaspacellcloud.vercel.app"],
+  "origins": ["https://kaspacell.cloud"],
   "publicUrl": "wss://YOUR-HOSTNAME/peer",
   "reverseProxyTls": true,
   "tls": null
@@ -283,10 +283,18 @@ is temporarily unavailable. Limits or feed outages are displayed separately from
 node availability. The initial directory also remains available as another contact
 source. Keep your node configuration and data backed up privately.
 
+## Move an existing node to kaspacell.cloud
+
+In the public node JSON, add `https://kaspacell.cloud` to `origins` and restart the node.
+Keep any previous origins you still use. The WSS endpoint, node ID, storage
+directory and GitHub registration stay the same. With the Windows installer
+that supports the official domain, stop and exit the old app, install the update,
+then start the public node with the same storage folder.
+
 ## Em português
 
 Instala e inicia o nó na tua máquina, configura um endereço **WSS público** com
-certificado válido e autoriza a origem `https://kaspacellcloud.vercel.app`. Na app,
+certificado válido e autoriza a origem `https://kaspacell.cloud`. Na app,
 abre **Nós → Registar o meu nó**, preenche nome, endereço e identidade pública e
 publica o formulário no GitHub. A app recolhe o registo automaticamente e verifica
 se o nó responde. Mantém o programa ligado. Não publiques o token, chaves ou backups.
@@ -325,7 +333,7 @@ node ID. Never send a seed, private key, upload token, full configuration or bac
 
 ## Guia rápido em português
 
-[Abrir o guia dentro da app](https://kaspacellcloud.vercel.app/?operator-guide=1#nodes).
+[Abrir o guia dentro da app](https://kaspacell.cloud/?operator-guide=1#nodes).
 Tem quatro passos, comandos para copiar e os resultados esperados:
 
 1. Instalar e verificar o programa.

@@ -10,7 +10,7 @@ It does not contain the React dApp, browser wallet extensions or laboratory data
 
 ## Join the public Testnet
 
-**[Start here — four-step guide in the app](https://kaspacellcloud.vercel.app/?operator-guide=1#nodes)** · **[Detailed guide and troubleshooting](docs/PUBLIC_TESTNET.md)**
+**[Start here — four-step guide in the app](https://kaspacell.cloud/?operator-guide=1#nodes)** · **[Detailed guide and troubleshooting](docs/PUBLIC_TESTNET.md)**
 
 **[Guia passo a passo em português](docs/START_HERE.pt.md)** · **[Windows installer guide](windows/README.md)** · **[Releases](https://github.com/bananaishere/kaspa-cellcloud-node/releases)**
 
