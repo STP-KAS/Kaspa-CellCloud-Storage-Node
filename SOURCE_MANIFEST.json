@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "9f17f0b2af3c009785494514b2ad714b43181c04",
+  "sourceCommit": "f5eb68b971af37a36da443a50126dcbf37431410",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -34,7 +34,7 @@
     {
       "path": "README.md",
       "bytes": 6668,
-      "sha256": "a6394d6648cccf2d65a4cc0ade476c102bd7c65652d8760b95252af36a05cd08"
+      "sha256": "af8a417c4118322a1f66a6b90bc65aa97a0b130dbc9d166430f307eb0a45a788"
     },
     {
       "path": "SECURITY.md",
@@ -58,13 +58,13 @@
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
-      "bytes": 19962,
-      "sha256": "f0459455bcd83f0c89a3e8937463c1fbcf12e603bb1e3d62fcafec9352e7ace5"
+      "bytes": 20115,
+      "sha256": "bc333a2346fdcb026ef9a8e0e516e98e972d28d9f226cf9b1392aa15df6af9b4"
     },
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11175,
-      "sha256": "8511b9b5c4efabd89d66605e3598c5f7d1d114d34018499f4fdad13de9bf25ac"
+      "sha256": "a5514a1746077ebccb900203719b4d49230da862310518a86217b652c478e22b"
     },
     {
       "path": "lab/kaspa/payment.mjs",
