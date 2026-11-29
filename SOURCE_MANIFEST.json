@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "7fa4982e8f4bf6302db16e11672fd7b916911778",
+  "sourceCommit": "986a0ea7530aa7be8b961d3af2c6b9afeb785422",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -33,8 +33,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6678,
-      "sha256": "d65a067c3b7a9adccc3fae5ce387fbf9e87118ea93b5c1139a75f6d530e67549"
+      "bytes": 6668,
+      "sha256": "a6394d6648cccf2d65a4cc0ade476c102bd7c65652d8760b95252af36a05cd08"
     },
     {
       "path": "SECURITY.md",
@@ -58,13 +58,13 @@
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
-      "bytes": 19585,
-      "sha256": "349f416fcb1461cbbe003183dc75de20894f4be8a82d00c03669a0f90e68d03b"
+      "bytes": 19962,
+      "sha256": "f0459455bcd83f0c89a3e8937463c1fbcf12e603bb1e3d62fcafec9352e7ace5"
     },
     {
       "path": "docs/START_HERE.pt.md",
-      "bytes": 11185,
-      "sha256": "4b6535868a8b61b5ab7ac6cd5ead00d1db7aa73ab6c2c1b996ab12095172d4ce"
+      "bytes": 11175,
+      "sha256": "8511b9b5c4efabd89d66605e3598c5f7d1d114d34018499f4fdad13de9bf25ac"
     },
     {
       "path": "lab/kaspa/payment.mjs",
@@ -403,8 +403,8 @@
     },
     {
       "path": "windows/NodeWindow.cs",
-      "bytes": 36934,
-      "sha256": "cc4de7bb624fac9e568b2d70e1d1f38c360bb24ba51bac047740932690a3ce61"
+      "bytes": 36924,
+      "sha256": "c437861b9f4f66bbff62bb5be9ce0919821498963fa84d84bcb59729973d1836"
     },
     {
       "path": "windows/README.md",
@@ -424,7 +424,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "be037fe0409d2ee857647c7cfa41c6cd79767b6d10a91a7d58d363654e4a12e0"
+      "sha256": "241d0ab56ba2965bba8aa2ba7009229cd3291afeab587d81b49b94ccaa0b8a3e"
     },
     {
       "path": "windows/mail.mjs",
@@ -433,8 +433,8 @@
     },
     {
       "path": "windows/operator.mjs",
-      "bytes": 6510,
-      "sha256": "3d18956dc7df817ca8f0693a26f81bbdd5204698826e526a73b7c48db165b2ab"
+      "bytes": 6686,
+      "sha256": "ef3ef7c868616f8ad0535887e654ea898094a0781893fdbce96ee89ba989e8e3"
     },
     {
       "path": "windows/smoke.mjs",
