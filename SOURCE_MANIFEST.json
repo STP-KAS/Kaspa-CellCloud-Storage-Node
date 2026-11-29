@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "986a0ea7530aa7be8b961d3af2c6b9afeb785422",
+  "sourceCommit": "9f17f0b2af3c009785494514b2ad714b43181c04",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -424,7 +424,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "241d0ab56ba2965bba8aa2ba7009229cd3291afeab587d81b49b94ccaa0b8a3e"
+      "sha256": "0d485d08607e788d4c0665ffb4844751c82ae26f089fcdc67d3e4f8bfa36ee19"
     },
     {
       "path": "windows/mail.mjs",
@@ -433,13 +433,13 @@
     },
     {
       "path": "windows/operator.mjs",
-      "bytes": 6686,
-      "sha256": "ef3ef7c868616f8ad0535887e654ea898094a0781893fdbce96ee89ba989e8e3"
+      "bytes": 6865,
+      "sha256": "6258b111fc520b2a854c76d1b0f724b09570bab880beb8edc37999003d463f68"
     },
     {
       "path": "windows/smoke.mjs",
-      "bytes": 6634,
-      "sha256": "de342e2a1810113b5999c4a9e531408f11d6c0627dcc261154ccd8c054519c78"
+      "bytes": 6715,
+      "sha256": "e6d1da5463cdcd6a70f036062165586d852cf755b3e3fc75d35332bfa1058ca9"
     }
   ]
 }
