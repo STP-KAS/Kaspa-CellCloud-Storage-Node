@@ -17,6 +17,7 @@ const publicOrigins=[
  'https://kaspacellcloud.ramalholab.workers.dev',
  'https://kaspacellcloud.vercel.app',
 ];
+const publicViewerOrigins=['https://{site}.kaspacell.cloud'];
 const input=createInterface({input:process.stdin,crlfDelay:Infinity});
 let inputClosed=false;
 let closeMail=async()=>{};
@@ -35,7 +36,7 @@ const mail=['prepare','start','diagnose','check-mail'].includes(command)?mailSet
 const configFile=path.join(state,'node.json');
 const local={...operatorTemplate(),port,quotaBytes:quotaGiB*1024**3,data:path.join(state,'storage'),logFile:path.join(state,'logs','node.log'),
  publicUrl:url,reverseProxyTls:isPublic,publicUploads:{enabled:isPublic&&uploads===true}};
-if(isPublic){local.origins=publicOrigins;local.viewerOrigins=[];}
+if(isPublic){local.origins=publicOrigins;local.viewerOrigins=publicViewerOrigins;}
 const config=validateOperatorConfig(local,{directory:state});
 const readSettings=()=>fs.readFile(configFile,'utf8').then(JSON.parse,error=>{if(error.code!=='ENOENT')throw error;return null;});
 async function writeSettings(settings){
@@ -51,7 +52,10 @@ if(command==='prepare'){
  local.expectedNodeId=existing?.expectedNodeId??null;
  local.peers=existing?.peers??[];
  local.rpcUrl=existing?.rpcUrl??'';
- if(isPublic&&existing) local.origins=[...new Set([...publicOrigins,...existing.origins])];
+ if(isPublic&&existing){
+  local.origins=[...new Set([...publicOrigins,...existing.origins])];
+  local.viewerOrigins=[...new Set([...publicViewerOrigins,...(existing.viewerOrigins??[])])];
+ }
  await writeSettings(local);
  if(isPublic){
   const routes=mail?`\thandle /kasmail/v1/* {\n\t\treverse_proxy 127.0.0.1:${mail.port}\n\t}\n\thandle {\n\t\treverse_proxy 127.0.0.1:${port}\n\t}`:`\treverse_proxy 127.0.0.1:${port}`;

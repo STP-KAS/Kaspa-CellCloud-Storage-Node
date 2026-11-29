@@ -76,6 +76,7 @@ const result=await request('prepare',publicSetup);
 const publicConfig=JSON.parse(await fs.readFile(result.configFile,'utf8'));
 assert.equal(publicConfig.expectedNodeId,null);
 assert.deepEqual(publicConfig.peers,[]);
+assert.deepEqual(publicConfig.viewerOrigins,['https://{site}.kaspacell.cloud']);
 assert.equal(publicConfig.publicUrl,'wss://node.example.com/peer');
 assert.equal(publicConfig.quotaBytes,3*1024**3);
 assert.match(await fs.readFile(path.join(result.state,'Caddyfile'),'utf8'),/reverse_proxy 127\.0\.0\.1:/);
