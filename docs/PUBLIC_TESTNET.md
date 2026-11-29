@@ -124,6 +124,7 @@ Edit `cellcloud-node.json`, keeping the generated storage paths and quotas:
   "host": "127.0.0.1",
   "port": 8080,
   "origins": ["https://kaspacell.cloud"],
+  "viewerOrigins": ["https://{site}.kaspacell.cloud"],
   "publicUrl": "wss://YOUR-HOSTNAME/peer",
   "reverseProxyTls": true,
   "tls": null
@@ -285,11 +286,13 @@ source. Keep your node configuration and data backed up privately.
 
 ## Move an existing node to kaspacell.cloud
 
-In the public node JSON, add `https://kaspacell.cloud` to `origins` and restart the node.
-Keep any previous origins you still use. The WSS endpoint, node ID, storage
-directory and GitHub registration stay the same. With the Windows installer
-that supports the official domain, stop and exit the old app, install the update,
-then start the public node with the same storage folder.
+In the public node JSON, add `https://kaspacell.cloud` to `origins` and
+`https://{site}.kaspacell.cloud` to `viewerOrigins`, then restart the node.
+The viewer template grants read-only access to published sites. Keep any previous
+origins you still use. The WSS endpoint, node ID, storage directory and GitHub
+registration stay the same. With the Windows installer, stop and exit the old
+app, install `windows-testnet.17`, then start the public node with the same storage
+folder.
 
 ## Em português
 
