@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "cd3b5d46bda0b60786b1a272501c819a36cbe1ad",
+  "sourceCommit": "ca917abfc5ff78ddb483465ce371509b30870bc8",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -254,7 +254,7 @@
     {
       "path": "scripts/mail-directory.mjs",
       "bytes": 3458,
-      "sha256": "9ae1df38bf3da270c49443019ba19b8ce9e12515c5ab08f52ae79f10f1b53375"
+      "sha256": "5b91053fc98e90379a1257c630f0ddac8799a0681f4e7a76e7f7b52cfdca4605"
     },
     {
       "path": "scripts/mail-operator-registry.mjs",
