@@ -6,6 +6,8 @@ on:
   push:
     branches:
       - main
+  issues:
+    types: [opened, edited, reopened, closed]
 
 concurrency: mail-directory
 
