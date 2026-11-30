@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "8d39f6c2487f6d01ea4f58e08aaa56c84d012563",
+  "sourceCommit": "f734d7fba39761928eaae5ce8a87bf39b21d33bd",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -20,6 +20,11 @@
       "path": ".github/workflows/check.yml",
       "bytes": 521,
       "sha256": "37ca523e17938503508113ef5f5051bfe632cfe3bf5472fad69ab5ab48230206"
+    },
+    {
+      "path": ".github/workflows/mail-directory.yml",
+      "bytes": 1598,
+      "sha256": "fe31ee1599c1ccbc73182f0cc9e21a07856dc0e8af5a59340a854266bd5738de"
     },
     {
       "path": ".gitignore",
@@ -247,6 +252,16 @@
       "sha256": "d823d9120c2bf8a5ca42f88fe03b73ddabd4c989c1c63ce539923d25ca456c23"
     },
     {
+      "path": "scripts/mail-directory.mjs",
+      "bytes": 4341,
+      "sha256": "729dfa544189261d0fe2be504d0ae533714d781bfc9c1f13444ef6969c3de4f8"
+    },
+    {
+      "path": "scripts/mail-operator-registry.mjs",
+      "bytes": 7226,
+      "sha256": "4960eb0be8f8e0d910baf3c25c1210cbb524c1edddfbabf39e6ee69a107b8444"
+    },
+    {
       "path": "scripts/peer-backup.mjs",
       "bytes": 687,
       "sha256": "ed696b99e1ba07c38d8a45d32733987760ae8fd2ebd43d3e08fc3b246b6bdac1"
@@ -255,6 +270,11 @@
       "path": "scripts/prepare-peer-config.mjs",
       "bytes": 1039,
       "sha256": "2b163118146ab48bb681481c5e5f304920f505759f562391d8d57b4de0e644bd"
+    },
+    {
+      "path": "scripts/update-mail-directory.mjs",
+      "bytes": 698,
+      "sha256": "33734376ccef62f8d4d2a65a6dd4af1be0c00504fd2860fdd0d54f8284fdf58d"
     },
     {
       "path": "scripts/verify-release.mjs",
