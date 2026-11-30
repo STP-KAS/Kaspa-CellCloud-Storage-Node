@@ -1,0 +1,39 @@
+name: Refresh public mail directory
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+
+concurrency: mail-directory
+
+jobs:
+  refresh:
+    if: github.repository == 'bananaishere/kaspa-cellcloud-node'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node scripts/update-mail-directory.mjs "$RUNNER_TEMP/mail-directory.json"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Save verified directory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/contents/mail-directory.json"
+          previous=$(gh api "$endpoint?ref=mail-directory" --jq .sha 2>"$RUNNER_TEMP/registry-error") || {
+            grep -q 'HTTP 404' "$RUNNER_TEMP/registry-error" || (cat "$RUNNER_TEMP/registry-error"; exit 1)
+            gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/mail-directory" >/dev/null
+          }
+          args=(-f branch=mail-directory -f 'message=Refresh mail operator directory' -f "content=$(base64 -w0 "$RUNNER_TEMP/mail-directory.json")")
+          if [ -n "$previous" ]; then args+=(-f "sha=$previous"); fi
+          gh api --method PUT "$endpoint" "${args[@]}" --jq .content.path
