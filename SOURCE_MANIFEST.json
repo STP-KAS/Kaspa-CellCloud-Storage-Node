@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "f734d7fba39761928eaae5ce8a87bf39b21d33bd",
+  "sourceCommit": "37f28d131992ab458b0276e2df551e5f7830e788",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -13,8 +13,8 @@
     },
     {
       "path": ".github/ISSUE_TEMPLATE/testnet-node.yml",
-      "bytes": 1597,
-      "sha256": "08a2ab6babf95a89d678a6691f8c948f63862b460508034472c6794366932b83"
+      "bytes": 1605,
+      "sha256": "331c0f29f97a3580656c728a15e9feb3d558527ba6f948ca6db826256e68e2d9"
     },
     {
       "path": ".github/workflows/check.yml",
@@ -23,8 +23,8 @@
     },
     {
       "path": ".github/workflows/mail-directory.yml",
-      "bytes": 1598,
-      "sha256": "fe31ee1599c1ccbc73182f0cc9e21a07856dc0e8af5a59340a854266bd5738de"
+      "bytes": 1606,
+      "sha256": "ea55cbaa39bdc79e25ae65b9777d30c3565cb450f069019db0bbc460c9b805d9"
     },
     {
       "path": ".gitignore",
@@ -38,8 +38,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6668,
-      "sha256": "c7f0fba9e67ad64255c0a3cb52978828ba21f18e9a5658474729914dbf86eb6a"
+      "bytes": 6716,
+      "sha256": "a8c72d0cd0c215481f7b8809a13f3098bed1036f141375c7c1f8c0d54926862a"
     },
     {
       "path": "SECURITY.md",
@@ -53,23 +53,23 @@
     },
     {
       "path": "docs/NODE_REPOSITORY.md",
-      "bytes": 3658,
-      "sha256": "b84dd43dea93fa46ff1100744638059754efbb235f76df97861cda890043b701"
+      "bytes": 3690,
+      "sha256": "acdb5b70a254f5a782a24b77f0b12c0d876155146cabb37e3613a3c5a6d2fd3b"
     },
     {
       "path": "docs/OPERATOR_NODE.md",
-      "bytes": 8015,
-      "sha256": "e449e74e66b5815f41a21c9cf0a57b5ba20e53d9752af239a652f1d11190574f"
+      "bytes": 8031,
+      "sha256": "9cd03d5282a143aa9de66f3db2fdccc846066ea468f2c3d35eaa2de64663a7bb"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
-      "bytes": 20115,
-      "sha256": "05a5c0613a415d8c94a5979df7427eb928fa24ddbdb200e6d7c182490cc8d5c1"
+      "bytes": 20139,
+      "sha256": "638cc49a27ece22f31a680e036022c0c82297cbff700b946fd9d1f80c60154f1"
     },
     {
       "path": "docs/START_HERE.pt.md",
-      "bytes": 11175,
-      "sha256": "bf6736dbadcac301c936bf95e17ce84b80a6375a9047307d0b945b4137b38cf8"
+      "bytes": 11215,
+      "sha256": "c0efdac5c58b5fd2a7475dabe23c26a852ba17a3f89c2fe989225d5a1a131545"
     },
     {
       "path": "lab/kaspa/payment.mjs",
@@ -113,8 +113,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 1038,
-      "sha256": "b4862bdb88ca89347373900eefedb3963ba4bae689345fc74fe577ee1548564d"
+      "bytes": 1046,
+      "sha256": "71e8cebf4f778a90ab931dee24a8701aeaf39a53064aa423c1ded89a5d05e489"
     },
     {
       "path": "peer/backup.mjs",
@@ -258,8 +258,8 @@
     },
     {
       "path": "scripts/mail-operator-registry.mjs",
-      "bytes": 7226,
-      "sha256": "4960eb0be8f8e0d910baf3c25c1210cbb524c1edddfbabf39e6ee69a107b8444"
+      "bytes": 7234,
+      "sha256": "eb7e99b46b6f733e1babfd6e662bf9a2ab37854586aff692dd82e55869ec130f"
     },
     {
       "path": "scripts/peer-backup.mjs",
@@ -423,8 +423,8 @@
     },
     {
       "path": "windows/NodeWindow.cs",
-      "bytes": 36924,
-      "sha256": "c437861b9f4f66bbff62bb5be9ce0919821498963fa84d84bcb59729973d1836"
+      "bytes": 36932,
+      "sha256": "64c0289a71f18f2462ceb68c69c90a54cdb601a544ea0bcae5fd67fd96e40239"
     },
     {
       "path": "windows/README.md",
@@ -438,8 +438,8 @@
     },
     {
       "path": "windows/build.ps1",
-      "bytes": 3937,
-      "sha256": "72e422dccb8c53fd52d79a7ecfb833a6efb54e51389e12d1212d5ea49e59e146"
+      "bytes": 3945,
+      "sha256": "1a979cc9a4e8ca2e8d7785b5e30bfdc2e7bce5f32d221ecfb8441fa9fe155398"
     },
     {
       "path": "windows/installer.iss",
