@@ -27,7 +27,7 @@ static class Program {
 
 sealed class NodeWindow : Form {
     const string Guide = "https://kaspacell.cloud/?operator-guide=1#nodes";
-    const string Repository = "https://github.com/bananaishere/kaspa-cellcloud-node";
+    const string Repository = "https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node";
     static readonly Color Canvas = Color.FromArgb(208, 222, 218), Ink = Color.FromArgb(20, 43, 41);
     static readonly Color Surface = Color.FromArgb(231, 239, 236), GuideSurface = Color.FromArgb(218, 232, 227);
     static readonly Color Input = Color.FromArgb(246, 250, 248), ButtonSurface = Color.FromArgb(224, 235, 231);

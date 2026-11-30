@@ -3,7 +3,7 @@
 ## Duas peças
 
 - `kaspacellcloud`: dApp React, carteira, viewer e experiência do utilizador.
-- `kaspa-cellcloud-node`: daemon Node.js instalado pelo operador, armazenamento,
+- `Kaspa-CellCloud-Storage-Node`: daemon Node.js instalado pelo operador, armazenamento,
   verificação dos pagamentos/autoria, replicação e ferramentas de diagnóstico.
 
 O nó não contém React, dados reais, tokens ou identidades do laboratório. Não é
@@ -16,7 +16,7 @@ Mainnet continua desativada para uploads/pagamentos nos dois projetos.
 Na raiz da dApp, depois de fazer commit de qualquer alteração ao motor:
 
 ```sh
-node scripts/export-node.mjs ../kaspa-cellcloud-node
+node scripts/export-node.mjs ../Kaspa-CellCloud-Storage-Node
 ```
 
 O destino tem de ser uma pasta separada e inexistente. Não sobrescreve um
@@ -48,7 +48,7 @@ mútua por identidade. Acesso remoto requer transporte/origins válidos e ensaio
 
 ## Publicação e manutenção
 
-O repositório oficial é [bananaishere/kaspa-cellcloud-node](https://github.com/bananaishere/kaspa-cellcloud-node),
+O repositório oficial é [bananaishere/Kaspa-CellCloud-Storage-Node](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node),
 criado publicamente pelo utilizador. A primeira versão tem o identificador
 `v0.2.0-testnet.1`, com avisos de Testnet-10 e Mainnet bloqueada. O link de
 instalação foi acrescentado ao componente Nós da dApp; só aparece na Vercel

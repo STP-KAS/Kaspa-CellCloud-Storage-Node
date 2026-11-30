@@ -1,7 +1,7 @@
 # Ligar um nó CellCloud na Testnet-10
 
 [Abrir a página Nós](https://kaspacell.cloud/?operator-guide=1#nodes) ·
-[Versões no GitHub](https://github.com/bananaishere/kaspa-cellcloud-node/releases) ·
+[Versões no GitHub](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases) ·
 [Guide in English](PUBLIC_TESTNET.md)
 
 ## Escolher o tipo de nó
@@ -13,7 +13,7 @@
   padrão usa loopback e dispensa domínio, portas públicas e registo. A
   localização do nó por si só não cifra ficheiros.
 
-No Windows x64, usa o [instalador da Testnet-10](https://github.com/bananaishere/kaspa-cellcloud-node/releases/download/windows-testnet.18/CellCloud-Node-Testnet-0.2.0-testnet.18-Windows-x64.exe).
+No Windows x64, usa o [instalador da Testnet-10](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/windows-testnet.18/CellCloud-Node-Testnet-0.2.0-testnet.18-Windows-x64.exe).
 
 Para atualizar, fecha o programa e instala a nova versão sobre a anterior. Volta a usar a mesma pasta de dados e a mesma configuração para preservar a identidade pública. Com a opção **Aceitar uploads da comunidade por carteira**, o nó atualizado pode receber células de deploys repartidos. A CellCloud coordena esses envios quando encontra pelo menos dois nós compatíveis.
 Inclui Node.js e Caddy. Se preferires não usar o instalador, o percurso
@@ -90,15 +90,15 @@ pnpm --version
 Descarrega o código e instala as dependências bloqueadas do projeto:
 
 ```sh
-git clone https://github.com/bananaishere/kaspa-cellcloud-node.git
-cd kaspa-cellcloud-node
+git clone https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node.git
+cd Kaspa-CellCloud-Storage-Node
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm verify
 ```
 
 Usa um pacote que passe a verificação. Se aparecer `RELEASE_CONTENT_MISMATCH`,
 confirma que estás a usar os ficheiros da mesma versão e comunica o erro.
-Mantém o terminal na pasta `kaspa-cellcloud-node` para os passos seguintes.
+Mantém o terminal na pasta `Kaspa-CellCloud-Storage-Node` para os passos seguintes.
 
 [Git](https://git-scm.com/downloads) · [Node.js](https://nodejs.org/en/download) · [Caddy](https://caddyserver.com/docs/install)
 

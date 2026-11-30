@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Read [Join the public Testnet](https://github.com/bananaishere/kaspa-cellcloud-node/blob/main/docs/PUBLIC_TESTNET.md) first.
+        Read [Join the public Testnet](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/blob/main/docs/PUBLIC_TESTNET.md) first.
         Keep the `[Testnet node]` title prefix and add your node name after it. For example: `[Testnet node] Blockzero`.
         Submit the issue and keep it open for discovery. The form puts your profile in a JSON code block.
         Share only the five public profile fields. Never include keys, seeds, tokens or backups.

@@ -27,7 +27,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'operator.mjs'),(Join-Path $PSSc
 
 if (!$MailKit) {
     $MailKit = Join-Path $build 'kasmail-operator-0.1.0.zip'
-    Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/bananaishere/kaspa-cellcloud-node/releases/download/kasmail-operator-v0.1.0/kasmail-operator-0.1.0.zip' -OutFile $MailKit
+    Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/kasmail-operator-v0.1.0/kasmail-operator-0.1.0.zip' -OutFile $MailKit
 }
 $mailHash = '398f76207a82c62d081653ad0ed08e76501c0421d7458a9e0ade2b709d6d7bf9'
 if ((Get-FileHash -LiteralPath $MailKit).Hash -ne $mailHash) { throw 'The k@sMail kit does not match the reviewed Testnet package.' }

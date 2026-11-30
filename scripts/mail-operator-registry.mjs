@@ -5,7 +5,7 @@ import { BlockList } from 'node:net';
 import { peerUrl } from '../protocol/wire.js';
 
 export const currentMailOrigin = 'https://kasmail.ramalholab.workers.dev';
-const registry = 'https://api.github.com/repos/bananaishere/kaspa-cellcloud-node/issues?state=open&per_page=100&sort=updated&direction=desc';
+const registry = 'https://api.github.com/repos/bananaishere/Kaspa-CellCloud-Storage-Node/issues?state=open&per_page=100&sort=updated&direction=desc';
 const privateAddresses = new BlockList();
 for (const [base, bits] of [
   ['0.0.0.0',8],['10.0.0.0',8],['100.64.0.0',10],['127.0.0.0',8],['169.254.0.0',16],

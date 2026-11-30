@@ -1,6 +1,6 @@
 # Operar um peer CellCloud
 
-O pacote autónomo está em [kaspa-cellcloud-node](https://github.com/bananaishere/kaspa-cellcloud-node),
+O pacote autónomo está em [Kaspa-CellCloud-Storage-Node](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node),
 com primeira versão experimental `v0.2.0-testnet.1`. A preparação é descrita em
 [NODE_REPOSITORY.md](NODE_REPOSITORY.md). Os comandos abaixo continuam compatíveis com o código partilhado;
 no pacote autónomo também existe a CLI `node bin/cellcloud-node.mjs`.

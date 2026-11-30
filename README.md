@@ -1,4 +1,4 @@
-# Kaspa CellCloud Node
+# Kaspa CellCloud Storage Node
 
 **EXPERIMENTAL · TESTNET-10 ONLY · MAINNET PAYMENTS DISABLED**
 
@@ -12,10 +12,10 @@ It does not contain the React dApp, browser wallet extensions or laboratory data
 
 **[Start here — four-step guide in the app](https://kaspacell.cloud/?operator-guide=1#nodes)** · **[Detailed guide and troubleshooting](docs/PUBLIC_TESTNET.md)**
 
-**[Guia passo a passo em português](docs/START_HERE.pt.md)** · **[Windows installer guide](windows/README.md)** · **[Releases](https://github.com/bananaishere/kaspa-cellcloud-node/releases)**
+**[Guia passo a passo em português](docs/START_HERE.pt.md)** · **[Windows installer guide](windows/README.md)** · **[Releases](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases)**
 
-**[Download the Windows x64 test installer](https://github.com/bananaishere/kaspa-cellcloud-node/releases/download/windows-testnet.18/CellCloud-Node-Testnet-0.2.0-testnet.18-Windows-x64.exe)** ·
-[Release notes and SHA-256](https://github.com/bananaishere/kaspa-cellcloud-node/releases/tag/windows-testnet.18)
+**[Download the Windows x64 test installer](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/windows-testnet.18/CellCloud-Node-Testnet-0.2.0-testnet.18-Windows-x64.exe)** ·
+[Release notes and SHA-256](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/tag/windows-testnet.18)
 
 Run the node on your own machine. For a public node, configure a reachable WSS endpoint and register its profile once through the app or this repository's issue form. For private use, connect through the local app. The app
 automatically collects registrations and checks which nodes are active. You do not
@@ -33,8 +33,8 @@ Never publish your private upload token.
 Requirements: Node.js **24.x**, and the pnpm version in `package.json`.
 
 ```sh
-git clone https://github.com/bananaishere/kaspa-cellcloud-node.git
-cd kaspa-cellcloud-node
+git clone https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node.git
+cd Kaspa-CellCloud-Storage-Node
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm verify
 node bin/cellcloud-node.mjs init --out cellcloud-node.json

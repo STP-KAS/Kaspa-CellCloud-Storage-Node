@@ -80,8 +80,8 @@ operator rewards are not implemented.
 Install Node.js 24 and pnpm at the version in `package.json`, then:
 
 ```sh
-git clone https://github.com/bananaishere/kaspa-cellcloud-node.git
-cd kaspa-cellcloud-node
+git clone https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node.git
+cd Kaspa-CellCloud-Storage-Node
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm verify
 node bin/cellcloud-node.mjs init --out cellcloud-node.json
@@ -357,7 +357,7 @@ The operator enables this once; users do not need the operator's private token.
 
 1. Stop your node normally (Ctrl+C in its terminal, or stop its existing service).
    Leave your data folder, identity, configuration and HTTPS proxy intact.
-2. In your existing `kaspa-cellcloud-node` repository, run:
+2. In your existing `Kaspa-CellCloud-Storage-Node` repository, run:
 
    ```sh
    git pull --ff-only

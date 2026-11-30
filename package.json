@@ -1,5 +1,5 @@
 {
-  "name": "kaspa-cellcloud-node",
+  "name": "kaspa-cellcloud-storage-node",
   "version": "0.2.0-testnet.5",
   "private": true,
   "type": "module",

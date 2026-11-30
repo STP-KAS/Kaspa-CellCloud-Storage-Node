@@ -8,7 +8,7 @@ concurrency: mail-directory
 
 jobs:
   refresh:
-    if: github.repository == 'bananaishere/kaspa-cellcloud-node'
+    if: github.repository == 'bananaishere/Kaspa-CellCloud-Storage-Node'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
