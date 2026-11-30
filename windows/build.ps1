@@ -13,7 +13,7 @@ $payload = (New-Item -ItemType Directory (Join-Path $build 'payload') -Force).Fu
 $app = (New-Item -ItemType Directory (Join-Path $payload 'app')).FullName
 $runtime = (New-Item -ItemType Directory (Join-Path $payload 'runtime')).FullName
 
-$nodeInfo = & $NodeExe -p 'process.platform + " " + process.arch + " " + process.versions.node.split(".")[0]'
+$nodeInfo = "$(& $NodeExe -p 'process.platform') $(& $NodeExe -p 'process.arch') $(& $NodeExe -p 'process.versions.node.split(String.fromCharCode(46))[0]')"
 if ($nodeInfo -ne 'win32 x64 24') { throw 'Use Node.js 24 for Windows x64.' }
 Copy-Item -LiteralPath $NodeExe -Destination (Join-Path $runtime 'node.exe')
 Copy-Item -LiteralPath $CaddyExe -Destination (Join-Path $runtime 'caddy.exe')
