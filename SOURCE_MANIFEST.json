@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "43c200aca40637ebe738a1be7709aa8b454e5f12",
+  "sourceCommit": "cd3b5d46bda0b60786b1a272501c819a36cbe1ad",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -23,8 +23,8 @@
     },
     {
       "path": ".github/workflows/mail-directory.yml",
-      "bytes": 1641,
-      "sha256": "0b2a2baff6f161d380731cb5af446897316131c83bee57f5ed76aaa4504363d0"
+      "bytes": 1697,
+      "sha256": "441946d1417aa87189098413cfdc6512a767cbd4637badcfeacaf9260a4d0fdb"
     },
     {
       "path": ".gitignore",
