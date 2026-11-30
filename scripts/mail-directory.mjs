@@ -3,8 +3,8 @@ import { createMailRegistrationCache, currentMailOrigin, requestPublicHello } fr
 
 const bootstrap = [
   { name:'Banana',alias:'banana',host:'cellcloud-banana.duckdns.org',url:'https://cellcloud-banana.duckdns.org/kasmail/v1/',
-    id:'106089e229c6ac505e95312390dd873dd8622f5ae81316d8197ec8bad707bfc9',
-    publicKey:'MCowBQYDK2VwAyEAz9HFN5elc0tehd1JN/sNxewxIuJB/F8rIfzEd99IhF4=' },
+    id:'9727b18dfa344e588697f1e403290a6543fe31e14c44e48a62f8de3df9002566',
+    publicKey:'MCowBQYDK2VwAyEA/AQAQjgFgzQeV0+3pnLqKi5nTMMWUz7Advcyy5OYjVw=' },
 ];
 
 export async function checkOperator({ host, publicKey },origin,hello=requestPublicHello) {
