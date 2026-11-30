@@ -33,7 +33,7 @@ test('an outbound storage node uses two encrypted routes, binds identity and fai
    return {body,signature:Buffer.from(ed25519.sign(utf8(canonicalJson(body)),secret)).toString('hex')};
   }
  };
- const origin='https://kaspacellcloud.vercel.app';
+ const origin='https://kaspacell.cloud';
  const server=await startPeerServer({store,origins:[origin]});
  t.after(()=>server.close());
  const logs=[];

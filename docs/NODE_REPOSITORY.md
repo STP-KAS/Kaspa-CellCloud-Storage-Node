@@ -51,7 +51,7 @@ mútua por identidade. Acesso remoto requer transporte/origins válidos e ensaio
 O repositório oficial é [bananaishere/Kaspa-CellCloud-Storage-Node](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node),
 criado publicamente pelo utilizador. A primeira versão tem o identificador
 `v0.2.0-testnet.1`, com avisos de Testnet-10 e Mainnet bloqueada. O link de
-instalação foi acrescentado ao componente Nós da dApp; só aparece na Vercel
+instalação foi acrescentado ao componente Nós da dApp; só aparece na Cloudflare
 depois da atualização do frontend.
 
 O pacote usa `private:true` para evitar npm publish acidental; isso não torna

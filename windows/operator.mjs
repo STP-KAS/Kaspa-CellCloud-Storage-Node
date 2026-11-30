@@ -14,8 +14,6 @@ import {mailSettings,startMail,checkMail} from './mail.mjs';
 
 const publicOrigins=[
  'https://kaspacell.cloud',
- 'https://kaspacellcloud.ramalholab.workers.dev',
- 'https://kaspacellcloud.vercel.app',
 ];
 const publicViewerOrigins=['https://{site}.kaspacell.cloud'];
 const input=createInterface({input:process.stdin,crlfDelay:Infinity});

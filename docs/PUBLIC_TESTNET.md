@@ -243,9 +243,9 @@ automatic storage replication.
 
 ### Optional k@sMail service
 
-The mail service can run on the same machine as the file node. Download the
-[k@sMail operator kit](https://kasmail-cellcloud-nodes-bananalab360.vercel.app/kasmail-operator-testnet.zip)
-and follow its README to start the service at a public HTTPS endpoint ending in
+The mail service can run on the same machine as the file node. Open the
+[k@sMail service](https://kasmail.ramalholab.workers.dev/) and follow its
+operator instructions to start the service at a public HTTPS endpoint ending in
 `/kasmail/v1/`. Submit its separate public profile in an open GitHub issue
 titled `[Testnet mail] Your node name`, with the profile in one fenced
 `json` block. The Testnet-10 pilot currently uses the verified Kakaroto mail
@@ -426,4 +426,4 @@ Abandoned pending uploads are retained for recovery and currently require operat
 review if they fill the allowance. There is no automatic deletion of payment
 receipts. Do not expose unlimited storage or promise permanent availability.
 Mainnet payments remain disabled. The operator must activate this feature on
-their own node; updating the Vercel frontend alone cannot enable a remote node.
+their own node; updating the Cloudflare frontend alone cannot enable a remote node.

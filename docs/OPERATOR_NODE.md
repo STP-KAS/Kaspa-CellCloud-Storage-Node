@@ -88,7 +88,7 @@ de configuração. Os comandos antigos sem `--config` continuam suportados.
 | `syncIntervalMs`, `repairIntervalMs` | Intervalos da reconciliação e reparação |
 
 Para uma máquina externa, preparar uma cópia separada do JSON. Não reutilizar os
-volumes/identidades do laboratório. Definir a origem HTTPS exata da Vercel e um
+volumes/identidades do laboratório. Definir a origem HTTPS exata da Cloudflare e um
 viewer HTTPS isolado, um endpoint WSS alcançável e certificados válidos. Pode usar
 TLS direto ou `reverseProxyTls:true`; não ambos. Binds fora do loopback sem TLS
 ou proxy TLS explícito são recusados na configuração nova. Os valores configurados

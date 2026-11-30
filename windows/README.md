@@ -64,7 +64,7 @@ local port from the file node. Start and select **Check k@sMail**, then
 **Open mail registration**. The program configures `/kasmail/v1/` on the
 existing HTTPS hostname and creates a separate mail identity and data
 folder. The option serves the current k@sMail app on Cloudflare and keeps
-existing Vercel mailboxes on their original identity and storage. Both use
+existing Cloudflare mailboxes on their original identity and storage. Both use
 the same public route and local mail port. The check and registration
 buttons refer to the current k@sMail app. The pilot still needs to approve
 that profile for delivery.

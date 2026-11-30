@@ -3,7 +3,6 @@ import {randomUUID} from 'node:crypto';
 import {once} from 'node:events';
 import path from 'node:path';
 
-const legacyOrigin='https://kasmail-cellcloud-nodes-bananalab360.vercel.app';
 const cloudflareOrigin='https://kasmail.ramalholab.workers.dev';
 const prefix='/kasmail/v1/';
 const bundled=Boolean(await import('node:fs/promises').then(fs=>fs.stat(new URL('../mail-kit/server/public-mail-node.mjs',import.meta.url)).then(()=>true,error=>{if(error.code!=='ENOENT')throw error;return false;})));
@@ -12,9 +11,8 @@ export function mailSettings({isPublic,mailEnabled,mailPort,port,hostname,name},
  if(mailEnabled!==true)return null;
  if(!isPublic||!bundled)throw Error('MAIL_REQUIRES_PUBLIC_MODE_AND_OPERATOR_KIT');
  if(!Number.isInteger(mailPort)||mailPort<1024||mailPort>65535||mailPort===port)throw Error('MAIL_REQUIRES_A_SEPARATE_PORT');
- const legacy={enabled:true,network:'testnet-10',name,port:mailPort,data:path.join(state,'mail-storage'),
-  applicationOrigin:legacyOrigin,publicUrl:`https://${hostname}${prefix}`};
- return {...legacy,data:path.join(state,'mail-storage-cloudflare'),applicationOrigin:cloudflareOrigin,legacy};
+ return {enabled:true,network:'testnet-10',name,port:mailPort,data:path.join(state,'mail-storage'),
+  applicationOrigin:cloudflareOrigin,publicUrl:`https://${hostname}${prefix}`};
 }
 
 async function service(config,state){
@@ -24,11 +22,7 @@ async function service(config,state){
 
 export async function startMail(config,state){
  const {handler}=await service(config,state);
- const legacy=await service(config.legacy,state);
- const server=createServer((request,response)=>{
-  if(request.headers.origin===config.legacy.applicationOrigin)return legacy.handler(request,response);
-  return handler(request,response);
- });
+ const server=createServer(handler);
  server.requestTimeout=15000;
  server.headersTimeout=10000;
  server.listen(config.port,'127.0.0.1');

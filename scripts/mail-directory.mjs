@@ -1,14 +1,6 @@
 import { createHash, createPublicKey, randomUUID, verify } from 'node:crypto';
 import { createMailRegistrationCache, currentMailOrigin, requestPublicHello } from './mail-operator-registry.mjs';
 
-const previousOrigin = 'https://kasmail-cellcloud-nodes-bananalab360.vercel.app';
-
-// Reviewed profiles for showing compatibility with the previous frontend.
-const legacyOperators = [
-  { name: 'Kakaroto', host: 'kaspanode.duckdns.org', publicKey: 'MCowBQYDK2VwAyEA7GLdQWdC6EM2Jx9F/j5+eHU+ocgNo2Y/U8z2NjE6GY0=' },
-  { name: 'Blockzero', host: 'node.kaspacamp.org', publicKey: 'MCowBQYDK2VwAyEA5aLjvcrg0OBZY8GmKT7Lpqb5r60gWjIBjFYCyDED2XM=' },
-  { name: 'Banana', host: 'cellcloud-banana.duckdns.org', publicKey: 'MCowBQYDK2VwAyEAwy3u0Yb99/OyklD/vFV1CktLkvmB47hQcWMQKO/6ksI=' },
-];
 const bootstrap = [
   { name:'Banana',alias:'banana',host:'cellcloud-banana.duckdns.org',url:'https://cellcloud-banana.duckdns.org/kasmail/v1/',
     id:'106089e229c6ac505e95312390dd873dd8622f5ae81316d8197ec8bad707bfc9',
@@ -44,15 +36,11 @@ export function createMailStatus({load=createMailRegistrationCache(),check=check
         for(const [id,profile] of remembered)if(!eligible.has(id+'|'+profile.url))remembered.delete(id);
       }
       const current=new Map([...profiles,...remembered.values(),...seeds].map(profile=>[profile.id,profile]));
-      const [checks,previous]=await Promise.all([
-        Promise.allSettled([...current.values()].map(async profile=>({profile,verified:await check(profile,currentMailOrigin)}))),
-        Promise.allSettled(legacyOperators.map(async profile=>({profile,verified:await check(profile,previousOrigin)}))),
-      ]);
+      const checks=await Promise.allSettled([...current.values()].map(async profile=>({profile,verified:await check(profile,currentMailOrigin)})));
       const live=checks.flatMap(result=>result.status==='fulfilled'&&result.value.verified?[result.value.profile]:[]);
       const currentHosts=new Set(live.map(profile=>profile.host));
       for(const profile of live)if(remembered.size<32||remembered.has(profile.id))remembered.set(profile.id,profile);
-      const legacy=previous.flatMap(result=>result.status==='fulfilled'&&result.value.verified?[result.value.profile]:[]);
-      const verified=new Map([...legacy,...live].map(profile=>[profile.host,profile.name]));
+      const verified=new Map(live.map(profile=>[profile.host,profile.name]));
       const operators=[...new Map([...remembered.values(),...seeds].map(profile=>[profile.id,profile])).values()]
         .map(({name,id,url,publicKey,alias})=>({name,id,url,publicKey,...(alias?{alias}:{})}));
       cached={network:'testnet-10',origin:currentMailOrigin,operators,

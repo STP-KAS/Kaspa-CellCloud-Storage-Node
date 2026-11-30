@@ -248,8 +248,8 @@ distribui as células durante o deploy.
 <details>
 <summary>Instalar e registar o correio por terminal</summary>
 
-1. Descarrega o [pacote de operador de correio](https://kasmail-cellcloud-nodes-bananalab360.vercel.app/kasmail-operator-testnet.zip)
-   e segue o README para iniciar o serviço. Pode correr na mesma máquina.
+1. Abre o [serviço k@sMail](https://kasmail.ramalholab.workers.dev/) e segue as
+   instruções de operador para iniciar o serviço. Pode correr na mesma máquina.
 2. Verifica o endereço público HTTPS terminado em `/kasmail/v1/`.
 3. Submete o perfil público numa issue com o prefixo `[Testnet mail]`, num
    bloco de código `json`. Confirma depois a disponibilidade em **Nós**.
