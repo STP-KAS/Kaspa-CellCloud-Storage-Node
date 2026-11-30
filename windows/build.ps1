@@ -26,13 +26,15 @@ $helper = (New-Item -ItemType Directory (Join-Path $app 'windows')).FullName
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'operator.mjs'),(Join-Path $PSScriptRoot 'mail.mjs') -Destination $helper
 
 if (!$MailKit) {
-    $MailKit = Join-Path $build 'kasmail-operator-testnet.zip'
-    Invoke-WebRequest -UseBasicParsing -Uri 'https://kasmail-cellcloud-nodes-bananalab360.vercel.app/kasmail-operator-testnet.zip' -OutFile $MailKit
+    $MailKit = Join-Path $build 'kasmail-operator-0.1.0.zip'
+    Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/bananaishere/kaspa-cellcloud-node/releases/download/kasmail-operator-v0.1.0/kasmail-operator-0.1.0.zip' -OutFile $MailKit
 }
-$mailHash = '513d39463fa0519b891d0110f09aabb24e89a7d4a9e0efd877b00acd2bcbc835'
+$mailHash = '398f76207a82c62d081653ad0ed08e76501c0421d7458a9e0ade2b709d6d7bf9'
 if ((Get-FileHash -LiteralPath $MailKit).Hash -ne $mailHash) { throw 'The k@sMail kit does not match the reviewed Testnet package.' }
+$mailStage = Join-Path $build 'mail-kit-source'
 $mailDirectory = Join-Path $app 'mail-kit'
-Expand-Archive -LiteralPath $MailKit -DestinationPath $mailDirectory
+Expand-Archive -LiteralPath $MailKit -DestinationPath $mailStage
+Copy-Item -LiteralPath (Join-Path $mailStage 'kasmail-operator') -Destination $mailDirectory -Recurse
 & npm.cmd --prefix $mailDirectory ci --omit=dev --ignore-scripts --no-audit --no-fund
 if ($LASTEXITCODE -ne 0) { throw 'Could not install the locked k@sMail dependencies.' }
 
