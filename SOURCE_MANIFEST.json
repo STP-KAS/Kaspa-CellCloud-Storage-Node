@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "86aaafcf40d2c34d14cc8c1c3c529a4337bd2627",
+  "sourceCommit": "d0fd4a91080926cbdbbe93d787b67ccccd6ce540",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -43,13 +43,13 @@
     },
     {
       "path": "SECURITY.md",
-      "bytes": 2892,
-      "sha256": "8be66cbe0fecfd8ec5ae369f0fb917ed5b22a2e4196133d0f49dc008d1bd9279"
+      "bytes": 3140,
+      "sha256": "bb0ef33f139d773a7732f4ca53ba5bcd3a7b9d8e5228ec8d5bdb32ba85057ecb"
     },
     {
       "path": "bin/cellcloud-node.mjs",
-      "bytes": 983,
-      "sha256": "9d9aea4c465148d9c96dc5ddf9e423afdb5034de716a210f7dcb3811b6a3007b"
+      "bytes": 1077,
+      "sha256": "054bf3854242488dc1c180ca1273f377bda8ef1541a1cf49e63bf3eb1286a795"
     },
     {
       "path": "docs/NODE_REPOSITORY.md",
@@ -58,13 +58,13 @@
     },
     {
       "path": "docs/OPERATOR_NODE.md",
-      "bytes": 9268,
-      "sha256": "2eaaeeb1c8a316cb10e72f2afd94588b645d523249b0ad7a95782f3588e9b8e8"
+      "bytes": 10082,
+      "sha256": "3e4a67a95c01c670d30ba3e67ae18b3b684faa47919cfa984f1b6bc5d34a61f4"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
-      "bytes": 21291,
-      "sha256": "a3106841cbf5a5c768e74f9703b1b4fbd0d522113c0a4ed9c18dc25d18c4d2af"
+      "bytes": 21750,
+      "sha256": "9bc7206ca1c6135c79b553dff5aecd7189832a7c8808fb3648e1bb4a8c42b77e"
     },
     {
       "path": "docs/START_HERE.pt.md",
@@ -123,13 +123,13 @@
     },
     {
       "path": "peer/cli.mjs",
-      "bytes": 6446,
-      "sha256": "4b81045ba8bdf57be9908afb60b258fdd25ea65176bc2fbacc3e3f089fb2a4af"
+      "bytes": 7001,
+      "sha256": "254f4f5cbcd9f674e83db2d0f66e2b29f0285070e1a66f7c736332ebe5df6350"
     },
     {
       "path": "peer/heads.mjs",
-      "bytes": 10790,
-      "sha256": "b4210781e9af704bca51e661d84f43152580063646c768b322fb576747603e9c"
+      "bytes": 11336,
+      "sha256": "82265fa7d68ba84df8cd13a5ad37d6f793d4abebe945afb7c9479e4a6c80c773"
     },
     {
       "path": "peer/operator-config.mjs",
@@ -158,18 +158,18 @@
     },
     {
       "path": "peer/replication.mjs",
-      "bytes": 7256,
-      "sha256": "7d171323a5ae4f683e05b4e85616251fad4c5d2b94a23ccb9dcc9ba1a5ebef07"
+      "bytes": 7439,
+      "sha256": "49062d57e072e0b2b28a8796afc5766e334b059e1838c847a20543d8949282f0"
     },
     {
       "path": "peer/server.mjs",
-      "bytes": 13476,
-      "sha256": "ff68df45f2dfb4e345ef5124dac8f8e8aea22d68d1fb56d78d288044f5afd8b3"
+      "bytes": 13498,
+      "sha256": "55851fc9901d8513c31779e091c2d5ad493c195460b75691bff12916882e584a"
     },
     {
       "path": "peer/store.mjs",
-      "bytes": 20783,
-      "sha256": "d2c9db1c8ab79fb8226fba9eb4cdcf1a2cd47a9879d8b825502099ec1334a3bc"
+      "bytes": 24403,
+      "sha256": "73d2bbebbe7ff9a8a062256dfd9e1a7d5a8a02719d40b3c1e8725dd293de5255"
     },
     {
       "path": "pnpm-lock.yaml",
@@ -368,8 +368,8 @@
     },
     {
       "path": "test/upload-admission.test.mjs",
-      "bytes": 11093,
-      "sha256": "e07a4fb3e5ed8d6efe7d277f439e438cc8340ef574b6fc5234041ae3edcb18d0"
+      "bytes": 12140,
+      "sha256": "c68e174066d23896fb6d580c21a1f896e3c9d8ea9da15485dd772f290d003929"
     },
     {
       "path": "vendor/kaspa/LICENSE",
