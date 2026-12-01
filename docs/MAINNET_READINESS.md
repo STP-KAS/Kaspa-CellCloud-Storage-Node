@@ -37,6 +37,13 @@ The report has three parts:
 `ready` is always `false`. Closing a blocker is a policy and engineering decision,
 not a flag in this script.
 
+## Guard
+
+CI runs `pnpm mainnet-readiness` on every push, so a change that enables mainnet
+or removes the payment gate fails the node checks. The app also forces Testnet-10:
+a link with `network=mainnet` stays on Testnet-10 and shows a notice. A mainnet
+wallet can be inspected, but it cannot sign or publish.
+
 ## Enabling mainnet
 
 Do not change `paymentsEnabled`, the pool address or the app network until every
