@@ -27,7 +27,7 @@ The report has three parts:
 | Blocker | Status | Why |
 | --- | --- | --- |
 | Independent security audit | open | No third-party review |
-| Reproducible build | open | Hashes verify assets, not a rebuild |
+| Reproducible build | partial | Source bundle and provenance exist; the installer is not bit-for-bit reproducible |
 | Authenticode signing | open | Windows shows an unknown publisher |
 | Sybil resistance | partial | Unique addresses and a minimum balance raise cost only |
 | Escrow or distributor | partial | Public distributor and verifier, but funds stay custodial |

@@ -43,5 +43,10 @@ protocol and reproducing the build.
 
 ## Before mainnet
 
+Create and publish a source bundle and a provenance record for each release. See
+[REPRODUCIBILITY.md](REPRODUCIBILITY.md). They record the exact reviewed bytes and
+the build inputs; they do not make the installer reproducible or replace an
+independent audit.
+
 Run the audit for every release, publish the output with the release notes, and
 keep the previous audit outputs so a change in the live app can be compared.

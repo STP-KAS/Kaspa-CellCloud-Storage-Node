@@ -15,5 +15,9 @@ jobs:
       - run: npm install --global pnpm@11.25.0
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm verify
+      - run: node scripts/source-bundle.mjs create --out "$RUNNER_TEMP/source-bundle.json"
+      - run: node scripts/source-bundle.mjs verify "$RUNNER_TEMP/source-bundle.json"
+      - run: node scripts/provenance.mjs create --out "$RUNNER_TEMP/provenance.json"
+      - run: node scripts/provenance.mjs verify "$RUNNER_TEMP/provenance.json"
       - run: pnpm mainnet-readiness
       - run: pnpm test

@@ -27,7 +27,7 @@ export async function assessMainnetReadiness({root = path.resolve(import.meta.di
   }
   const blockers = [
     {id: 'independent-security-audit', status: 'open', note: 'No third-party cryptographic or security audit.'},
-    {id: 'reproducible-build', status: 'open', note: 'Byte hashes verify the asset, not a reproducible build.'},
+    {id: 'reproducible-build', status: 'partial', note: 'A source bundle and provenance record exist; the Windows installer is not bit-for-bit reproducible.'},
     {id: 'authenticode-signing', status: 'open', note: 'The Windows installer is not Authenticode-signed.'},
     {id: 'sybil-resistance', status: 'partial', note: 'Unique payout addresses and an optional minimum balance raise cost; they do not prevent Sybil.'},
     {id: 'escrow-or-distributor', status: 'partial', note: 'A public distributor and verifier exist; funds remain custodial.'},

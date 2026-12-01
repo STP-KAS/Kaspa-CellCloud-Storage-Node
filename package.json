@@ -24,6 +24,10 @@
     "distribution": "node peer/distribution.mjs",
     "round": "node peer/round.mjs",
     "mainnet-readiness": "node peer/mainnet-readiness.mjs",
+    "bundle": "node scripts/source-bundle.mjs create",
+    "bundle:verify": "node scripts/source-bundle.mjs verify",
+    "provenance": "node scripts/provenance.mjs create",
+    "provenance:verify": "node scripts/provenance.mjs verify",
     "payout": "node peer/payout.mjs",
     "test": "node --test test/*.test.mjs"
   },
