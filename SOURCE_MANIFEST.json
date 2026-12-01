@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "210d2277f469218357e94a3ab2087928d4f70488",
+  "sourceCommit": "9ebb40d463ae5c84dfa7901994372bb5cc31ca6e",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -43,8 +43,8 @@
     },
     {
       "path": "docs/DISTRIBUTION.md",
-      "bytes": 2618,
-      "sha256": "eaf17e6fdbbad0b045a71f469ec70362e3736db94ce90d1e159269a66d0700ea"
+      "bytes": 2674,
+      "sha256": "788d2369d95304192b29ac2193657fe359f9266391335960fdda9e1223bb3cb2"
     },
     {
       "path": "docs/NODE_REPOSITORY.md",
@@ -80,6 +80,11 @@
       "path": "docs/REWARDS.md",
       "bytes": 2856,
       "sha256": "7461b890e5e7f710dae6874ba1cc0799112a02f1d3684fea4fe6b1c3a105816d"
+    },
+    {
+      "path": "docs/ROUND.md",
+      "bytes": 1919,
+      "sha256": "d7ffaf20a1694b9330d7b15d42a0a00215223b5f02fe701f3855097a76d775c9"
     },
     {
       "path": "docs/START_HERE.pt.md",
@@ -133,8 +138,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 1258,
-      "sha256": "bf9f8734624809bece2983e6ed6a4feee8933a426ca0d1287ec0cccfd5629bde"
+      "bytes": 1294,
+      "sha256": "a2b2f3885f7898d08dd8d484399c091edd1df7a517efdd06575a92a745ab8eca"
     },
     {
       "path": "peer/audit.mjs",
@@ -205,6 +210,11 @@
       "path": "peer/rewards.mjs",
       "bytes": 7072,
       "sha256": "60f3678177b6a909ccf017054899f5ff8bbd8720096254186b2ce16144a8bf23"
+    },
+    {
+      "path": "peer/round.mjs",
+      "bytes": 5263,
+      "sha256": "43ac10b9d7e1d4037f42e770e4e045033d7e21e70d6de913d6c8c1afeb914b3c"
     },
     {
       "path": "peer/server.mjs",
