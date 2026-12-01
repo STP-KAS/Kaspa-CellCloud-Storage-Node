@@ -52,11 +52,10 @@ The manifest records every relative path, size and SHA-256, plus a combined
 `payloadSha256`. It excludes itself and rejects links or special files. The build
 creates and verifies it before Inno Setup runs.
 
-The payload is deterministic and independently verifiable. The installer wrapper
-around it may still differ between builds because of Inno Setup metadata. In two
-local builds the payload hash was identical (`0979c0ac…`), while the installer
-hash differed; the differing bytes were in the final embedded block, not in the
-staged payload.
+The payload is deterministic and independently verifiable. In two builds of
+`testnet.23` the payload hash was identical (`f26adc9a…`, 3 826 files), while the
+installer wrapper differed in hash and size. The differing bytes are in the final
+embedded block, not in the staged payload.
 
 ## What is still not reproducible
 
