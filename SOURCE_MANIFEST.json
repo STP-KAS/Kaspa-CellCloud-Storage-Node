@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "93143a8cced3449d31a1869b57a3d4257067cccd",
+  "sourceCommit": "cff6236295012d5ab93aec7c53431fe3bd24e708",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -18,8 +18,8 @@
     },
     {
       "path": ".github/workflows/check.yml",
-      "bytes": 521,
-      "sha256": "37ca523e17938503508113ef5f5051bfe632cfe3bf5472fad69ab5ab48230206"
+      "bytes": 557,
+      "sha256": "b1ece84e3ba16c976411be608e0bcc958c0d6f2480866dde86a651986c91f43c"
     },
     {
       "path": ".github/workflows/mail-directory.yml",
@@ -48,8 +48,8 @@
     },
     {
       "path": "docs/MAINNET_READINESS.md",
-      "bytes": 1707,
-      "sha256": "697cc9014da41b52fa7a81a969e2c15b8696703200bd5cb139387699df9492fc"
+      "bytes": 2018,
+      "sha256": "24fe455cf5ebcfe3af12c6ad9c8a200c838dfba1f69487a28784408813d02c25"
     },
     {
       "path": "docs/NODE_REPOSITORY.md",
