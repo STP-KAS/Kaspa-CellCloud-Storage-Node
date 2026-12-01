@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "d0fd4a91080926cbdbbe93d787b67ccccd6ce540",
+  "sourceCommit": "f5cb5ab03f5e3893414b8fa9e31c55d63adf8b22",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -58,13 +58,13 @@
     },
     {
       "path": "docs/OPERATOR_NODE.md",
-      "bytes": 10082,
-      "sha256": "3e4a67a95c01c670d30ba3e67ae18b3b684faa47919cfa984f1b6bc5d34a61f4"
+      "bytes": 10361,
+      "sha256": "81fc6d41d40b6d55d15f6835616cf9e81f13197d2c3d1ca89a3894d1987e6f4d"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
-      "bytes": 21750,
-      "sha256": "9bc7206ca1c6135c79b553dff5aecd7189832a7c8808fb3648e1bb4a8c42b77e"
+      "bytes": 21957,
+      "sha256": "00dd3c0dabd0c9d0c4b8f6e17e5171665891d3bd5096af85f6cb492230542e99"
     },
     {
       "path": "docs/START_HERE.pt.md",
@@ -163,8 +163,8 @@
     },
     {
       "path": "peer/server.mjs",
-      "bytes": 13498,
-      "sha256": "55851fc9901d8513c31779e091c2d5ad493c195460b75691bff12916882e584a"
+      "bytes": 14719,
+      "sha256": "5f2f634b184c5729cd48a0bdbedf256895ed6844be48bb5ea996cbb327022d10"
     },
     {
       "path": "peer/store.mjs",
@@ -368,8 +368,8 @@
     },
     {
       "path": "test/upload-admission.test.mjs",
-      "bytes": 12140,
-      "sha256": "c68e174066d23896fb6d580c21a1f896e3c9d8ea9da15485dd772f290d003929"
+      "bytes": 12311,
+      "sha256": "1fade734aad0a3a7511a2a30463b84d5c48c683d72f29dc81d98e8f2d833e392"
     },
     {
       "path": "vendor/kaspa/LICENSE",
