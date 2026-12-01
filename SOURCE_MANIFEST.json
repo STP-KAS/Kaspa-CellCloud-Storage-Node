@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "f5cb5ab03f5e3893414b8fa9e31c55d63adf8b22",
+  "sourceCommit": "a5b4fe7f3016fd068a19380d1564134eaf6098d6",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -39,7 +39,7 @@
     {
       "path": "README.md",
       "bytes": 6764,
-      "sha256": "7640af18ae4d140a3472e51677c2fe3f908cfe21cc9d771ff665cf717b0dd4dd"
+      "sha256": "74a6d534812449e39f7814dad27fb8c93e1300c0710a5ddca77881033a09df68"
     },
     {
       "path": "SECURITY.md",
@@ -58,18 +58,18 @@
     },
     {
       "path": "docs/OPERATOR_NODE.md",
-      "bytes": 10361,
-      "sha256": "81fc6d41d40b6d55d15f6835616cf9e81f13197d2c3d1ca89a3894d1987e6f4d"
+      "bytes": 10526,
+      "sha256": "d8c3da6062b1631f1af8dbab6cc809fe1eefd0486cec1d55fa056c929af7dec6"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 21957,
-      "sha256": "00dd3c0dabd0c9d0c4b8f6e17e5171665891d3bd5096af85f6cb492230542e99"
+      "sha256": "c7e1302931ae8d0c2e5245b3dfbfb95ad7c945427c436bd6da1d7c5d20151182"
     },
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11170,
-      "sha256": "bcd66fc5950bf8455ba73ed482c0b2b00dc507e93be96f2b596871284cddb0e4"
+      "sha256": "a288fc60bc09d6f7195b35e82e598e3e62d03be5b74bc896438164a363b1007b"
     },
     {
       "path": "lab/kaspa/payment.mjs",
@@ -423,13 +423,13 @@
     },
     {
       "path": "windows/NodeWindow.cs",
-      "bytes": 36932,
-      "sha256": "64c0289a71f18f2462ceb68c69c90a54cdb601a544ea0bcae5fd67fd96e40239"
+      "bytes": 41709,
+      "sha256": "2468fd82dab123ea635d7eb7f00275577dfcaa1e38f0665369991cd3f1d457ed"
     },
     {
       "path": "windows/README.md",
-      "bytes": 3714,
-      "sha256": "c9367c56f7713c98a0c0c46206e5c1d2e6124a60c66207fa0b08125d79517de3"
+      "bytes": 4261,
+      "sha256": "d29f95870633ee68a7138a23fe304b506a56980b050e0a0ecbe3361931d18c67"
     },
     {
       "path": "windows/assets/kaspa.png",
@@ -444,7 +444,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "82336881a63b4954a16b59ae45c1f48d257d8d056c62f5119871f8f58fa24273"
+      "sha256": "6315a67041e68f4bedc54051e8894a282a7bda4faa886b46b85bccd043d0a4e8"
     },
     {
       "path": "windows/mail.mjs",
@@ -453,8 +453,8 @@
     },
     {
       "path": "windows/operator.mjs",
-      "bytes": 6777,
-      "sha256": "45f4c4d3da923d467674ec8cdc68d63d61d465503d429dfc18fddcee52db89e4"
+      "bytes": 8193,
+      "sha256": "7912a232fca00632238ac90861b9fec0ecb1a19372164ccf9bd238f7a5877e38"
     },
     {
       "path": "windows/smoke.mjs",
