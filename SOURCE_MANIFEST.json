@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "9ebb40d463ae5c84dfa7901994372bb5cc31ca6e",
+  "sourceCommit": "93143a8cced3449d31a1869b57a3d4257067cccd",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -43,8 +43,13 @@
     },
     {
       "path": "docs/DISTRIBUTION.md",
-      "bytes": 2674,
-      "sha256": "788d2369d95304192b29ac2193657fe359f9266391335960fdda9e1223bb3cb2"
+      "bytes": 2877,
+      "sha256": "2a2e920930bd992a4d42c27596c1712dc69209fcb15380b8b59b9acaecebd710"
+    },
+    {
+      "path": "docs/MAINNET_READINESS.md",
+      "bytes": 1707,
+      "sha256": "697cc9014da41b52fa7a81a969e2c15b8696703200bd5cb139387699df9492fc"
     },
     {
       "path": "docs/NODE_REPOSITORY.md",
@@ -73,8 +78,8 @@
     },
     {
       "path": "docs/REWARDS_POLICY.md",
-      "bytes": 2124,
-      "sha256": "ecddc1cebf8659439e52c948ac13549698f4de914082d8f72fcf597e122546e8"
+      "bytes": 2225,
+      "sha256": "31441182bcce159cfe9d4d64c96a05c9cce82085ba200879aa7d823beb392f78"
     },
     {
       "path": "docs/REWARDS.md",
@@ -138,8 +143,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 1294,
-      "sha256": "a2b2f3885f7898d08dd8d484399c091edd1df7a517efdd06575a92a745ab8eca"
+      "bytes": 1354,
+      "sha256": "1baaef4c90aa740303055f8e10faf4c7f879eabcc56e5fa9b37f34b4037913d8"
     },
     {
       "path": "peer/audit.mjs",
@@ -158,13 +163,18 @@
     },
     {
       "path": "peer/distribution.mjs",
-      "bytes": 9080,
-      "sha256": "82449db1eb869cf9d63239d85f2ce0e6501f9acd34b17a826719e21a468d6131"
+      "bytes": 10222,
+      "sha256": "544d7e56619648f99f85cd745285d1c195e94b0556e7df074aa5fe14ff90796e"
     },
     {
       "path": "peer/heads.mjs",
       "bytes": 11336,
       "sha256": "82265fa7d68ba84df8cd13a5ad37d6f793d4abebe945afb7c9479e4a6c80c773"
+    },
+    {
+      "path": "peer/mainnet-readiness.mjs",
+      "bytes": 3221,
+      "sha256": "16ea4ee7b6270f4a9095aa97f8b9a70691db39ac43d24894dc3a4d944bf436d7"
     },
     {
       "path": "peer/operator-config.mjs",
@@ -208,8 +218,8 @@
     },
     {
       "path": "peer/rewards.mjs",
-      "bytes": 7072,
-      "sha256": "60f3678177b6a909ccf017054899f5ff8bbd8720096254186b2ce16144a8bf23"
+      "bytes": 7215,
+      "sha256": "9eb92282d07c5c5be2e8344fd8ea231a98178060d913db06516a035ca1b8a8a6"
     },
     {
       "path": "peer/round.mjs",
