@@ -22,6 +22,7 @@ automatic payout and no active reward program.
 | `windowHours` | Only proofs with `checkedAt` inside this window count |
 | `minProofs` | A node needs at least this many verified proofs to be eligible |
 | `maxProofsPerNode` | Weight cap; extra proofs do not increase the share |
+| `minPayoutBalanceSompi` | Optional minimum balance each payout address must hold at verification |
 | `poolSompi` | Optional pool used when `--pool` is omitted |
 
 ## Plan

@@ -27,10 +27,14 @@ const plan={
  nodes:[{nodeId:first.store.nodeId,shareSompi:'600'},{nodeId:second.store.nodeId,shareSompi:'300'}],
 };
 
-function fetcher({amounts={}}={}){
+function fetcher({amounts={},balances={},dist=distribution}={}){
  return async url=>{
+  if(url.includes('/addresses/')){
+   const address=decodeURIComponent(url.split('/addresses/')[1].split('/balance')[0]);
+   return {ok:true,json:async()=>({address,balance:balances[address]??1000})};
+  }
   const txId=url.split('/').pop();
-  const payout=distribution.payouts.find(row=>row.txId===txId);
+  const payout=dist.payouts.find(row=>row.txId===txId);
   const value=amounts[txId]??payout.amountSompi;
   return {ok:true,json:async()=>({transaction_id:txId,is_accepted:true,accepting_block_hash:'cd'.repeat(32),outputs:[{script_public_key_address:payout.address,amount:Number(value)}]})};
  };
@@ -83,6 +87,18 @@ test('a changed address breaks its attestation',async()=>{
  const tampered=structuredClone(distribution);
  tampered.payouts[0].address=addresses[1];
  await assert.rejects(()=>verifyDistribution({plan,distribution:tampered,apiBase:'https://indexer.test',fetchImpl:fetcher(),now}),/INVALID_PAYOUT_ATTESTATION|DUPLICATE_PAYOUT_ADDRESS/);
+});
+
+test('a policy can require a minimum balance per payout address',async()=>{
+ const policy={...plan.policy,minPayoutBalanceSompi:'500'};
+ const stakedPlan={...plan,policy};
+ const staked=buildDistribution({plan:stakedPlan,attestations:[first.attestation,second.attestation],poolAddress,now});
+ staked.payouts[0].txId='21'.repeat(32);staked.payouts[1].txId='22'.repeat(32);
+ const report=await verifyDistribution({plan:stakedPlan,distribution:staked,apiBase:'https://indexer.test',now,
+  fetchImpl:fetcher({dist:staked,balances:{[addresses[0]]:1000,[addresses[1]]:100}})});
+ assert.equal(report.ok,false);
+ assert.equal(report.balances.length,2);
+ assert.equal(report.invalid.some(row=>row.error==='PAYOUT_BALANCE_BELOW_MINIMUM'),true);
 });
 
 test('the default Testnet-10 indexer is used when no API is given',async()=>{

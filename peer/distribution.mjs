@@ -14,6 +14,14 @@ function amount(value) {
   return BigInt(value);
 }
 
+async function addressBalance(address, apiBase, fetchImpl) {
+  const response = await fetchImpl(apiBase.replace(/\/$/, '') + '/addresses/' + encodeURIComponent(address) + '/balance');
+  if (!response.ok) throw Error('BALANCE_LOOKUP_FAILED');
+  const body = await response.json();
+  if (body?.address !== address || typeof body.balance !== 'number' || !Number.isFinite(body.balance) || body.balance < 0) throw Error('INVALID_BALANCE_RESPONSE');
+  return BigInt(Math.trunc(body.balance));
+}
+
 export function buildDistribution({plan, attestations, poolAddress, now = Date.now()}) {
   if (!plan || plan.protocol !== 'cellcloud-reward-plan' || plan.version !== 1 ||
       !Array.isArray(plan.nodes) || !plan.nodes.length) throw Error('INVALID_REWARD_PLAN');
@@ -87,12 +95,23 @@ export async function verifyDistribution({plan, distribution, fetchImpl = fetch,
       invalid.push({nodeId: payout.nodeId, txId: payout.txId, error: error.message});
     }
   }
+  const balances = [], minimum = plan.policy?.minPayoutBalanceSompi ? BigInt(plan.policy.minPayoutBalanceSompi) : null;
+  if (minimum) for (const payout of distribution.payouts) {
+    try {
+      const balance = await addressBalance(payout.address, apiBase, fetchImpl);
+      const ok = balance >= minimum;
+      balances.push({nodeId: payout.nodeId, address: payout.address, balanceSompi: balance.toString(), minimumSompi: minimum.toString(), ok});
+      if (!ok) invalid.push({nodeId: payout.nodeId, error: 'PAYOUT_BALANCE_BELOW_MINIMUM'});
+    } catch (error) {
+      invalid.push({nodeId: payout.nodeId, error: error.message});
+    }
+  }
   return {
     protocol: 'cellcloud-distribution-report', version: 1, checkedAt: now, network: plan.network,
     poolAddress: distribution.poolAddress, totalSompi: total.toString(),
     paidSompi: transactions.reduce((sum, row) => sum + BigInt(row.amountSompi), 0n).toString(),
     ok: pending.length === 0 && invalid.length === 0,
-    pending, invalid, transactions,
+    pending, invalid, transactions, balances,
   };
 }
 

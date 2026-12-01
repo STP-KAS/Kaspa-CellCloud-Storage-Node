@@ -23,6 +23,7 @@
     "por-monitor": "node peer/por-monitor.mjs",
     "distribution": "node peer/distribution.mjs",
     "round": "node peer/round.mjs",
+    "mainnet-readiness": "node peer/mainnet-readiness.mjs",
     "payout": "node peer/payout.mjs",
     "test": "node --test test/*.test.mjs"
   },

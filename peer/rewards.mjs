@@ -13,6 +13,7 @@ export function validatePolicy(policy) {
   if (!Number.isSafeInteger(policy.minProofs) || policy.minProofs < 1 || policy.minProofs > 100000) throw Error('INVALID_REWARD_POLICY');
   if (!Number.isSafeInteger(policy.maxProofsPerNode) || policy.maxProofsPerNode < policy.minProofs || policy.maxProofsPerNode > 100000) throw Error('INVALID_REWARD_POLICY');
   if (policy.poolSompi !== undefined && !/^[1-9][0-9]*$/.test(policy.poolSompi)) throw Error('INVALID_REWARD_POLICY');
+  if (policy.minPayoutBalanceSompi !== undefined && !/^[1-9][0-9]*$/.test(policy.minPayoutBalanceSompi)) throw Error('INVALID_REWARD_POLICY');
   return policy;
 }
 

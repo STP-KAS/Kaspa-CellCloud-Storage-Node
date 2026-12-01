@@ -56,7 +56,9 @@ The verifier checks:
 - the plan and policy hash;
 - every payout amount against the plan;
 - every payout address against its signed attestation;
-- every transaction is accepted and pays the exact amount to the address.
+- every transaction is accepted and pays the exact amount to the address;
+- when the policy sets `minPayoutBalanceSompi`, every payout address holds at
+  least that balance at verification time.
 
 It prints a report and exits non-zero if anything is pending or invalid.
 
@@ -76,6 +78,7 @@ of guessing a balance.
 - Not an escrow or a covenant. The distributor can refuse to pay.
 - Not a guarantee of a reward, a rate or permanent retention.
 - Not Sybil-resistant. A machine can run many node identities.
+- A minimum payout balance is not a locked bond; it can be moved after the check.
 - Not a substitute for an independent audit.
 - The public indexer is trusted for transaction inclusion and amounts; compare it
   with a node or a second indexer when the amount matters.
