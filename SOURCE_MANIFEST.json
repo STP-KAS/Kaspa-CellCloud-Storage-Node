@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "3a2b4ae3fc63799fdf3be8eb1308eb0182297315",
+  "sourceCommit": "a3515dffc05d5e2bd8c398be0cb11e6f5a6715fc",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -78,8 +78,8 @@
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 2826,
-      "sha256": "7f196087584137227c8cfdaa43e03de057375a7ba59e6cd2cf7057b08ba76926"
+      "bytes": 2772,
+      "sha256": "a096b967629fe7975258bb3a9b385bc1319a5c4f54a29d254c104f562bd9a2e1"
     },
     {
       "path": "docs/REWARDS_POLICY.md",
