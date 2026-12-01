@@ -42,6 +42,13 @@ to rely on a plan. The planner verifies every receipt and rejects:
 Shares are proportional to `min(proofs, maxProofsPerNode)`. The integer division
 remainder stays undistributed and is reported.
 
+## Distribution
+
+A plan is not a payment. The pilot's payout path is a public distributor that
+publishes a distribution manifest and the transaction IDs. Operators sign the
+payout address with the node key; anyone can verify the result. See
+[DISTRIBUTION.md](DISTRIBUTION.md). There is no escrow or covenant.
+
 ## Why this is not enough
 
 - A node can run many identities. The policy does not stop Sybil.

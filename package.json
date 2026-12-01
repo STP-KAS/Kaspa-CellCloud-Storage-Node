@@ -21,6 +21,8 @@
     "audit": "node peer/audit.mjs",
     "rewards": "node peer/rewards.mjs",
     "por-monitor": "node peer/por-monitor.mjs",
+    "distribution": "node peer/distribution.mjs",
+    "payout": "node peer/payout.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {

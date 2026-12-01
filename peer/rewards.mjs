@@ -41,9 +41,12 @@ export function planRewards({evidence, poolSompi, windowMs, now = Date.now(), po
   if (pool <= 0n) throw Error('INVALID_REWARD_POOL');
   if (!Number.isSafeInteger(windowMs) || windowMs < 60000) throw Error('INVALID_REWARD_WINDOW');
   const from = now - windowMs, seen = new Set(), nodes = new Map(), rejected = [];
+  let network = rules?.network || null;
   for (const file of evidence) {
     if (!file || file.protocol !== 'cellcloud-retention-evidence' || ![1, 2].includes(file.version)) throw Error('INVALID_EVIDENCE_FILE');
     if (rules && file.network !== rules.network) throw Error('EVIDENCE_NETWORK_MISMATCH');
+    if (!network) network = file.network;
+    else if (file.network !== network) throw Error('EVIDENCE_NETWORK_MISMATCH');
     const list = file.version === 2 ? [...(file.retention || []), ...(file.por || [])] : (file.nodes || []);
     if (!Array.isArray(list)) throw Error('INVALID_EVIDENCE_FILE');
     for (const item of list) {
@@ -79,6 +82,7 @@ export function planRewards({evidence, poolSompi, windowMs, now = Date.now(), po
   }).sort((a, b) => Number(BigInt(b.shareSompi) - BigInt(a.shareSompi)));
   return {
     protocol: 'cellcloud-reward-plan', version: 1, generatedAt: now,
+    network,
     window: {from, to: now, milliseconds: windowMs},
     poolSompi: pool.toString(), distributedSompi: distributed.toString(),
     remainderSompi: (pool - distributed).toString(),
