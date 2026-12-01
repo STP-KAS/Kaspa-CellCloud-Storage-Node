@@ -18,8 +18,9 @@ It does not contain the React dApp, browser wallet extensions or laboratory data
 [Release notes and SHA-256](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/tag/windows-testnet.19)
 
 Run the node on your own machine. For a public node, configure a reachable WSS endpoint and register its profile once through the app or this repository's issue form. For private use, connect through the local app. The app
-automatically collects registrations and checks which nodes are active. You do not
-use the app creator's computer. A profile contains no upload token or private key.
+automatically collects registrations and checks which nodes are active. Each
+operator runs an independent process; the app creator's node is just one
+participant. A profile contains no upload token or private key.
 
 ## Public wallet uploads (no shared token)
 

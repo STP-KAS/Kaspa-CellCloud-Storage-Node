@@ -95,10 +95,10 @@ ou proxy TLS explícito são recusados na configuração nova. Os valores config
 não abrem firewalls, criam DNS nem instalam certificados.
 
 Esta fase não instala uma CA no computador nem aceita certificados inválidos.
-Não foi feito um ensaio TLS/WAN real; a validação TLS local recusa ficheiros
-inválidos e pares de configuração incoerentes. Quando existir a máquina externa,
-validar o handshake a partir de outro computador/rede, transferir conteúdo de
-teste e repetir a perda/reconexão do processo antes de o anunciar como acessível.
+O doctor valida a configuração e o TLS local, mas não faz um ensaio WAN externo;
+por isso `wanProven` pode continuar `false` mesmo com o endpoint público a responder.
+Valida sempre o handshake a partir de outro computador/rede e repete a perda/reconexão
+do processo antes de anunciar o nó como acessível.
 
 ## Entrar na rede e limites atuais
 

@@ -68,7 +68,8 @@ guarantee. Mainnet remains disabled.
 ## Detailed setup
 
 The public app is **https://kaspacell.cloud/#nodes**. Operators run their
-own CellCloud storage processes. The app creator's computer is not a public node.
+own CellCloud storage processes. The app creator may also run a public node;
+each operator remains independent and is verified separately.
 Mainnet uploads and payments remain disabled. Operation is voluntary; automated
 operator rewards are not implemented.
 
