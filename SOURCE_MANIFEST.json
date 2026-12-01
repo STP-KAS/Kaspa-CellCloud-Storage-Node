@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "bf211ca79d59010641a2beaccfb662470e87b2c0",
+  "sourceCommit": "210d2277f469218357e94a3ab2087928d4f70488",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -43,8 +43,8 @@
     },
     {
       "path": "docs/DISTRIBUTION.md",
-      "bytes": 2356,
-      "sha256": "b3f5d6a54a5608bf7b78f8c3c3a8cf55f6a122a7f643c96969982522ecd0b698"
+      "bytes": 2618,
+      "sha256": "eaf17e6fdbbad0b045a71f469ec70362e3736db94ce90d1e159269a66d0700ea"
     },
     {
       "path": "docs/NODE_REPOSITORY.md",
@@ -153,8 +153,8 @@
     },
     {
       "path": "peer/distribution.mjs",
-      "bytes": 9032,
-      "sha256": "6649146d1877b8c7e9e45582a710a0dd8d48796d110e862a92f04194be532748"
+      "bytes": 9080,
+      "sha256": "82449db1eb869cf9d63239d85f2ce0e6501f9acd34b17a826719e21a468d6131"
     },
     {
       "path": "peer/heads.mjs",
