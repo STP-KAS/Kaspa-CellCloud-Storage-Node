@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "8774e5141aaff016fb99e4668b7a053dd9f91387",
+  "sourceCommit": "959fe9621d96c98f0f5e9d2d29ab3749e644b72e",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -52,9 +52,14 @@
       "sha256": "b0ec528644b947ff752808c55b13491f080a826a113b0aa6c6422270fd17d4cc"
     },
     {
+      "path": "docs/POR_MONITOR.md",
+      "bytes": 2232,
+      "sha256": "3c22464d4fbf152a580c2c7fcba4f623db5bd9f5440c527af3c11b40495deb0b"
+    },
+    {
       "path": "docs/POR.md",
-      "bytes": 1883,
-      "sha256": "902c126493194e8a5cdd4af0fd38f1cff6c55bae296308e0f7b6c79695681f30"
+      "bytes": 2042,
+      "sha256": "6d34541fa377b303d84d137cc77aef223a9c507706de96ae29cc0370e5fc14f3"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
@@ -62,9 +67,14 @@
       "sha256": "ee8660a1a414b6466729403cae26dd34a4c5b6d0cc752f5291ec698f69ce264f"
     },
     {
+      "path": "docs/REWARDS_POLICY.md",
+      "bytes": 1814,
+      "sha256": "7a98e620b19c347ebbc6c5c5cf0ea3879f48f15d32bf3775d83ffe5b303810a7"
+    },
+    {
       "path": "docs/REWARDS.md",
-      "bytes": 2676,
-      "sha256": "a51dd112de6d28190bdc6c7ab079185f84e4469a34cf6da2657f64dd80db9a83"
+      "bytes": 2856,
+      "sha256": "7461b890e5e7f710dae6874ba1cc0799112a02f1d3684fea4fe6b1c3a105816d"
     },
     {
       "path": "docs/START_HERE.pt.md",
@@ -118,8 +128,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 1122,
-      "sha256": "bf25c10a4ac00b707eb22ee3e4bbc89b309d4280d70b5abd487b78c5679e6f01"
+      "bytes": 1170,
+      "sha256": "fb58ff76fe7f455ec758387369c1ef43f5b95681598609af8948ce246e71bf02"
     },
     {
       "path": "peer/audit.mjs",
@@ -152,6 +162,11 @@
       "sha256": "6d59d15a197f4d4b06ae8fdcafda49de1fd849af400251b35122611451c40653"
     },
     {
+      "path": "peer/por-monitor.mjs",
+      "bytes": 6722,
+      "sha256": "2bd78c5a82daec371340585c09627291c5669f7ae3a971fd418ee29a09e95422"
+    },
+    {
       "path": "peer/relay-node.mjs",
       "bytes": 2379,
       "sha256": "ff57faa21fcba97f6c4fd28bc5cb6d84398c6883a76f0c7a22b12579223111e7"
@@ -173,8 +188,8 @@
     },
     {
       "path": "peer/rewards.mjs",
-      "bytes": 4497,
-      "sha256": "64abfbfcf8e54f46fc41342773a9e0afc9aa4daddebd91286f0ddafc5ddbc30b"
+      "bytes": 6896,
+      "sha256": "8fcb9228a5619eb6dd0ec8bdc305f51b9af77395bfb878fb22f3407b36d03803"
     },
     {
       "path": "peer/server.mjs",
@@ -238,8 +253,8 @@
     },
     {
       "path": "protocol/por.js",
-      "bytes": 5420,
-      "sha256": "e5d13e5e9fdeb9b19125d361a1c06cb5ce373fa34d2df2f11618cec0c1cbe879"
+      "bytes": 5437,
+      "sha256": "7a69d7311d914d0dc7ff45d1ab5b867c640ee98b3d53c665340782b232f4bd34"
     },
     {
       "path": "protocol/relay-address.js",
@@ -258,8 +273,8 @@
     },
     {
       "path": "protocol/retention-receipt.js",
-      "bytes": 1992,
-      "sha256": "e9a70ac9f2566e94b5aaa386de0c977a9077c0c4792714c5196322608afef4db"
+      "bytes": 2006,
+      "sha256": "51d77d12dd837a38aea08c2019e7df94145ce420db63884b94628d2888e6c473"
     },
     {
       "path": "protocol/storage-receipt.js",
