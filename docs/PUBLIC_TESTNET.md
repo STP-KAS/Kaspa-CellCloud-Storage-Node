@@ -366,7 +366,8 @@ not become a CellCloud storage node automatically.
 ### Will I earn KAS for starting it?
 
 Automated operator rewards are not implemented. This is voluntary Testnet testing.
-Do not join on the assumption of income or promise permanent storage.
+Do not join on the assumption of income or promise permanent storage. See
+[Retention evidence and rewards](REWARDS.md) for what exists today.
 
 ### Why do I still see zero nodes?
 

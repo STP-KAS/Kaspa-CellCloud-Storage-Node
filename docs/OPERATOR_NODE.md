@@ -111,7 +111,8 @@ A partir de v0.2.0-testnet.4, o operador pode ativar uploads públicos por assin
 em [PUBLIC_TESTNET.md](PUBLIC_TESTNET.md). Esse registo não autoriza uploads ou
 replicação e não implementa remuneração, retenção contratual ou PoR contínuo.
 Enviar 95% para a pool não distribui automaticamente KAS aos peers. Não anunciar
-ganhos nem aceitar ficheiros únicos de terceiros com base nesta preparação.
+ganhos nem aceitar ficheiros únicos de terceiros com base nesta preparação. Vê
+[Retention evidence and rewards](REWARDS.md) e [Release audit](AUDIT.md).
 
 ## Remover uma publicação
 
