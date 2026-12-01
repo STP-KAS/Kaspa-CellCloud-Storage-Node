@@ -148,6 +148,12 @@ A prova é uma observação datada; não garante disponibilidade futura nem paga
 automaticamente o operador. Mantém o disco saudável e o nó online para que a app
 possa renovar a prova.
 
+A amostra PoR (`por`) vai mais longe: o nó lê quatro células escolhidas pelo
+nonce, devolve os bytes e os caminhos Merkle, e a app verifica os bytes, as duas
+provas e a assinatura. Isto prova a leitura dessas células, não do ficheiro
+inteiro. Nós de colocação respondem `POR_PARTIAL_STORAGE`. Detalhes em
+[POR.md](POR.md).
+
 ## Proteção e abuso
 
 Uploads públicos continuam desligados por omissão. O operador controla a quota,

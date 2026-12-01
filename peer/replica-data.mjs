@@ -9,6 +9,7 @@ import {updateIntent} from '../lab/lib/payment-intent.mjs';
 import {accountScript,verifyPaymentReview} from '../src/wallet-verifier.js';
 import {signStorageReceipt} from '../protocol/storage-receipt.js';
 import {signRetentionReceipt} from '../protocol/retention-receipt.js';
+import {porCellCount,porPositions,signPorReceipt} from '../protocol/por.js';
 
 export class ReplicaData{
  constructor(store){this.store=store;this.diskChecks=new Map();}
@@ -27,6 +28,19 @@ export class ReplicaData{
   let checkedAt=this.diskChecks.get(manifestId)||0;
   if(s.now()-checkedAt>=30000){await s.complete(job);checkedAt=s.now();this.diskChecks.set(manifestId,checkedAt);}
   return signRetentionReceipt(s,{manifestId,transactionId:job.transactionId,merkleRoot:s.metadata(job).merkleRoot,checkedAt,nonce,cells:s.cellDigests(job).size,complete:!job.placement});
+ }
+ async por({manifestId,nonce}){
+  if(!isDigest(nonce))throw Error('INVALID_POR_RECEIPT');
+  const s=this.store,job=s.job(manifestId);s.publication(manifestId);
+  if(job.placement)throw Error('POR_PARTIAL_STORAGE');
+  const meta=s.metadata(job),positions=porPositions(meta,manifestId,nonce),payload=[];
+  for(const position of positions){
+   const data=await fs.readFile(s.base('cells',position.digest));
+   if(data.length!==CELL||hash(data)!==position.digest)throw Error('STORED_CELL_CORRUPTED');
+   payload.push({index:position.index,bytes:Buffer.from(data).toString('base64')});
+  }
+  const samples=positions.map(position=>({index:position.index,digest:position.digest,root:position.root,proof:position.proof,stripeProof:position.stripeProof}));
+  return {receipt:signPorReceipt(s,{manifestId,transactionId:job.transactionId,merkleRoot:meta.merkleRoot,checkedAt:s.now(),nonce,cells:porCellCount(meta),samples}),cells:payload};
  }
  inventory(){
   const store=this.store;

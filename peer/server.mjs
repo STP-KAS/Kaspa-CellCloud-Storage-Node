@@ -28,6 +28,10 @@ publicErrors.add('INVALID_STORAGE_RECEIPT');
 publicErrors.add('INVALID_RETENTION_RECEIPT');
 publicErrors.add('RETENTION_RECEIPT_EXPIRED');
 publicErrors.add('RETENTION_RATE_LIMIT');
+publicErrors.add('INVALID_POR_RECEIPT');
+publicErrors.add('POR_RECEIPT_EXPIRED');
+publicErrors.add('POR_RATE_LIMIT');
+publicErrors.add('POR_PARTIAL_STORAGE');
 for(const code of ['INVALID_CELL_PLACEMENT','CELL_PLACEMENT_UNAVAILABLE','CELL_PLACEMENT_CHANGED','CELL_ASSIGNED_TO_ANOTHER_NODE','PLACEMENT_RECEIPTS_REQUIRED','INVALID_PLACEMENT_RECEIPT','PLACEMENT_COORDINATOR_REQUIRED','INVALID_PLACEMENT_HEAD','REPLICA_PARTIAL_STORAGE'])publicErrors.add(code);
 publicErrors.add('ROLLBACK_TARGET_NOT_IN_HISTORY');
 publicErrors.add('RECOVERY_VERIFICATION_ONLY');
@@ -58,7 +62,7 @@ export async function startPeerServer({store,host='127.0.0.1',port=0,origins=[],
   });
  });
  function attach(ws,origin,{readOnly=false,replicaOnly=false,relayed=false,ip='unknown'}={}){
-  let greeted=false,authenticated=false,replicaAuthenticated=false,replicaChallenge,uploadChallenge,uploadSession,authAttempts=0,retentionAttempts=0,queue=Promise.resolve(),waiting=0;ws.alive=true;
+  let greeted=false,authenticated=false,replicaAuthenticated=false,replicaChallenge,uploadChallenge,uploadSession,authAttempts=0,retentionAttempts=0,porAttempts=0,queue=Promise.resolve(),waiting=0;ws.alive=true;
   ws.on('error',()=>{});ws.on('pong',()=>ws.alive=true);
   const send=value=>{if(ws.readyState===1)ws.send(JSON.stringify(value));};
   ws.on('message',(data,isBinary)=>{
@@ -110,6 +114,7 @@ export async function startPeerServer({store,host='127.0.0.1',port=0,origins=[],
       else if(request.operation==='replicaStatus'){result=store.replicationStatus?.()||{enabled:false,networkId:store.network,peers:[],conflicts:[]};}
       else if(request.operation==='publicationStatus'){store.publication(args.manifestId);result=store.publicationReplication?.(args.manifestId)||{manifestId:args.manifestId,networkId:store.network,peers:[]};}
       else if(request.operation==='retentionReceipt'){if(++retentionAttempts>32)throw Error('RETENTION_RATE_LIMIT');result=await replicas.retention(args);}
+      else if(request.operation==='por'){if(++porAttempts>8)throw Error('POR_RATE_LIMIT');result=await replicas.por(args);}
       else if(request.operation==='manifest'){result=store.publication(args.manifestId);}
       else if(request.operation==='resolve'){result=store.heads.resolve(args.rootManifestId);}
       else if(request.operation==='get'){

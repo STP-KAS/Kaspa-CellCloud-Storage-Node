@@ -20,6 +20,26 @@ The export is produced locally in the browser. It is a portable record that a
 future distributor or auditor can verify with the node public keys. It is not a
 payment instruction and it does not reserve funds.
 
+## Dry-run reward planner
+
+The node repository includes a planner that verifies exported receipts and
+prints a **plan**, not a payment:
+
+```sh
+node peer/rewards.mjs --evidence por.json --pool 100000000 --window-hours 24
+```
+
+- It verifies every retention or PoR receipt signature and binding.
+- It rejects receipts outside the window, duplicated challenges and receipts for
+  another node.
+- It weights each node by verified proofs in the window, capped at one proof per
+  five minutes (maximum 288 per day).
+- It splits the supplied pool in sompi and reports the undistributed remainder.
+
+The planner never signs or broadcasts a transaction. It has no access to a wallet.
+A real payout still needs a distributor with published rules and balances, or an
+escrow/covenant that this pilot does not have.
+
 ## What is still missing
 
 - Continuous Proof of Retrievability with random sampling and challenge schedules.

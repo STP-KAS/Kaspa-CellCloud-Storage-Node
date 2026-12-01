@@ -19,6 +19,7 @@
     "peer-node": "node peer/cli.mjs",
     "verify": "node scripts/verify-release.mjs",
     "audit": "node peer/audit.mjs",
+    "rewards": "node peer/rewards.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
