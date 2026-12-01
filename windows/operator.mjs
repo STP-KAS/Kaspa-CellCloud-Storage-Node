@@ -4,6 +4,7 @@ import {createInterface} from 'node:readline';
 import WebSocket from 'ws';
 import {operatorTemplate} from '../protocol/operator-template.js';
 import {validateOperatorConfig} from '../peer/operator-config.mjs';
+import {PeerStore} from '../peer/store.mjs';
 import {diagnoseOperator} from '../peer/operator-doctor.mjs';
 import {isDigest} from '../protocol/integrity.js';
 import {validateManifest} from '../protocol/manifest.js';
@@ -44,8 +45,27 @@ async function writeSettings(settings){
  try{await fs.writeFile(next,JSON.stringify(settings,null,2)+'\n',{flag:'wx'});await fs.rename(next,configFile);}
  finally{await fs.rm(next,{force:true});}
 }
+async function withStoppedStore(action){
+ const lock=path.resolve(config.data,config.network,'node.lock');let handle;
+ try{await fs.mkdir(path.dirname(lock),{recursive:true,mode:0o700});handle=await fs.open(lock,'wx',0o600);await handle.writeFile(String(process.pid));}
+ catch{throw Error('NODE_MUST_BE_STOPPED');}
+ let store;
+ try{store=await new PeerStore({directory:config.data,network:config.network,quotaBytes:Math.max(config.quotaBytes,1024**4),rpc:null,publicUploads:config.publicUploads,blockedAuthors:config.blockedAuthors}).init();return await action(store);}
+ finally{store?.close();await handle.close();await fs.rm(lock,{force:true});}
+}
 
-if(command==='prepare'){
+if(command==='list-publications'){
+ const result=await withStoppedStore(async store=>{
+  const publications=[...store.jobs.values()].map(job=>({id:job.id,root:job.update?.rootManifestId||job.id,name:job.name,state:job.state,sizeBytes:store.metadata(job).sizeBytes,createdAt:job.createdAt,transactionId:job.transactionId||null}));
+  publications.sort((a,b)=>b.createdAt-a.createdAt);
+  return {publications,removed:[...store.removed].length};
+ });
+ console.log(JSON.stringify(result));
+}else if(command==='remove-publication'){
+ if(!isDigest(options.manifestId))throw Error('MANIFEST_ID_REQUIRED');
+ const result=await withStoppedStore(store=>store.remove(options.manifestId));
+ console.log(JSON.stringify(result));
+}else if(command==='prepare'){
  const existing=await readSettings();
  local.expectedNodeId=existing?.expectedNodeId??null;
  local.peers=existing?.peers??[];

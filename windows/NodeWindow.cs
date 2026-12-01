@@ -45,6 +45,9 @@ sealed class NodeWindow : Form {
     readonly CheckBox mailEnabled = new CheckBox { AutoSize = true };
     readonly Button start = new Button(), stop = new Button(), check = new Button(), register = new Button();
     readonly Button checkMail = new Button(), registerMail = new Button();
+    readonly ListBox publications = new ListBox { Height = 120, IntegralHeight = false, Dock = DockStyle.Fill };
+    readonly Button refreshPublications = new Button(), removePublication = new Button();
+    readonly Label publicationsHint = new Label { AutoSize = true, ForeColor = Muted };
     readonly FlowLayoutPanel mailActions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, Margin = Padding.Empty };
     readonly Button moveToTray = new Button();
     readonly Label status = new Label { AutoSize = true, MaximumSize = new Size(520, 0) };
@@ -138,6 +141,19 @@ sealed class NodeWindow : Form {
         moveToTray.Text = L("Minimizar junto ao relógio", "Minimize to tray");
         foreach(var button in new[] { logs, moveToTray }) { StyleButton(button, false); utilities.Controls.Add(button); }
         Full(layout, utilities);
+        var publicationsTitle = new Label { Text = L("Publicações no nó", "Publications on this node"), AutoSize = true, Font = new Font(Font.FontFamily, 11, FontStyle.Bold), Margin = new Padding(0, 14, 0, 6) };
+        Full(layout, publicationsTitle);
+        publicationsHint.Text = L("Para listar ou remover, para o nó primeiro. A remoção não apaga cópias noutros nós, backups ou na Vitrine.", "Stop the node first to list or remove. Removal does not delete copies on other nodes, backups or the Showcase.");
+        Full(layout, publicationsHint);
+        var publicationsPanel = new Panel { Height = 120, Dock = DockStyle.Fill };
+        publicationsPanel.Controls.Add(publications);
+        Full(layout, publicationsPanel);
+        var publicationActions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(0, 6, 0, 0) };
+        refreshPublications.Text = L("Atualizar lista", "Refresh list");
+        removePublication.Text = L("Remover publicação", "Remove publication");
+        StyleButton(refreshPublications, false); StyleButton(removePublication, false);
+        publicationActions.Controls.Add(refreshPublications); publicationActions.Controls.Add(removePublication);
+        Full(layout, publicationActions);
         status.Text = L("Nó parado.", "Node stopped.");
         LoadSettings();
         using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run")) startup.Checked = key != null && key.GetValue("CellCloudNode") != null;
@@ -156,6 +172,9 @@ sealed class NodeWindow : Form {
         checkMail.Click += async (s,e) => await Run(CheckMailNode);
         registerMail.Click += (s,e) => RegisterMailNode();
         moveToTray.Click += (s,e) => HideInTray();
+        refreshPublications.Click += async (s,e) => await Run(LoadPublications);
+        removePublication.Click += async (s,e) => await Run(RemovePublication);
+        publications.SelectedIndexChanged += (s,e) => RefreshButtons();
         SetUpTray();
         if(showRequest!=null){
             showTimer.Tick += (s,e) => { if(showRequest.WaitOne(0)) RestoreFromTray(); };
@@ -385,6 +404,48 @@ sealed class NodeWindow : Form {
         } catch { status.Text = L("Confirma os dados da configuração.", "Review your configuration."); }
     }
 
+    async Task LoadPublications() {
+        payload = json.Serialize(NodeSettings());
+        var result = await Request("list-publications");
+        publications.Items.Clear();
+        object raw;
+        if (result.TryGetValue("publications", out raw)) {
+            var rows = raw as object[];
+            if (rows != null) foreach (var row in rows) {
+                var item = row as Dictionary<string, object>;
+                if (item == null) continue;
+                object idValue;
+                if (!item.TryGetValue("id", out idValue)) continue;
+                var id = Convert.ToString(idValue);
+                if (string.IsNullOrEmpty(id)) continue;
+                object nameValue, stateValue, sizeValue, rootValue;
+                var publicationName = item.TryGetValue("name", out nameValue) ? Convert.ToString(nameValue) : "";
+                var state = item.TryGetValue("state", out stateValue) ? Convert.ToString(stateValue) : "";
+                var size = item.TryGetValue("sizeBytes", out sizeValue) ? Convert.ToInt64(sizeValue) : 0;
+                var root = item.TryGetValue("root", out rootValue) ? Convert.ToString(rootValue) : "";
+                var label = publicationName + " · " + state + " · " + (size / 1048576.0).ToString("0.00") + " MiB";
+                if (!string.IsNullOrEmpty(root) && root != id) label += " · " + L("raiz ", "root ") + (root.Length >= 8 ? root.Substring(0, 8) : root);
+                publications.Items.Add(new PublicationItem { Id = id, Label = label });
+            }
+        }
+        status.Text = L("Lista atualizada.", "List refreshed.");
+        RefreshButtons();
+    }
+
+    async Task RemovePublication() {
+        var item = publications.SelectedItem as PublicationItem;
+        if (item == null) return;
+        if (MessageBox.Show(this, L("Remover esta publicação e as suas revisões deste nó? O conteúdo não é apagado noutros nós, backups ou na Vitrine.", "Remove this publication and its revisions from this node? Content is not deleted on other nodes, backups or the Showcase."), Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+        var request = NodeSettings();
+        request["manifestId"] = item.Id;
+        payload = json.Serialize(request);
+        var result = await Request("remove-publication", payload);
+        object value;
+        var removed = result.TryGetValue("removed", out value) && Convert.ToBoolean(value);
+        status.Text = removed ? L("Publicação removida.", "Publication removed.") : L("A publicação já estava removida.", "The publication was already removed.");
+        await LoadPublications();
+    }
+
     void RefreshButtons() {
         bool idle = !working && node == null;
         foreach (var control in new Control[] { mode, folder.Parent, quota, port }) control.Enabled = idle;
@@ -394,6 +455,9 @@ sealed class NodeWindow : Form {
         mailEnabled.Enabled = idle && mode.SelectedIndex == 1;
         mailPort.Enabled = mailEnabled.Enabled && mailEnabled.Checked;
         mailActions.Visible = mode.SelectedIndex == 1 && mailEnabled.Checked;
+        publications.Enabled = idle;
+        refreshPublications.Enabled = idle;
+        removePublication.Enabled = idle && publications.SelectedItem != null;
         checkMail.Enabled = !working && node != null;
         registerMail.Enabled = !working && node != null && mailProfile != null;
         trayStop.Enabled = !working && node != null;
@@ -568,5 +632,11 @@ sealed class NodeWindow : Form {
         var title = "[Testnet mail] " + name.Text.Trim();
         var body = "k@sMail Testnet-10 public profile\n\n```json\n" + mailProfile + "\n```\n";
         Open(Repository + "/issues/new?title=" + Uri.EscapeDataString(title) + "&body=" + Uri.EscapeDataString(body));
+    }
+
+    sealed class PublicationItem {
+        public string Id;
+        public string Label;
+        public override string ToString() { return Label; }
     }
 }

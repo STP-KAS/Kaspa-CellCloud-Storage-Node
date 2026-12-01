@@ -43,6 +43,20 @@ When two or more compatible nodes are available, CellCloud can distribute
 cells during a new public deployment. Enable wallet-authorized community
 uploads to participate. Existing manually paired nodes keep their settings.
 
+## Remove a publication
+
+Stop the node first. In the program, use **Publications on this node → Refresh
+list → Remove publication**. The CLI equivalent is:
+
+```powershell
+node bin/cellcloud-node.mjs remove --config cellcloud-node.json --manifest <ROOT_MANIFEST_ID>
+```
+
+The command removes the root and its revisions, cells not shared by another
+publication, the head chain and any conflict, and writes a tombstone that blocks
+replication and re-upload of the same manifest. It does not delete copies on
+other nodes, backups or the Showcase.
+
 ## Build
 
 Use Windows x64, Node.js 24 x64, pnpm from `package.json`, the official Caddy

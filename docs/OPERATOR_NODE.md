@@ -123,9 +123,13 @@ node bin/cellcloud-node.mjs remove --config cellcloud-node.json --manifest <ROOT
 ```
 
 Pode indicar o manifesto raiz ou uma revisão; o comando resolve a raiz e remove
-as revisões associadas. Remove os jobs, as células que não são partilhadas por
-outra publicação, o histórico de cabeças e o conflito, e grava um **tombstone**
-em `removed.json`.
+as revisões associadas. No programa Windows, para o nó e usa **Publicações no
+nó → Atualizar lista → Remover publicação**. A CLI continua disponível para
+automação.
+
+O comando remove os jobs, as células que não são partilhadas por outra
+publicação, o histórico de cabeças e o conflito, e grava um **tombstone** em
+`removed.json`.
 
 O tombstone impede que a replicação volte a importar a publicação e recusa um
 novo upload do mesmo manifesto. Não apaga cópias noutros nós, backups, links já
