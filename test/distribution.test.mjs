@@ -85,15 +85,21 @@ test('a changed address breaks its attestation',async()=>{
  await assert.rejects(()=>verifyDistribution({plan,distribution:tampered,apiBase:'https://indexer.test',fetchImpl:fetcher(),now}),/INVALID_PAYOUT_ATTESTATION|DUPLICATE_PAYOUT_ADDRESS/);
 });
 
-test('testnet needs a testnet indexer and the default mainnet API is refused',async()=>{
- await assert.rejects(()=>verifyDistribution({plan,distribution,fetchImpl:fetcher(),now}),/TESTNET_INDEXER_REQUIRED/);
+test('the default Testnet-10 indexer is used when no API is given',async()=>{
+ distribution.payouts[0].txId='11'.repeat(32);distribution.payouts[1].txId='12'.repeat(32);
+ const urls=[];
+ const report=await verifyDistribution({plan,distribution,now,
+  fetchImpl:async url=>{urls.push(url);return fetcher()(url);}});
+ assert.equal(report.ok,true);
+ assert.equal(urls.every(url=>url.startsWith('https://api-tn10.kaspa.org/transactions/')),true);
 });
 
-test('reserves are read from an indexer',async()=>{
- const result=await verifyReserves({address:poolAddress,network:'testnet-10',apiBase:'https://indexer.test',
-  fetchImpl:async()=>({ok:true,json:async()=>({address:poolAddress,balance:1234})}),now});
+test('reserves are read from the default testnet indexer',async()=>{
+ let url;
+ const result=await verifyReserves({address:poolAddress,network:'testnet-10',now,
+  fetchImpl:async value=>{url=value;return {ok:true,json:async()=>({address:poolAddress,balance:1234})};}});
  assert.equal(result.balanceSompi,'1234');
- await assert.rejects(()=>verifyReserves({address:poolAddress,network:'testnet-10',now}),/TESTNET_INDEXER_REQUIRED/);
+ assert.equal(url,'https://api-tn10.kaspa.org/addresses/'+encodeURIComponent(poolAddress)+'/balance');
 });
 
 test('an operator signs a payout address from its identity file',async()=>{

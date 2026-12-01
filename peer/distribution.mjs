@@ -3,7 +3,10 @@ import {pathToFileURL} from 'node:url';
 import {isDigest} from '../protocol/integrity.js';
 import {validPayoutAddress,verifyPayoutAddress} from '../protocol/payout-address.js';
 
-const API = 'https://api.kaspa.org';
+const API_MAINNET = 'https://api.kaspa.org';
+const API_TESTNET = 'https://api-tn10.kaspa.org';
+const API = API_MAINNET;
+const defaultApi = network => network === 'mainnet' ? API_MAINNET : API_TESTNET;
 const fields = 'protocol,version,network,generatedAt,policyHash,poolAddress,totalSompi,payouts,note'.split(',');
 
 function amount(value) {
@@ -39,14 +42,14 @@ export function buildDistribution({plan, attestations, poolAddress, now = Date.n
   };
 }
 
-export async function verifyDistribution({plan, distribution, fetchImpl = fetch, apiBase = API, now = Date.now()}) {
+export async function verifyDistribution({plan, distribution, fetchImpl = fetch, apiBase, now = Date.now()}) {
   if (!plan || plan.protocol !== 'cellcloud-reward-plan' || plan.version !== 1 || !Array.isArray(plan.nodes)) throw Error('INVALID_REWARD_PLAN');
+  apiBase = apiBase || defaultApi(plan.network);
   if (!distribution || Object.keys(distribution).length !== fields.length || !fields.every(key => Object.hasOwn(distribution, key)) ||
       distribution.protocol !== 'cellcloud-distribution' || distribution.version !== 1 ||
       distribution.network !== plan.network) throw Error('INVALID_DISTRIBUTION');
   if (!validPayoutAddress(distribution.poolAddress, plan.network)) throw Error('INVALID_POOL_ADDRESS');
   if ((plan.policy?.hash || null) !== distribution.policyHash) throw Error('POLICY_HASH_MISMATCH');
-  if (plan.network !== 'mainnet' && apiBase === API) throw Error('TESTNET_INDEXER_REQUIRED');
   if (!Array.isArray(distribution.payouts) || distribution.payouts.length !== plan.nodes.length) throw Error('DISTRIBUTION_NODE_MISMATCH');
   const expected = new Map(plan.nodes.map(node => [node.nodeId, BigInt(node.shareSompi)]));
   const addresses = new Set(), seen = new Set();
@@ -93,9 +96,9 @@ export async function verifyDistribution({plan, distribution, fetchImpl = fetch,
   };
 }
 
-export async function verifyReserves({address, network = 'testnet-10', apiBase = API, fetchImpl = fetch, now = Date.now()}) {
+export async function verifyReserves({address, network = 'testnet-10', apiBase, fetchImpl = fetch, now = Date.now()}) {
   if (!validPayoutAddress(address, network)) throw Error('INVALID_POOL_ADDRESS');
-  if (network !== 'mainnet' && apiBase === API) throw Error('TESTNET_INDEXER_REQUIRED');
+  apiBase = apiBase || defaultApi(network);
   const response = await fetchImpl(apiBase.replace(/\/$/, '') + '/addresses/' + encodeURIComponent(address) + '/balance');
   if (!response.ok) throw Error('RESERVE_LOOKUP_FAILED');
   const body = await response.json();
@@ -124,13 +127,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (!planFile || !distributionFile) throw Error('Usage: node peer/distribution.mjs verify --plan PLAN --distribution FILE [--api URL]');
     const plan = JSON.parse(await fs.readFile(planFile, 'utf8'));
     const distribution = JSON.parse(await fs.readFile(distributionFile, 'utf8'));
-    const report = await verifyDistribution({plan, distribution, apiBase: flag('--api') || API});
+    const report = await verifyDistribution({plan, distribution, apiBase: flag('--api')});
     console.log(JSON.stringify(report, null, 2));
     if (!report.ok) process.exitCode = 1;
   } else if (command === 'reserves') {
     const address = flag('--address');
     if (!address) throw Error('Usage: node peer/distribution.mjs reserves --address ADDRESS [--network testnet-10] [--api URL]');
-    console.log(JSON.stringify(await verifyReserves({address, network: flag('--network') || 'testnet-10', apiBase: flag('--api') || API}), null, 2));
+    console.log(JSON.stringify(await verifyReserves({address, network: flag('--network') || 'testnet-10', apiBase: flag('--api')}), null, 2));
   } else {
     throw Error('Usage: node peer/distribution.mjs <build|verify|reserves> ...');
   }

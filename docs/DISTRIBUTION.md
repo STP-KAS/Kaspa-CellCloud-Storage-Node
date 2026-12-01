@@ -43,9 +43,11 @@ The distributor then sends the KAS and fills each `txId`.
 ```sh
 node peer/distribution.mjs verify \
   --plan plan.json \
-  --distribution distribution.json \
-  --api https://your-testnet-10-indexer
+  --distribution distribution.json
 ```
+
+Testnet-10 uses `https://api-tn10.kaspa.org` by default; mainnet uses
+`https://api.kaspa.org`. Pass `--api URL` to use another compatible indexer.
 
 The verifier checks:
 
@@ -59,12 +61,13 @@ It prints a report and exits non-zero if anything is pending or invalid.
 ## 4. Reserves
 
 ```sh
-node peer/distribution.mjs reserves --address kaspatest:... --api https://your-testnet-10-indexer
+node peer/distribution.mjs reserves --address kaspatest:...
 ```
 
-This is a live balance observation, not a historical proof of reserves. The
-public `api.kaspa.org` indexer is mainnet-only; Testnet-10 needs a compatible
-indexer. The command refuses the default API on Testnet-10.
+This is a live balance observation, not a historical proof of reserves. It uses
+the same default indexer as `verify` and accepts `--api URL` for another one. The
+indexer is a third-party service; if it is unavailable, the command fails instead
+of guessing a balance.
 
 ## What this is not
 
@@ -72,6 +75,8 @@ indexer. The command refuses the default API on Testnet-10.
 - Not a guarantee of a reward, a rate or permanent retention.
 - Not Sybil-resistant. A machine can run many node identities.
 - Not a substitute for an independent audit.
+- The public indexer is trusted for transaction inclusion and amounts; compare it
+  with a node or a second indexer when the amount matters.
 
 Before relying on a distribution, publish the policy, the plan, the distribution,
 the transaction IDs and the verification report, and keep a dispute window.
