@@ -35,6 +35,11 @@ expires after two minutes.
 Four samples per challenge cover a small fraction of a publication. Repeating
 challenges over time increases coverage but does not become a formal audit.
 
+## Scheduled checks
+
+`peer/por-monitor.mjs` runs the same challenge against configured nodes and
+writes a JSONL ledger. See [POR_MONITOR.md](POR_MONITOR.md).
+
 ## Limits
 
 - Complete nodes only. A placement node answers retention receipts but returns

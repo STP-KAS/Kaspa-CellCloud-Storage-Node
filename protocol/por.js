@@ -54,7 +54,7 @@ export function signPorReceipt(store, {manifestId, transactionId, merkleRoot, ch
   return {body, signature: bytesToHex(ed25519.sign(message(body), store.secret))};
 }
 
-export function verifyPorReceipt(receipt, expected, {now = Date.now(), bytes} = {}) {
+export function verifyPorReceipt(receipt, expected, {now = Date.now(), bytes, maxAge = POR_RECEIPT_AGE} = {}) {
   const b = receipt?.body, fail = () => { throw Error('INVALID_POR_RECEIPT'); };
   if (!b || Object.keys(b).length !== fields.length || !fields.every(key => Object.hasOwn(b, key)) ||
       b.protocol !== 'cellcloud-por-receipt' || b.version !== 1 || b.networkId !== expected.networkId) fail();
@@ -79,7 +79,7 @@ export function verifyPorReceipt(receipt, expected, {now = Date.now(), bytes} = 
       if (!(value instanceof Uint8Array) || hash(value) !== sample.digest) fail();
     }
   }
-  if (!Number.isSafeInteger(b.checkedAt) || !Number.isSafeInteger(b.issuedAt) || b.checkedAt <= 0 || b.checkedAt > b.issuedAt || b.issuedAt > now + 1000 || now - b.checkedAt > POR_RECEIPT_AGE) throw Error('POR_RECEIPT_EXPIRED');
+  if (!Number.isSafeInteger(b.checkedAt) || !Number.isSafeInteger(b.issuedAt) || b.checkedAt <= 0 || b.checkedAt > b.issuedAt || b.issuedAt > now + 1000 || now - b.checkedAt > maxAge) throw Error('POR_RECEIPT_EXPIRED');
   if (typeof receipt.signature !== 'string' || !/^[a-f0-9]{128}$/.test(receipt.signature) || !ed25519.verify(hexToBytes(receipt.signature), message(b), hexToBytes(b.publicKey))) fail();
   return b;
 }

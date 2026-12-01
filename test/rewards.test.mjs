@@ -72,3 +72,25 @@ test('a plan refuses an empty pool or no valid proofs', () => {
   assert.throws(() => planRewards({evidence: [file([])], poolSompi: '100', now}), /NO_VALID_PROOFS/);
   assert.throws(() => planRewards({evidence: [file([{nodeId: first.nodeId, receipt: receipt(first)}])], poolSompi: '0', now}), /INVALID_REWARD_POOL/);
 });
+
+test('a published policy sets the window, cap and minimum proofs', () => {
+  const first = node('47'), second = node('48');
+  const evidence = [file([
+    {nodeId: first.nodeId, receipt: receipt(first, '41'.repeat(32))},
+    {nodeId: first.nodeId, receipt: receipt(first, '42'.repeat(32))},
+    {nodeId: first.nodeId, receipt: receipt(first, '43'.repeat(32))},
+    {nodeId: second.nodeId, receipt: receipt(second, '44'.repeat(32))},
+  ])];
+  const policy = {version: 1, network: 'testnet-10', windowHours: 24, minProofs: 2, maxProofsPerNode: 2, poolSompi: '900'};
+  const plan = planRewards({evidence, policy, now});
+  assert.equal(plan.poolSompi, '900');
+  assert.equal(plan.nodes.length, 1);
+  assert.equal(plan.nodes[0].nodeId, first.nodeId);
+  assert.equal(plan.nodes[0].weight, 2);
+  assert.equal(plan.nodes[0].shareSompi, '900');
+  assert.equal(plan.excluded.length, 1);
+  assert.equal(plan.excluded[0].reason, 'BELOW_MIN_PROOFS');
+  assert.match(plan.policy.hash, /^[a-f0-9]{64}$/);
+  assert.throws(() => planRewards({evidence: [{...evidence[0], network: 'mainnet'}], policy, now}), /EVIDENCE_NETWORK_MISMATCH/);
+  assert.throws(() => planRewards({evidence, policy: {...policy, minProofs: 0}, now}), /INVALID_REWARD_POLICY/);
+});

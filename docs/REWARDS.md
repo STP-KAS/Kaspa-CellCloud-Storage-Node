@@ -37,8 +37,11 @@ node peer/rewards.mjs --evidence por.json --pool 100000000 --window-hours 24
 - It splits the supplied pool in sompi and reports the undistributed remainder.
 
 The planner never signs or broadcasts a transaction. It has no access to a wallet.
-A real payout still needs a distributor with published rules and balances, or an
-escrow/covenant that this pilot does not have.
+It can also read a monitor ledger directly (`--ledger por-ledger.jsonl`) and apply
+a published policy (`--policy rewards-policy.json`). See
+[REWARDS_POLICY.md](REWARDS_POLICY.md). A real payout still needs a distributor
+with published rules and balances, or an escrow/covenant that this pilot does not
+have.
 
 ## What is still missing
 

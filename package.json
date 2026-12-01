@@ -20,6 +20,7 @@
     "verify": "node scripts/verify-release.mjs",
     "audit": "node peer/audit.mjs",
     "rewards": "node peer/rewards.mjs",
+    "por-monitor": "node peer/por-monitor.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
