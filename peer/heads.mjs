@@ -14,7 +14,9 @@ export class PeerHeads{
   for(const name of await fs.readdir(this.store.base('heads'))){
    if(!/^[a-f0-9]{64}\.json$/.test(name))throw Error('INVALID_HEAD_STORAGE');
    const file=this.store.base('heads',name),stat=await fs.stat(file);if(stat.size>512*1024)throw Error('HEAD_HISTORY_LIMIT');
-   const records=JSON.parse(await fs.readFile(file,'utf8')),root=name.slice(0,-5);verifyHeadChain(records,{rootManifestId:root});
+   const root=name.slice(0,-5);
+   if(this.store.isRemoved(root)){this.store.usedBytes=Math.max(0,this.store.usedBytes-stat.size);await fs.rm(file);continue;}
+   const records=JSON.parse(await fs.readFile(file,'utf8'));verifyHeadChain(records,{rootManifestId:root});
    for(const record of records)this.bind(record.body,{historical:true});
    this.chains.set(root,records);this.store.usedBytes+=stat.size;
   }
@@ -22,12 +24,14 @@ export class PeerHeads{
   for(const name of await fs.readdir(this.store.base('head-conflicts'))){
    if(!/^[a-f0-9]{64}\.json$/.test(name))throw Error('INVALID_HEAD_STORAGE');
    const file=this.store.base('head-conflicts',name),stat=await fs.stat(file);if(stat.size>1024*1024)throw Error('HEAD_HISTORY_LIMIT');
-   const value=JSON.parse(await fs.readFile(file,'utf8')),root=name.slice(0,-5);verifyHeadFork(value,{rootManifestId:root});const first=value.left[0].body,job=this.store.job(root);
+   const root=name.slice(0,-5);
+   if(this.store.isRemoved(root)){this.store.usedBytes=Math.max(0,this.store.usedBytes-stat.size);await fs.rm(file);continue;}
+   const value=JSON.parse(await fs.readFile(file,'utf8'));verifyHeadFork(value,{rootManifestId:root});const first=value.left[0].body,job=this.store.job(root);
    if(!job.lastConfirmedAt||job.manifest.author_pubkey!==first.author_pubkey||this.store.metadata(job).merkleRoot!==first.originalMerkleRoot||job.transactionId!==first.transactionId)throw Error('INVALID_HEAD_CONFLICT_PROOF');
    this.conflicts.set(root,value);this.store.usedBytes+=stat.size;
   }
  }
- chain(root){if(!isDigest(root)||!this.chains.has(root))throw Error('HEAD_NOT_FOUND');return this.chains.get(root);}
+ chain(root){if(this.store.isRemoved(root))throw Error('PUBLICATION_REMOVED');if(!isDigest(root)||!this.chains.has(root))throw Error('HEAD_NOT_FOUND');return this.chains.get(root);}
  current(root){if(this.conflicts.has(root))throw Error('HEAD_SEQUENCE_CONFLICT');return verifyHeadChain(this.chain(root),{rootManifestId:root});}
  compare(records){const head=verifyHeadChain(records),local=this.chains.get(head.rootManifestId);if(local&&local[0].body.author_pubkey!==head.author_pubkey)throw Error('ORIGINAL_AUTHOR_REQUIRED');if(this.conflicts.has(head.rootManifestId)||local&&headRelation(local,records)==='conflict')throw Error('HEAD_SEQUENCE_CONFLICT');return local?headRelation(local,records):'ahead';}
  async conflict(root,left,right){
@@ -38,6 +42,7 @@ export class PeerHeads{
  }
  async checkRemote(records){return this.store.serialized(async()=>{
   const remote=verifyHeadChain(records),local=this.chains.get(remote.rootManifestId);
+  if(this.store.isRemoved(remote.rootManifestId))return 'removed';
   if(local&&local[0].body.author_pubkey!==remote.author_pubkey)throw Error('ORIGINAL_AUTHOR_REQUIRED');
   if(local&&headRelation(local,records)==='conflict')await this.conflict(remote.rootManifestId,local,records);
   return this.compare(records);
@@ -49,6 +54,7 @@ export class PeerHeads{
  }
  async reconcile(records){return this.store.serialized(async()=>{
   const head=verifyHeadChain(records),root=head.rootManifestId,local=this.chains.get(root);
+  if(this.store.isRemoved(root))return {changed:false,relation:'removed'};
   if(local&&local[0].body.author_pubkey!==head.author_pubkey)throw Error('ORIGINAL_AUTHOR_REQUIRED');
   if(local&&headRelation(local,records)==='conflict')await this.conflict(root,local,records);
   const relation=this.compare(records);if(relation!=='ahead')return {changed:false,relation};
@@ -62,7 +68,7 @@ export class PeerHeads{
   if(this.store.usedBytes+Buffer.byteLength(data)-prior>this.store.quotaBytes)throw Error('STORAGE_QUOTA_EXCEEDED');
   await this.atomic(this.store.base('heads',root+'.json'),data);this.store.usedBytes+=Buffer.byteLength(data)-prior;this.chains.set(root,records);return {changed:true,relation};
  });}
- replicationState(root){const conflict=this.conflicts.get(root),records=this.chains.get(root)||conflict?.left;if(!records)throw Error('HEAD_NOT_FOUND');return {records,...(conflict?{conflict}:{})};}
+ replicationState(root){if(this.store.isRemoved(root))throw Error('PUBLICATION_REMOVED');const conflict=this.conflicts.get(root),records=this.chains.get(root)||conflict?.left;if(!records)throw Error('HEAD_NOT_FOUND');return {records,...(conflict?{conflict}:{})};}
  bind(body,{historical=false}={}){
   const job=this.store.job(body.manifestId),meta=this.store.metadata(job);
   if((historical?!job.lastConfirmedAt:job.state!=='CONFIRMED')||job.manifest.author_pubkey!==body.author_pubkey||meta.merkleRoot!==body.merkleRoot||job.transactionId!==body.transactionId||job.name!==body.name)throw Error('HEAD_CONFIRMED_PAYMENT_REQUIRED');

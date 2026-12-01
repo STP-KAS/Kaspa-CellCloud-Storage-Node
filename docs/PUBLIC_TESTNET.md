@@ -320,7 +320,16 @@ A Vault exposes only its encrypted blob, size and wallet to the node.
 
 There is no automatic payment to operators, guaranteed retention or Proof of
 Retrievability. Define an acceptable-use policy, respond to reports and keep the
-upload token private.
+upload token private. To remove one publication, stop the node and run:
+
+```sh
+node bin/cellcloud-node.mjs remove --config cellcloud-node.json --manifest <ROOT_MANIFEST_ID>
+```
+
+The command removes the root and its revisions, cells not shared by another
+publication, the head chain and any conflict, and writes a tombstone that blocks
+replication and re-upload of the same manifest. It does not delete copies on
+other nodes, backups or content already downloaded by third parties.
 
 - Acceptable use: <https://github.com/bananaishere/kaspacellcloud/blob/main/docs/ACCEPTABLE_USE.md>
 - Security model: <https://github.com/bananaishere/kaspacellcloud/blob/main/docs/SECURITY_MODEL.md>

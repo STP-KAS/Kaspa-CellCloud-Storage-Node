@@ -53,6 +53,16 @@ test('an operator can block a wallet from future public uploads',async t=>{
  await assert.rejects(()=>p.request('open',args),/UPLOAD_WALLET_BLOCKED/);
  assert.equal(f.store.jobs.size,0);
 });
+test('an operator can remove a publication and its tombstone survives restart',async t=>{
+ const f=await fixture(t),client=await f.connect();await f.authenticate(client);const {file,p,args}=await f.publication('remove me');
+ await client.request('open',args);
+ for(const cell of await encodeFileStripe(file,p.manifest.files[0],0))await client.request('put',{id:p.id,file:0,stripe:0,shard:cell.shard,proof:cell.proof},cell.bytes);
+ const before=f.store.usedBytes,result=await f.store.remove(p.id);
+ assert.equal(result.removed,true);assert.equal(result.root,p.id);assert.equal(f.store.jobs.size,0);assert.equal(f.store.isRemoved(p.id),true);assert.ok(f.store.usedBytes<before);
+ await assert.rejects(()=>client.request('manifest',{manifestId:p.id}),/PUBLICATION_REMOVED|PUBLICATION_NOT_FOUND/);
+ const fresh=await new PeerStore({directory:f.directory,rpc:{},publicUploads:{enabled:true}}).init();
+ try{assert.equal(fresh.isRemoved(p.id),true);await assert.rejects(()=>fresh.open(args,owner(key)),/PUBLICATION_REMOVED/);}finally{fresh.close();}
+});
 test('wallet admission uploads bounded cells, keeps unpaid content inaccessible, and isolates resume/payment/head operations from other wallets',async t=>{
  const f=await fixture(t),a=await f.connect();await f.authenticate(a);const {file,p,args}=await f.publication('Public admission fixture');
  await a.request('open',args);for(const cell of await encodeFileStripe(file,p.manifest.files[0],0))await a.request('put',{id:p.id,file:0,stripe:0,shard:cell.shard,proof:cell.proof},cell.bytes);

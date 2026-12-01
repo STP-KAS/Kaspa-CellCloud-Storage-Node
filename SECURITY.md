@@ -22,6 +22,10 @@ storage runtime, without an independent production security audit.
 - Public uploads are opt-in. Keep them off until you are ready to host public
   content. Use quotas and `blockedAuthors` to refuse future uploads from
   specific author keys.
+- To take down one publication, stop the node and run
+  `node bin/cellcloud-node.mjs remove --config FILE --manifest ID`. The tombstone
+  blocks replication and re-upload of the same manifest; it does not delete
+  copies on other nodes or backups.
 - Do not expose the data directory as static HTTP content or commit it.
   Review `.gitignore` and use a private configuration directory.
 - Backups are not encrypted by the folder format. Store encrypted backups

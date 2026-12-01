@@ -35,6 +35,7 @@ export class PeerReplicator{
    const remoteRoots=new Set(index.heads.map(row=>row.root)),remoteIds=new Set(index.publications.map(row=>row.id));
    remoteBehind=[...this.store.heads.chains.keys()].filter(root=>!remoteRoots.has(root)).length;
    const fetch=async(id,requiredTransaction)=>{
+    if(this.store.isRemoved(id))return;
     if(visited.has(id))return;visited.add(id);const local=this.store.jobs.get(id);
     if(requiredTransaction&&local?.transactionId&&local.transactionId!==requiredTransaction)throw Error('REPLICA_RECEIPT_CONFLICT');
     if(!force&&local?.state==='CONFIRMED'&&this.store.now()-(this.checked.get(id)||0)<this.repairIntervalMs)return;
@@ -42,6 +43,7 @@ export class PeerReplicator{
     const result=await this.data.receive(record,position=>peer.request('get',position));this.checked.set(id,this.store.now());totals.cells+=result.cells;if(result.imported)totals.publications++;
    };
    for(const row of index.heads){
+    if(this.store.isRemoved(row.root))continue;
     try{
      const state=await peer.request('replicaHead',{rootManifestId:row.root});
      if(state.conflict){verifyHeadFork(state.conflict,{rootManifestId:row.root});await fetch(row.root,state.conflict.left[0].body.transactionId);await this.store.heads.acceptConflict(state.conflict);throw Error('HEAD_SEQUENCE_CONFLICT');}
@@ -52,8 +54,8 @@ export class PeerReplicator{
      const merged=await this.store.heads.reconcile(state.records);if(merged.changed){totals.heads++;this.log({event:'replica-head-applied',source:descriptor.nodeId,root:row.root,revision:head.revision});}
     }catch(error){errors.push({root:row.root,code:error.message});this.log({event:'replica-head-pending',source:descriptor.nodeId,root:row.root,code:error.message});}
    }
-   for(const row of index.publications)try{await fetch(row.id,row.transactionId);}catch(error){errors.push({manifest:row.id,code:error.message});}
-   for(const job of this.store.jobs.values())if(job.state==='CONFIRMED'){
+   for(const row of index.publications)try{if(!this.store.isRemoved(row.id))await fetch(row.id,row.transactionId);}catch(error){errors.push({manifest:row.id,code:error.message});}
+   for(const job of this.store.jobs.values())if(job.state==='CONFIRMED'&&!this.store.isRemoved(job.id)){
     const key=descriptor.nodeId+job.id;
     if(!remoteIds.has(job.id)){this.receipts.delete(key);continue;}
     try{
@@ -62,7 +64,7 @@ export class PeerReplicator{
      this.receipts.set(key,{receipt});
     }catch(error){this.receipts.set(key,{error:error.message});errors.push({manifest:job.id,code:error.message});}
    }
-   const outgoingMissing=[...this.store.jobs.values()].filter(job=>job.state==='CONFIRMED'&&!remoteIds.has(job.id)).length,pending=errors.length>0||remoteBehind>0||outgoingMissing>0;
+   const outgoingMissing=[...this.store.jobs.values()].filter(job=>job.state==='CONFIRMED'&&!this.store.isRemoved(job.id)&&!remoteIds.has(job.id)).length,pending=errors.length>0||remoteBehind>0||outgoingMissing>0;
    this.states.set(descriptor.nodeId,{online:true,pending,checkedAt:this.store.now(),...totals,remoteBehind,outgoingMissing,errors});
    if(totals.cells||totals.heads||totals.publications)this.log({event:'replication-complete',source:descriptor.nodeId,...totals,pending});
   }catch(error){this.states.set(descriptor.nodeId,{online:false,pending:true,checkedAt:this.store.now(),...totals,errors:[{code:error.message}]});this.log({event:'replica-unavailable',source:descriptor.nodeId,code:error.message});}

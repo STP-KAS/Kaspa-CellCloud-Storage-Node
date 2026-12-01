@@ -113,6 +113,25 @@ replicação e não implementa remuneração, retenção contratual ou PoR.
 Enviar 95% para a pool não distribui automaticamente KAS aos peers. Não anunciar
 ganhos nem aceitar ficheiros únicos de terceiros com base nesta preparação.
 
+## Remover uma publicação
+
+Para retirar uma publicação do nó, parar primeiro o serviço (o diretório só pode
+ter um processo) e executar na pasta do nó:
+
+```sh
+node bin/cellcloud-node.mjs remove --config cellcloud-node.json --manifest <ROOT_MANIFEST_ID>
+```
+
+Pode indicar o manifesto raiz ou uma revisão; o comando resolve a raiz e remove
+as revisões associadas. Remove os jobs, as células que não são partilhadas por
+outra publicação, o histórico de cabeças e o conflito, e grava um **tombstone**
+em `removed.json`.
+
+O tombstone impede que a replicação volte a importar a publicação e recusa um
+novo upload do mesmo manifesto. Não apaga cópias noutros nós, backups, links já
+descarregados ou conteúdo que já tenha sido copiado por terceiros. Depois de
+remover, voltar a iniciar o nó.
+
 ## Proteção e abuso
 
 Uploads públicos continuam desligados por omissão. O operador controla a quota,

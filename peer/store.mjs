@@ -25,7 +25,7 @@ export class PeerStore{
  constructor({directory,network='testnet-10',quotaBytes=1024**3,rpc,now=()=>Date.now(),publicUploads,blockedAuthors=[],distributedUploads=false}){
   if(!Number.isSafeInteger(quotaBytes)||quotaBytes<CELL*N)throw Error('INVALID_STORAGE_QUOTA');
   Object.assign(this,{directory:path.resolve(directory),network:networkId(network),quotaBytes,rpc,now});this.jobs=new Map();this.manifests=new Map();this.usedBytes=0;this.queue=Promise.resolve();
-  this.replicaPeers=[];this.replicaReservedBytes=0;this.distributedUploads=distributedUploads===true;this.blockedAuthors=new Set(blockedAuthors);
+  this.replicaPeers=[];this.replicaReservedBytes=0;this.distributedUploads=distributedUploads===true;this.blockedAuthors=new Set(blockedAuthors);this.removed=new Set();
   this.publicUploads=publicUploadPolicy(publicUploads);if(this.publicUploads.enabled&&this.network!=='testnet-10')throw Error('PUBLIC_UPLOADS_TESTNET_ONLY');
  }
  async init(){
@@ -36,8 +36,13 @@ export class PeerStore{
    // Only our exact generated basename is removed, never a committed record.
    for(const entry of await fs.readdir(this.base(dir),{withFileTypes:true}))if(entry.isFile()&&/^[a-f0-9]{64}(?:\.json)?\.[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.tmp$/.test(entry.name))await fs.rm(this.base(dir,entry.name));
   }
-  const identityPath=path.join(this.directory,'identity.private.json');
-  let identity;try{identity=JSON.parse(await fs.readFile(identityPath,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;identity={version:1,secret:randomBytes(32).toString('hex')};try{await fs.writeFile(identityPath,JSON.stringify(identity),{flag:'wx',mode:0o600});}catch(error){if(error.code!=='EEXIST')throw error;identity=JSON.parse(await fs.readFile(identityPath,'utf8'));}}
+  const removedFile=this.base('removed.json');
+  try{
+   const raw=await fs.readFile(removedFile,'utf8'),value=JSON.parse(raw);
+   if(value?.version!==1||!Array.isArray(value.ids)||value.ids.length>4096||value.ids.some(id=>!isDigest(id)))throw Error('INVALID_REMOVED_TOMBSTONES');
+   this.removed=new Set(value.ids);this.usedBytes+=Buffer.byteLength(raw);
+  }catch(error){if(error.code!=='ENOENT')throw error;}
+  const identityPath=path.join(this.directory,'identity.private.json');  let identity;try{identity=JSON.parse(await fs.readFile(identityPath,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;identity={version:1,secret:randomBytes(32).toString('hex')};try{await fs.writeFile(identityPath,JSON.stringify(identity),{flag:'wx',mode:0o600});}catch(error){if(error.code!=='EEXIST')throw error;identity=JSON.parse(await fs.readFile(identityPath,'utf8'));}}
   if(identity.version!==1||!isDigest(identity.secret))throw Error('INVALID_NODE_IDENTITY');
   this.secret=hexToBytes(identity.secret);this.publicKey=bytesToHex(ed25519.getPublicKey(this.secret));this.nodeId=hash(hexToBytes(this.publicKey));
   const grantPath=path.join(this.directory,'upload-token.private.json');
@@ -76,6 +81,50 @@ export class PeerStore{
   if(body.writesEnabled&&this.publicUploads.enabled)body.vaultVersion=1;
   return {body,signature:bytesToHex(ed25519.sign(utf8(canonicalJson(body)),this.secret))};
  }
+ isRemoved(id){return isDigest(id)&&this.removed.has(id);}
+ async saveRemoved(ids=this.removed){
+  const list=[...new Set(ids)].sort();if(list.length>4096||list.some(id=>!isDigest(id)))throw Error('INVALID_REMOVED_TOMBSTONES');
+  const file=this.base('removed.json'),text=JSON.stringify({version:1,ids:list})+'\n';
+  let prior=0;try{prior=(await fs.stat(file)).size;}catch(error){if(error.code!=='ENOENT')throw error;}
+  await atomic(file,text);this.usedBytes+=Buffer.byteLength(text)-prior;this.removed=new Set(list);return list;
+ }
+ async remove(id){
+  if(!isDigest(id))throw Error('INVALID_MANIFEST');
+  return this.serialized(async()=>{
+   let root=id;const job=this.jobs.get(id);
+   if(job?.update?.rootManifestId)root=job.update.rootManifestId;
+   const chain=this.heads.chains.get(root),rootJob=this.jobs.get(root)||job;
+   if(!rootJob&&!chain){
+    if(this.removed.has(id))return {removed:false,alreadyRemoved:true,root:id,manifests:[id],cells:0,bytesFreed:0};
+    throw Error('PUBLICATION_NOT_FOUND');
+   }
+   const ids=new Set([id,root]);
+   if(chain)for(const record of chain)ids.add(record.body.manifestId);
+   for(const other of this.jobs.values())if(other.update?.rootManifestId===root)ids.add(other.id);
+   const removedDigests=new Set(),kept=new Set();
+   for(const manifestId of ids){const item=this.jobs.get(manifestId);if(item)for(const digest of this.cellDigests(item))removedDigests.add(digest);}
+   for(const [otherId,other] of this.jobs)if(!ids.has(otherId))for(const digest of this.cellDigests(other))kept.add(digest);
+   // Tombstone first: a crash or replication pass cannot silently restore it.
+   await this.saveRemoved(new Set([...this.removed,...ids]));
+   let bytesFreed=0,removedCells=0;
+   for(const manifestId of ids){
+    const item=this.jobs.get(manifestId);if(!item)continue;
+    const file=this.base('jobs',manifestId+'.json');
+    try{const stat=await fs.stat(file);await fs.rm(file);bytesFreed+=stat.size;this.usedBytes=Math.max(0,this.usedBytes-stat.size);}catch(error){if(error.code!=='ENOENT')throw error;}
+    this.jobs.delete(manifestId);this.manifests.delete(manifestId);
+   }
+   for(const digest of removedDigests){
+    if(kept.has(digest))continue;const file=this.base('cells',digest);
+    try{const stat=await fs.stat(file);await fs.rm(file);bytesFreed+=stat.size;this.usedBytes=Math.max(0,this.usedBytes-stat.size);removedCells++;}catch(error){if(error.code!=='ENOENT')throw error;}
+   }
+   for(const [dir,name] of [['heads',root+'.json'],['head-conflicts',root+'.json']]){
+    const file=this.base(dir,name);
+    try{const stat=await fs.stat(file);await fs.rm(file);bytesFreed+=stat.size;this.usedBytes=Math.max(0,this.usedBytes-stat.size);}catch(error){if(error.code!=='ENOENT')throw error;}
+   }
+   this.heads.chains.delete(root);this.heads.conflicts.delete(root);
+   return {removed:true,root,manifests:[...ids],cells:removedCells,bytesFreed};
+  });
+ }
  validateJob(job,id){
   if(job?.version!==1||job.networkId!==this.network||job.id!==id||!['STAGED','SIGNED','CONFIRMED'].includes(job.state)||typeof job.name!=='string'||job.name.length>80)throw Error('INVALID_STORED_JOB');
   this.metadata(job);if(accountScript(job.address)!=='000020'+job.manifest.author_pubkey+'ac')throw Error('AUTHOR_WALLET_MISMATCH');
@@ -99,9 +148,10 @@ export class PeerStore{
   if(this.usedBytes+size-prior>this.quotaBytes)throw Error('STORAGE_QUOTA_EXCEEDED');
   await atomic(file,serialized);this.usedBytes+=size-prior;this.jobs.set(job.id,job);return job;
  }
- job(id){if(!isDigest(id)||!this.jobs.has(id))throw Error('PUBLICATION_NOT_FOUND');return this.jobs.get(id);}
+ job(id){if(!isDigest(id))throw Error('PUBLICATION_NOT_FOUND');if(this.removed.has(id))throw Error('PUBLICATION_REMOVED');if(!this.jobs.has(id))throw Error('PUBLICATION_NOT_FOUND');return this.jobs.get(id);}
  async open({manifestText,id,address,name,update,placement},admission){
   if(this.recoveryReadOnly)throw Error('RECOVERY_VERIFICATION_ONLY');
+  if(this.isRemoved(id)||update?.rootManifestId&&this.isRemoved(update.rootManifestId))throw Error('PUBLICATION_REMOVED');
   requirePaymentNetwork(this.network);if(!this.rpc)throw Error('PEER_PAYMENT_RPC_REQUIRED');
   if(typeof manifestText!=='string'||Buffer.byteLength(manifestText)>16*1024**2||hash(manifestText)!==id)throw Error('MANIFEST_HASH_MISMATCH');
   const manifest=JSON.parse(manifestText),summary=validateManifest(manifest,id);
@@ -222,7 +272,7 @@ export class PeerStore{
   await this.rpc.validate(job.plan,job.expected,job.signedJson);
   return this.serialized(async()=>{const current=this.job(id);if(current.state!=='SIGNED'||current.submissionIntentAt)throw Error('SEND_ALREADY_REQUESTED_RESUME_CONFIRMATION');await this.save({...current,submissionIntentAt:this.now()});return {granted:true,transactionId:current.transactionId};});
  }
- publication(id){const job=this.job(id);if(job.state!=='CONFIRMED')throw Error('PAYMENT_CONFIRMATION_REQUIRED');return {manifest:job.manifest,...this.summary(job)};}
+ publication(id){if(this.removed.has(id))throw Error('PUBLICATION_REMOVED');const job=this.job(id);if(job.state!=='CONFIRMED')throw Error('PAYMENT_CONFIRMATION_REQUIRED');return {manifest:job.manifest,...this.summary(job)};}
  checkUpdateReservation(job){if(job.update&&[...this.jobs.values()].some(other=>other.id!==job.id&&other.update?.rootManifestId===job.update.rootManifestId&&other.update.revision===job.update.revision&&other.state!=='STAGED'))throw Error('UPDATE_ALREADY_STAGED');}
  async get({id,file,stripe,shard}){
   const job=this.job(id);this.publication(id);const expected=this.stripe(job,file,stripe);
