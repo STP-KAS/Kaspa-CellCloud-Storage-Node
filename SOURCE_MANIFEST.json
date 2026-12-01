@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "f6d7608b245c0445eb9ad8247697eb19ce79dd7d",
+  "sourceCommit": "6429fe9bfd0213200631a923ea184ea5bfdcd193",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -48,8 +48,8 @@
     },
     {
       "path": "docs/MAINNET_READINESS.md",
-      "bytes": 2067,
-      "sha256": "6440f49ff8b78ed94cb046096e3a92813447546f1fb8ab6057500f9eb3e3fae4"
+      "bytes": 2059,
+      "sha256": "a7134b7ff1207aa6002ce5f18e14ed6d3a5bc7396293ff0215ec1198aa5ad685"
     },
     {
       "path": "docs/NODE_REPOSITORY.md",
@@ -78,8 +78,8 @@
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 2569,
-      "sha256": "70220e8e02370180468e06c5a2325df6d6eb66908f876966ced0f354fee59119"
+      "bytes": 2826,
+      "sha256": "7f196087584137227c8cfdaa43e03de057375a7ba59e6cd2cf7057b08ba76926"
     },
     {
       "path": "docs/REWARDS_POLICY.md",
@@ -178,8 +178,8 @@
     },
     {
       "path": "peer/mainnet-readiness.mjs",
-      "bytes": 3268,
-      "sha256": "7c50ddc23a0df086927974cc505104dc7aed95491b953d8e195c5d5cab314dd4"
+      "bytes": 3272,
+      "sha256": "21ae093268eb9bed6ec0e0d326d1717e5f88b755c95828c99dfe5539d531a1b3"
     },
     {
       "path": "peer/operator-config.mjs",
@@ -533,8 +533,8 @@
     },
     {
       "path": "windows/build.ps1",
-      "bytes": 4806,
-      "sha256": "78d5754ae25e29314af250696e4dc45a57b6bc56e392bd8a9ee3623ea52aa808"
+      "bytes": 5648,
+      "sha256": "50655de0d1161ae4b871e2dd7b0a52f75032c3468083f36463f0840407f654cd"
     },
     {
       "path": "windows/installer.iss",
@@ -550,6 +550,11 @@
       "path": "windows/NodeWindow.cs",
       "bytes": 41876,
       "sha256": "f077fef28a05e467e00a31da3999fbb2fcde4b89d475f31014584ebc538dc68e"
+    },
+    {
+      "path": "windows/normalize-pe.mjs",
+      "bytes": 3180,
+      "sha256": "1e865bd4c1b90de75edba8151b36d478899dd981b270df6340f0a8f63ba94e13"
     },
     {
       "path": "windows/operator.mjs",
