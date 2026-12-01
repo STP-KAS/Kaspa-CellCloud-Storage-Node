@@ -8,7 +8,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
-$build = Join-Path $root ('.local/windows-build-' + [guid]::NewGuid().ToString('N'))
+$build = Join-Path $root '.local/windows-build-repro'
+if (Test-Path -LiteralPath $build) { Remove-Item -LiteralPath $build -Recurse -Force }
 $payload = (New-Item -ItemType Directory (Join-Path $build 'payload') -Force).FullName
 $app = (New-Item -ItemType Directory (Join-Path $payload 'app')).FullName
 $runtime = (New-Item -ItemType Directory (Join-Path $payload 'runtime')).FullName
