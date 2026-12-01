@@ -51,9 +51,20 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not compile the desktop assistant.' }
 & $NodeExe (Join-Path $PSScriptRoot 'smoke.mjs') $payload $build
 if ($LASTEXITCODE -ne 0) { throw 'The standalone payload failed its private node check.' }
 
+$sourceCommit = (& git -C $root rev-parse HEAD).Trim()
+$epoch = [DateTimeOffset]::FromUnixTimeSeconds([long]((& git -C $root show -s --format=%ct HEAD).Trim())).UtcDateTime
+Get-ChildItem -LiteralPath $payload -Recurse -File | ForEach-Object { $_.LastWriteTimeUtc = $epoch }
+& $NodeExe (Join-Path $PSScriptRoot 'payload.mjs') create --root $payload --source-commit $sourceCommit
+if ($LASTEXITCODE -ne 0) { throw 'Could not create the payload manifest.' }
+& $NodeExe (Join-Path $PSScriptRoot 'payload.mjs') verify --root $payload
+if ($LASTEXITCODE -ne 0) { throw 'The payload manifest does not match the staged files.' }
+$payloadManifest = Join-Path $build 'CellCloud-Node-Payload.json'
+Copy-Item -LiteralPath (Join-Path $payload 'PAYLOAD_MANIFEST.json') -Destination $payloadManifest
+
 & $InnoCompiler /Q "/DPayloadDir=$payload" "/O$build" (Join-Path $PSScriptRoot 'installer.iss')
 if ($LASTEXITCODE -ne 0) { throw 'Could not compile the installer.' }
 $installer = Join-Path $build 'CellCloud-Node-Testnet-Windows-x64.exe'
 $hash = (Get-FileHash -LiteralPath $installer).Hash.ToLowerInvariant()
 Set-Content -LiteralPath ($installer + '.sha256') -Encoding ascii -Value "$hash  CellCloud-Node-Testnet-Windows-x64.exe"
+Write-Output $payloadManifest
 Write-Output $installer

@@ -37,6 +37,24 @@ node scripts/provenance.mjs verify provenance.json --installer CellCloud-Node.ex
 
 CI creates and verifies both artifacts on every push.
 
+## Payload manifest
+
+The Windows build stages the runtime, the app, dependencies and the k@sMail kit,
+then sets every staged file timestamp to the source commit time and writes
+`PAYLOAD_MANIFEST.json` inside the payload. A copy is published as
+`CellCloud-Node-Payload.json`.
+
+```sh
+node windows/payload.mjs verify --root <payload>
+```
+
+The manifest records every relative path, size and SHA-256, plus a combined
+`payloadSha256`. It excludes itself and rejects links or special files. The build
+creates and verifies it before Inno Setup runs.
+
+The payload is deterministic and independently verifiable. The installer wrapper
+around it may still differ between builds because of Inno Setup metadata.
+
 ## What is still not reproducible
 
 - Inno Setup adds timestamps and its own metadata to the installer.
