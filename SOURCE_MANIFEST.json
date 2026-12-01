@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "4447fdbee605a3983fbadede3444a70e79035546",
+  "sourceCommit": "1b512bdf7ae4fe0e5bcdb8efe70905cb08ac9eec",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -48,8 +48,8 @@
     },
     {
       "path": "docs/MAINNET_READINESS.md",
-      "bytes": 2059,
-      "sha256": "a7134b7ff1207aa6002ce5f18e14ed6d3a5bc7396293ff0215ec1198aa5ad685"
+      "bytes": 2070,
+      "sha256": "f240b71e4d114429f1b6c243235eb5a10157063e2a115453d9acab7b5f0a5018"
     },
     {
       "path": "docs/NODE_REPOSITORY.md",
@@ -78,8 +78,8 @@
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 2772,
-      "sha256": "a096b967629fe7975258bb3a9b385bc1319a5c4f54a29d254c104f562bd9a2e1"
+      "bytes": 2948,
+      "sha256": "633b03e9f8e2aec6d0e7a0e4c1497defa06218aeca41258a8b362316b4c21bc6"
     },
     {
       "path": "docs/REWARDS_POLICY.md",
@@ -178,8 +178,8 @@
     },
     {
       "path": "peer/mainnet-readiness.mjs",
-      "bytes": 3272,
-      "sha256": "21ae093268eb9bed6ec0e0d326d1717e5f88b755c95828c99dfe5539d531a1b3"
+      "bytes": 3279,
+      "sha256": "78fa0a50043dcf33ee17075fe85bb0159ccaaa105cf86ab23d019147708ddb0f"
     },
     {
       "path": "peer/operator-config.mjs",
