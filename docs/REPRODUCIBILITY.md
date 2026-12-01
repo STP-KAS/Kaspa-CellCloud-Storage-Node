@@ -53,11 +53,15 @@ The manifest records every relative path, size and SHA-256, plus a combined
 creates and verifies it before Inno Setup runs.
 
 The payload is deterministic and independently verifiable. The installer wrapper
-around it may still differ between builds because of Inno Setup metadata.
+around it may still differ between builds because of Inno Setup metadata. In two
+local builds the payload hash was identical (`0979c0ac…`), while the installer
+hash differed; the differing bytes were in the final embedded block, not in the
+staged payload.
 
 ## What is still not reproducible
 
-- Inno Setup adds timestamps and its own metadata to the installer.
+- Inno Setup adds timestamps and an embedded block to the installer; the wrapper
+  is not bit-for-bit reproducible even when the payload is.
 - The installer embeds Node.js, Caddy and the k@sMail kit; their builds are not
   reproduced here.
 - Windows Authenticode signing is not present.

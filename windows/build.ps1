@@ -40,6 +40,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not install the locked k@sMail dependenc
 
 & pnpm.cmd --dir $app install --prod --frozen-lockfile --ignore-scripts --config.node-linker=hoisted
 if ($LASTEXITCODE -ne 0) { throw 'Could not install the locked runtime dependencies.' }
+foreach ($modules in @((Join-Path $app 'node_modules'), (Join-Path $app 'mail-kit\node_modules'))) {
+    Remove-Item -LiteralPath (Join-Path $modules '.bin') -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath (Join-Path $modules '.modules.yaml') -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath (Join-Path $modules '.pnpm-workspace-state-v1.json') -Force -ErrorAction SilentlyContinue
+}
 if (Get-ChildItem -LiteralPath $app -Recurse -Attributes ReparsePoint) { throw 'Packaging requires real files rather than junctions or links.' }
 
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
@@ -47,6 +52,8 @@ $desktop = Join-Path $payload 'CellCloudNode.exe'
 $logo = Join-Path $PSScriptRoot 'assets/kaspa.png'
 & $compiler /nologo /target:winexe /platform:x64 /reference:System.Web.Extensions.dll "/resource:$logo,CellCloud.NodeIcon.png" "/out:$desktop" (Join-Path $PSScriptRoot 'NodeWindow.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Could not compile the desktop assistant.' }
+& $NodeExe (Join-Path $PSScriptRoot 'normalize-pe.mjs') $desktop
+if ($LASTEXITCODE -ne 0) { throw 'Could not normalize the desktop executable.' }
 
 & $NodeExe (Join-Path $PSScriptRoot 'smoke.mjs') $payload $build
 if ($LASTEXITCODE -ne 0) { throw 'The standalone payload failed its private node check.' }
@@ -66,5 +73,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not compile the installer.' }
 $installer = Join-Path $build 'CellCloud-Node-Testnet-Windows-x64.exe'
 $hash = (Get-FileHash -LiteralPath $installer).Hash.ToLowerInvariant()
 Set-Content -LiteralPath ($installer + '.sha256') -Encoding ascii -Value "$hash  CellCloud-Node-Testnet-Windows-x64.exe"
+$provenance = Join-Path $build 'CellCloud-Node-Provenance.json'
+& $NodeExe (Join-Path $root 'scripts/provenance.mjs') create --installer $installer --out $provenance
+if ($LASTEXITCODE -ne 0) { throw 'Could not create the provenance record.' }
 Write-Output $payloadManifest
+Write-Output $provenance
 Write-Output $installer

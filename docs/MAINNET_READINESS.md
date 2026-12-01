@@ -27,7 +27,7 @@ The report has three parts:
 | Blocker | Status | Why |
 | --- | --- | --- |
 | Independent security audit | open | No third-party review |
-| Reproducible build | partial | Source bundle and provenance exist; the installer is not bit-for-bit reproducible |
+| Reproducible build | partial | Staged payload is deterministic and hashed; the Inno Setup wrapper is not |
 | Authenticode signing | open | Windows shows an unknown publisher |
 | Sybil resistance | partial | Unique addresses and a minimum balance raise cost only |
 | Escrow or distributor | partial | Public distributor and verifier, but funds stay custodial |
