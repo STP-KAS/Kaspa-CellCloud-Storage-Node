@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "8af37ed2526e181c9cecca282dd979e28c9dc3dd",
+  "sourceCommit": "97bd74a8665e44701c63d2adc9f987da5efe7f73",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -39,7 +39,7 @@
     {
       "path": "README.md",
       "bytes": 6764,
-      "sha256": "74a6d534812449e39f7814dad27fb8c93e1300c0710a5ddca77881033a09df68"
+      "sha256": "7ada65fbb8c2fc40930489a5db0f7d60bc76c22a644f10f54ad2bb0aba292c6e"
     },
     {
       "path": "SECURITY.md",
@@ -64,12 +64,12 @@
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 22481,
-      "sha256": "216433d9033d4d020d2bf48ad4f096ea63f446ee4f8b27184d48401b5bb283b9"
+      "sha256": "7a181e5e8bdb458a78bcdf0e40e44c162ffe8848165330003b2b2b7f5ba2c594"
     },
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11170,
-      "sha256": "a288fc60bc09d6f7195b35e82e598e3e62d03be5b74bc896438164a363b1007b"
+      "sha256": "888ed309f0d863f8825abe492d7d759ba99139ec8ed5a954952c100a98165944"
     },
     {
       "path": "lab/kaspa/payment.mjs",
@@ -444,7 +444,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "6315a67041e68f4bedc54051e8894a282a7bda4faa886b46b85bccd043d0a4e8"
+      "sha256": "4f1d5ef2f3679fb822a8609911d6f72badb63c48d7a47bc017a9baff935d0825"
     },
     {
       "path": "windows/mail.mjs",
