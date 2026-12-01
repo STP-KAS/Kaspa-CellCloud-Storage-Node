@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "cff6236295012d5ab93aec7c53431fe3bd24e708",
+  "sourceCommit": "c38024127592d772a2f1ee34afbc9cd6d70cfdf0",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -18,8 +18,8 @@
     },
     {
       "path": ".github/workflows/check.yml",
-      "bytes": 557,
-      "sha256": "b1ece84e3ba16c976411be608e0bcc958c0d6f2480866dde86a651986c91f43c"
+      "bytes": 897,
+      "sha256": "be0d17a6af7a9079a7773fbfd7d513a5830b86603166d523106d5a419b5cdc2e"
     },
     {
       "path": ".github/workflows/mail-directory.yml",
@@ -38,8 +38,8 @@
     },
     {
       "path": "docs/AUDIT.md",
-      "bytes": 2101,
-      "sha256": "dc1ac89713350597f6c995294e8ac215314f8a59a9c19c7d2096949f7a9e53f3"
+      "bytes": 2361,
+      "sha256": "32cff1d02963497a403f8806bd253e8cac960c3f30491d8548a4b689600b52ab"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -48,8 +48,8 @@
     },
     {
       "path": "docs/MAINNET_READINESS.md",
-      "bytes": 2018,
-      "sha256": "24fe455cf5ebcfe3af12c6ad9c8a200c838dfba1f69487a28784408813d02c25"
+      "bytes": 2067,
+      "sha256": "6440f49ff8b78ed94cb046096e3a92813447546f1fb8ab6057500f9eb3e3fae4"
     },
     {
       "path": "docs/NODE_REPOSITORY.md",
@@ -75,6 +75,11 @@
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 22553,
       "sha256": "ee8660a1a414b6466729403cae26dd34a4c5b6d0cc752f5291ec698f69ce264f"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "bytes": 1870,
+      "sha256": "d7f275c7ac6694d52c88cc53f3febd739a4dc9e0f0b26ed76abeb130bc98647d"
     },
     {
       "path": "docs/REWARDS_POLICY.md",
@@ -143,8 +148,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 1354,
-      "sha256": "1baaef4c90aa740303055f8e10faf4c7f879eabcc56e5fa9b37f34b4037913d8"
+      "bytes": 1590,
+      "sha256": "3f536d265a2ea0d0ac18c90c0921e3e24e474f25c1b40bb3b3f1a2f5a486b58b"
     },
     {
       "path": "peer/audit.mjs",
@@ -173,8 +178,8 @@
     },
     {
       "path": "peer/mainnet-readiness.mjs",
-      "bytes": 3221,
-      "sha256": "16ea4ee7b6270f4a9095aa97f8b9a70691db39ac43d24894dc3a4d944bf436d7"
+      "bytes": 3268,
+      "sha256": "7c50ddc23a0df086927974cc505104dc7aed95491b953d8e195c5d5cab314dd4"
     },
     {
       "path": "peer/operator-config.mjs",
@@ -355,6 +360,16 @@
       "path": "scripts/prepare-peer-config.mjs",
       "bytes": 1039,
       "sha256": "2b163118146ab48bb681481c5e5f304920f505759f562391d8d57b4de0e644bd"
+    },
+    {
+      "path": "scripts/provenance.mjs",
+      "bytes": 4454,
+      "sha256": "648d1dd6dd9b5ea0d584021b2fbc59b93734b0defbaa6fdcc5906ab1363bf7c0"
+    },
+    {
+      "path": "scripts/source-bundle.mjs",
+      "bytes": 5025,
+      "sha256": "adc3da1d369cb92c2102ff6927d7727f8fed5a7c232a43793ab56dcd26b0ee0a"
     },
     {
       "path": "scripts/update-mail-directory.mjs",
