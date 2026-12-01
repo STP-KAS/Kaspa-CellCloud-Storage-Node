@@ -25,6 +25,9 @@ function clientAddress(req){
 for(const code of ['INVALID_HEAD_FIELDS','INVALID_HEAD_PROTOCOL','INVALID_HEAD_DIGEST','INVALID_HEAD_NAME','INVALID_HEAD_TIME','HEAD_HISTORY_LIMIT','INVALID_HEAD_SEQUENCE','INVALID_HEAD_RECORD','HEAD_SIGNATURE_INVALID','HEAD_GENESIS_REQUIRED','HEAD_SEQUENCE_CONFLICT','HEAD_ROOT_MISMATCH','ORIGINAL_AUTHOR_REQUIRED','VERSION_CONSISTENCY_ERROR','HEAD_NOT_FOUND','HEAD_CONFIRMED_PAYMENT_REQUIRED','UPDATE_PAYMENT_REQUIRED','ORIGINAL_PAYMENT_REQUIRED','HEAD_ALREADY_EXISTS','HEAD_REVIEW_EXPIRED','UPDATE_ALREADY_STAGED'])publicErrors.add(code);
 for(const code of ['REPLICA_AUTH_REQUIRED','REPLICA_READ_ONLY','INVALID_REPLICA_RECORD','REPLICA_PAYMENT_UNCONFIRMED','REPLICA_RECEIPT_CONFLICT','INVALID_HEAD_CONFLICT_PROOF'])publicErrors.add(code);
 publicErrors.add('INVALID_STORAGE_RECEIPT');
+publicErrors.add('INVALID_RETENTION_RECEIPT');
+publicErrors.add('RETENTION_RECEIPT_EXPIRED');
+publicErrors.add('RETENTION_RATE_LIMIT');
 for(const code of ['INVALID_CELL_PLACEMENT','CELL_PLACEMENT_UNAVAILABLE','CELL_PLACEMENT_CHANGED','CELL_ASSIGNED_TO_ANOTHER_NODE','PLACEMENT_RECEIPTS_REQUIRED','INVALID_PLACEMENT_RECEIPT','PLACEMENT_COORDINATOR_REQUIRED','INVALID_PLACEMENT_HEAD','REPLICA_PARTIAL_STORAGE'])publicErrors.add(code);
 publicErrors.add('ROLLBACK_TARGET_NOT_IN_HISTORY');
 publicErrors.add('RECOVERY_VERIFICATION_ONLY');
@@ -55,7 +58,7 @@ export async function startPeerServer({store,host='127.0.0.1',port=0,origins=[],
   });
  });
  function attach(ws,origin,{readOnly=false,replicaOnly=false,relayed=false,ip='unknown'}={}){
-  let greeted=false,authenticated=false,replicaAuthenticated=false,replicaChallenge,uploadChallenge,uploadSession,authAttempts=0,queue=Promise.resolve(),waiting=0;ws.alive=true;
+  let greeted=false,authenticated=false,replicaAuthenticated=false,replicaChallenge,uploadChallenge,uploadSession,authAttempts=0,retentionAttempts=0,queue=Promise.resolve(),waiting=0;ws.alive=true;
   ws.on('error',()=>{});ws.on('pong',()=>ws.alive=true);
   const send=value=>{if(ws.readyState===1)ws.send(JSON.stringify(value));};
   ws.on('message',(data,isBinary)=>{
@@ -106,6 +109,7 @@ export async function startPeerServer({store,host='127.0.0.1',port=0,origins=[],
       else if(request.operation==='auth'){if(readOnly||relayed)throw Error('UPLOAD_AUTHORIZATION_REQUIRED');store.auth(args.token);authenticated=true;uploadSession=null;result={authenticated:true};}
       else if(request.operation==='replicaStatus'){result=store.replicationStatus?.()||{enabled:false,networkId:store.network,peers:[],conflicts:[]};}
       else if(request.operation==='publicationStatus'){store.publication(args.manifestId);result=store.publicationReplication?.(args.manifestId)||{manifestId:args.manifestId,networkId:store.network,peers:[]};}
+      else if(request.operation==='retentionReceipt'){if(++retentionAttempts>32)throw Error('RETENTION_RATE_LIMIT');result=await replicas.retention(args);}
       else if(request.operation==='manifest'){result=store.publication(args.manifestId);}
       else if(request.operation==='resolve'){result=store.heads.resolve(args.rootManifestId);}
       else if(request.operation==='get'){

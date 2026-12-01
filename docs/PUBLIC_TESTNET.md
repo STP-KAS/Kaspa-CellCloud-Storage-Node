@@ -303,6 +303,17 @@ abre **Nós → Registar o meu nó**, preenche nome, endereço e identidade púb
 publica o formulário no GitHub. A app recolhe o registo automaticamente e verifica
 se o nó responde. Mantém o programa ligado. Não publiques o token, chaves ou backups.
 
+## Retention proofs
+
+The node answers `retentionReceipt` with a nonce. It reads the cells it stores
+(all cells, or only its assigned cells in a placement), signs a receipt with the
+Merkle root and the read time, and returns it to the app. The result is complete
+for a node holding the whole publication and partial for a placement node.
+
+The proof is a dated observation; it does not guarantee future availability or
+pay the operator automatically. Keep the disk healthy and the node online so the
+app can renew the proof.
+
 ## Protection and acceptable use
 
 Public uploads are opt-in. Keep them off until you are ready to host public

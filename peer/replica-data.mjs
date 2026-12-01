@@ -8,6 +8,7 @@ import {CELL} from '../protocol/codec.js';
 import {updateIntent} from '../lab/lib/payment-intent.mjs';
 import {accountScript,verifyPaymentReview} from '../src/wallet-verifier.js';
 import {signStorageReceipt} from '../protocol/storage-receipt.js';
+import {signRetentionReceipt} from '../protocol/retention-receipt.js';
 
 export class ReplicaData{
  constructor(store){this.store=store;this.diskChecks=new Map();}
@@ -18,6 +19,14 @@ export class ReplicaData{
   let checkedAt=this.diskChecks.get(manifestId)||0;
   if(s.now()-checkedAt>=30000){await s.complete(job);checkedAt=s.now();this.diskChecks.set(manifestId,checkedAt);}
   return signStorageReceipt(s,{manifestId,transactionId:job.transactionId,merkleRoot:s.metadata(job).merkleRoot,checkedAt,nonce});
+ }
+ async retention({manifestId,nonce}){
+  if(!isDigest(nonce))throw Error('INVALID_RETENTION_RECEIPT');
+  const s=this.store,job=s.job(manifestId);s.publication(manifestId);
+  if(job.placement&&!job.placement.includes(s.nodeId))throw Error('INVALID_CELL_PLACEMENT');
+  let checkedAt=this.diskChecks.get(manifestId)||0;
+  if(s.now()-checkedAt>=30000){await s.complete(job);checkedAt=s.now();this.diskChecks.set(manifestId,checkedAt);}
+  return signRetentionReceipt(s,{manifestId,transactionId:job.transactionId,merkleRoot:s.metadata(job).merkleRoot,checkedAt,nonce,cells:s.cellDigests(job).size,complete:!job.placement});
  }
  inventory(){
   const store=this.store;

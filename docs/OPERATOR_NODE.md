@@ -109,7 +109,7 @@ do operador, retenção permanente ou disponibilidade futura.
 
 A partir de v0.2.0-testnet.4, o operador pode ativar uploads públicos por assinatura de carteira em `publicUploads.enabled`. A ativação é opcional, fica guardada e exige apenas um reinício normal; os utilizadores deixam de precisar do token privado. As instruções de atualização, limites e retoma estão em [Public wallet uploads](PUBLIC_TESTNET.md#public-wallet-uploads-no-shared-token). O acesso privado por token continua disponível. O registo público e a descoberta automática de disponibilidade estão descritos
 em [PUBLIC_TESTNET.md](PUBLIC_TESTNET.md). Esse registo não autoriza uploads ou
-replicação e não implementa remuneração, retenção contratual ou PoR.
+replicação e não implementa remuneração, retenção contratual ou PoR contínuo.
 Enviar 95% para a pool não distribui automaticamente KAS aos peers. Não anunciar
 ganhos nem aceitar ficheiros únicos de terceiros com base nesta preparação.
 
@@ -135,6 +135,17 @@ O tombstone impede que a replicação volte a importar a publicação e recusa u
 novo upload do mesmo manifesto. Não apaga cópias noutros nós, backups, links já
 descarregados ou conteúdo que já tenha sido copiado por terceiros. Depois de
 remover, voltar a iniciar o nó.
+
+## Provas de retenção
+
+O nó responde a `retentionReceipt` com um nonce. Relê as células que guarda
+(todas, ou apenas as atribuídas numa distribuição), assina um recibo com a raiz
+Merkle e o momento da leitura, e devolve-o à app. O resultado é completo para um
+nó que tem a publicação inteira e parcial para um nó de colocação.
+
+A prova é uma observação datada; não garante disponibilidade futura nem paga
+automaticamente o operador. Mantém o disco saudável e o nó online para que a app
+possa renovar a prova.
 
 ## Proteção e abuso
 
