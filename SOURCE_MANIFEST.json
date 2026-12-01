@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "ca917abfc5ff78ddb483465ce371509b30870bc8",
+  "sourceCommit": "610b86774c9107ea897782f74be8a34e761639d2",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -38,8 +38,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6716,
-      "sha256": "21efbfed5e159c2371185e214f8c9bdc33d17898c756d2cac184516c42febb97"
+      "bytes": 6764,
+      "sha256": "7640af18ae4d140a3472e51677c2fe3f908cfe21cc9d771ff665cf717b0dd4dd"
     },
     {
       "path": "SECURITY.md",
@@ -58,13 +58,13 @@
     },
     {
       "path": "docs/OPERATOR_NODE.md",
-      "bytes": 8035,
-      "sha256": "6b886f4419148f49fbda83c697e6328bdecf6df95eb777b664265eb459f1f8f8"
+      "bytes": 8019,
+      "sha256": "6d814dff76bf1bec6e30dc6394265cfa37eb7bc7cda849d90922202c3c12cffd"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
-      "bytes": 20104,
-      "sha256": "f1e98a50d79a449f88e4a3188205bd4c81ea8746a1c0a3d6fe3b8e4944006f02"
+      "bytes": 20161,
+      "sha256": "4146077179dc698601d0af3b2368c461813e2f5114cd3c3666d64990e53356ca"
     },
     {
       "path": "docs/START_HERE.pt.md",
