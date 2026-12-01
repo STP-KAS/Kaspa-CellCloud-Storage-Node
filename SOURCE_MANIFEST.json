@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "610b86774c9107ea897782f74be8a34e761639d2",
+  "sourceCommit": "86aaafcf40d2c34d14cc8c1c3c529a4337bd2627",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -43,8 +43,8 @@
     },
     {
       "path": "SECURITY.md",
-      "bytes": 1469,
-      "sha256": "1b40ae5ca1246df0713b02ccbbd616e3a87b6e35c3e7ed90cd2bf17e22a741a1"
+      "bytes": 2892,
+      "sha256": "8be66cbe0fecfd8ec5ae369f0fb917ed5b22a2e4196133d0f49dc008d1bd9279"
     },
     {
       "path": "bin/cellcloud-node.mjs",
@@ -58,13 +58,13 @@
     },
     {
       "path": "docs/OPERATOR_NODE.md",
-      "bytes": 8019,
-      "sha256": "6d814dff76bf1bec6e30dc6394265cfa37eb7bc7cda849d90922202c3c12cffd"
+      "bytes": 9268,
+      "sha256": "2eaaeeb1c8a316cb10e72f2afd94588b645d523249b0ad7a95782f3588e9b8e8"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
-      "bytes": 20161,
-      "sha256": "4146077179dc698601d0af3b2368c461813e2f5114cd3c3666d64990e53356ca"
+      "bytes": 21291,
+      "sha256": "a3106841cbf5a5c768e74f9703b1b4fbd0d522113c0a4ed9c18dc25d18c4d2af"
     },
     {
       "path": "docs/START_HERE.pt.md",
@@ -123,8 +123,8 @@
     },
     {
       "path": "peer/cli.mjs",
-      "bytes": 6406,
-      "sha256": "257e5e515f21b970f4724a33f75544179eaa36a1ae0b04bf0b8830b179d2b71c"
+      "bytes": 6446,
+      "sha256": "4b81045ba8bdf57be9908afb60b258fdd25ea65176bc2fbacc3e3f089fb2a4af"
     },
     {
       "path": "peer/heads.mjs",
@@ -133,8 +133,8 @@
     },
     {
       "path": "peer/operator-config.mjs",
-      "bytes": 6622,
-      "sha256": "8cab7a46b694bab1535f0248d49f6727e261280d7fa14ea86df40886e7e8a3a6"
+      "bytes": 6872,
+      "sha256": "766f13ec043be4fa136120ec948abeec53f5014e98a8b0a6e23c8b3e836c41f0"
     },
     {
       "path": "peer/operator-doctor.mjs",
@@ -163,13 +163,13 @@
     },
     {
       "path": "peer/server.mjs",
-      "bytes": 13452,
-      "sha256": "89f39f63bc654034762e80a829655a0e4796d0786070bf3ad35c7bafd861e9ce"
+      "bytes": 13476,
+      "sha256": "ff68df45f2dfb4e345ef5124dac8f8e8aea22d68d1fb56d78d288044f5afd8b3"
     },
     {
       "path": "peer/store.mjs",
-      "bytes": 20627,
-      "sha256": "88afc5977190ed89955c1df1118af1f69fe62cf7e0210f25f1f45bd55b957c72"
+      "bytes": 20783,
+      "sha256": "d2c9db1c8ab79fb8226fba9eb4cdcf1a2cd47a9879d8b825502099ec1334a3bc"
     },
     {
       "path": "pnpm-lock.yaml",
@@ -213,8 +213,8 @@
     },
     {
       "path": "protocol/operator-template.js",
-      "bytes": 470,
-      "sha256": "6b686af251c97030070145b00a2702563419c6cbb38abfd4cecad08346d4192e"
+      "bytes": 488,
+      "sha256": "60b811862cc0218c611ebc8ca36800f1f39fa9196a6a34cc8a2538e927793569"
     },
     {
       "path": "protocol/payment-engine.js",
@@ -368,8 +368,8 @@
     },
     {
       "path": "test/upload-admission.test.mjs",
-      "bytes": 10387,
-      "sha256": "311310887f2b040c560a94dd5acf4f70302ff379eb62a53f73f337ba217fbbd6"
+      "bytes": 11093,
+      "sha256": "e07a4fb3e5ed8d6efe7d277f439e438cc8340ef574b6fc5234041ae3edcb18d0"
     },
     {
       "path": "vendor/kaspa/LICENSE",
