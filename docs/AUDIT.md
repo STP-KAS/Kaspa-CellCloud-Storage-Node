@@ -4,8 +4,8 @@
 outside. It needs only Node.js 24 and network access.
 
 ```sh
-node peer/audit.mjs --release windows-testnet.22
-node peer/audit.mjs --release windows-testnet.22 --full
+node peer/audit.mjs --release windows-testnet.23
+node peer/audit.mjs --release windows-testnet.23 --full
 ```
 
 `--full` downloads the installer and hashes the bytes. Without it, the audit
