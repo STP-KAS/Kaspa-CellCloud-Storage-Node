@@ -22,6 +22,7 @@
     "rewards": "node peer/rewards.mjs",
     "por-monitor": "node peer/por-monitor.mjs",
     "distribution": "node peer/distribution.mjs",
+    "round": "node peer/round.mjs",
     "payout": "node peer/payout.mjs",
     "test": "node --test test/*.test.mjs"
   },

@@ -4,6 +4,8 @@ This is the pilot's payout path: a **public distributor** publishes a plan, a
 distribution manifest and the transaction IDs. Anyone can verify the result.
 There is no escrow and the distributor still holds the funds.
 
+For the full round workflow, see [ROUND.md](ROUND.md).
+
 ## 1. Operator signs a payout address
 
 The node key signs the address that should receive rewards:
