@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "c38024127592d772a2f1ee34afbc9cd6d70cfdf0",
+  "sourceCommit": "f6d7608b245c0445eb9ad8247697eb19ce79dd7d",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -78,8 +78,8 @@
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 1870,
-      "sha256": "d7f275c7ac6694d52c88cc53f3febd739a4dc9e0f0b26ed76abeb130bc98647d"
+      "bytes": 2569,
+      "sha256": "70220e8e02370180468e06c5a2325df6d6eb66908f876966ced0f354fee59119"
     },
     {
       "path": "docs/REWARDS_POLICY.md",
@@ -533,13 +533,13 @@
     },
     {
       "path": "windows/build.ps1",
-      "bytes": 3992,
-      "sha256": "b7adce5d03bda12345e710875bc53402b8c6461cdf542d9753c32a9a1fd8788d"
+      "bytes": 4806,
+      "sha256": "78d5754ae25e29314af250696e4dc45a57b6bc56e392bd8a9ee3623ea52aa808"
     },
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "20563881c956833a17e4809851c6c0113f3e7403343a2e05a7d07a7990e8ac3d"
+      "sha256": "ef8a4fccdb46d85a4e08730a6fceb8094a5fc5701882797a45badae5f413e09e"
     },
     {
       "path": "windows/mail.mjs",
@@ -555,6 +555,11 @@
       "path": "windows/operator.mjs",
       "bytes": 8193,
       "sha256": "7912a232fca00632238ac90861b9fec0ecb1a19372164ccf9bd238f7a5877e38"
+    },
+    {
+      "path": "windows/payload.mjs",
+      "bytes": 4150,
+      "sha256": "614eb307719e0e1cb40d2b4adcdfb3855eb12de2b73d6624cecda3d3f263cdd7"
     },
     {
       "path": "windows/README.md",
