@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "97bd74a8665e44701c63d2adc9f987da5efe7f73",
+  "sourceCommit": "38c799a1a35192b45d8b12bc9c485ba3e0e64a9d",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -32,24 +32,14 @@
       "sha256": "21f8cfeb89aaef4e2d451dff888a6c8c533a3dfae642453f6036effd21a29720"
     },
     {
-      "path": "LICENSE",
-      "bytes": 1069,
-      "sha256": "c68a41bce3cfa64062a28d48c371317e4e01e43210d59a395cdc8f546ae7bcd8"
-    },
-    {
-      "path": "README.md",
-      "bytes": 6764,
-      "sha256": "7ada65fbb8c2fc40930489a5db0f7d60bc76c22a644f10f54ad2bb0aba292c6e"
-    },
-    {
-      "path": "SECURITY.md",
-      "bytes": 3140,
-      "sha256": "bb0ef33f139d773a7732f4ca53ba5bcd3a7b9d8e5228ec8d5bdb32ba85057ecb"
-    },
-    {
       "path": "bin/cellcloud-node.mjs",
       "bytes": 1077,
       "sha256": "054bf3854242488dc1c180ca1273f377bda8ef1541a1cf49e63bf3eb1286a795"
+    },
+    {
+      "path": "docs/AUDIT.md",
+      "bytes": 2101,
+      "sha256": "81dc378f36f3f48f9c7ea601adf597047aa159e97acacb89e35c4cb2d955a008"
     },
     {
       "path": "docs/NODE_REPOSITORY.md",
@@ -58,13 +48,18 @@
     },
     {
       "path": "docs/OPERATOR_NODE.md",
-      "bytes": 11069,
-      "sha256": "cfceb686eebc4e3d162d8ab5aa31ce0c68c65db3107b626af2c209e9e48ae6ef"
+      "bytes": 11147,
+      "sha256": "143a0914c6b7ef1541536a0a3bc6ca62db8f5480cb25d18b3ae22b2b53e9613b"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
-      "bytes": 22481,
-      "sha256": "7a181e5e8bdb458a78bcdf0e40e44c162ffe8848165330003b2b2b7f5ba2c594"
+      "bytes": 22553,
+      "sha256": "a5ba91cef228a7af4c33c26cfde8e7324058db78634ed04e54e46cb7f1cd75f0"
+    },
+    {
+      "path": "docs/REWARDS.md",
+      "bytes": 1874,
+      "sha256": "9d735334d03bf375336eac082947bab983ce671eae34d0ee9c7cf8570c8ff51c"
     },
     {
       "path": "docs/START_HERE.pt.md",
@@ -112,9 +107,19 @@
       "sha256": "3f7c326cf0cfda64c3983979bac7fbd41a8989d4f4e1e3557a5fb29e4bd5e6a2"
     },
     {
+      "path": "LICENSE",
+      "bytes": 1069,
+      "sha256": "c68a41bce3cfa64062a28d48c371317e4e01e43210d59a395cdc8f546ae7bcd8"
+    },
+    {
       "path": "package.json",
-      "bytes": 1046,
-      "sha256": "71e8cebf4f778a90ab931dee24a8701aeaf39a53064aa423c1ded89a5d05e489"
+      "bytes": 1082,
+      "sha256": "b870eebcd205a021d7cde09d120d187e533e82f6620c38c8059376a1a9f08790"
+    },
+    {
+      "path": "peer/audit.mjs",
+      "bytes": 5502,
+      "sha256": "604d6787e8bb107d504ab80d0bc91d46776641548d56c9dd91e8590c10838270"
     },
     {
       "path": "peer/backup.mjs",
@@ -237,6 +242,11 @@
       "sha256": "eb22841a438a103b3710c5cc0f798cee4821e25e86feef9259a8dee672038095"
     },
     {
+      "path": "protocol/retention-receipt.js",
+      "bytes": 1992,
+      "sha256": "e9a70ac9f2566e94b5aaa386de0c977a9077c0c4792714c5196322608afef4db"
+    },
+    {
       "path": "protocol/storage-receipt.js",
       "bytes": 1855,
       "sha256": "1ee0422a00b852d5aa303fce93d08ae5499393646795ca330b8ffea85f7616f6"
@@ -250,6 +260,11 @@
       "path": "protocol/wire.js",
       "bytes": 1595,
       "sha256": "d823d9120c2bf8a5ca42f88fe03b73ddabd4c989c1c63ce539923d25ca456c23"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6764,
+      "sha256": "7ada65fbb8c2fc40930489a5db0f7d60bc76c22a644f10f54ad2bb0aba292c6e"
     },
     {
       "path": "scripts/mail-directory.mjs",
@@ -280,6 +295,11 @@
       "path": "scripts/verify-release.mjs",
       "bytes": 1394,
       "sha256": "abc529f6bb39ba3a6977157d66e3c5b49aaea377363b2a99f1fbf2ad550c78ea"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 3140,
+      "sha256": "bb0ef33f139d773a7732f4ca53ba5bcd3a7b9d8e5228ec8d5bdb32ba85057ecb"
     },
     {
       "path": "src/ownership-client.js",
@@ -372,19 +392,9 @@
       "sha256": "1fade734aad0a3a7511a2a30463b84d5c48c683d72f29dc81d98e8f2d833e392"
     },
     {
-      "path": "vendor/kaspa/LICENSE",
-      "bytes": 749,
-      "sha256": "fb06b99a835c4cdade7f2f180fd87c0198d552cf1e0cd14c34716411b009a92f"
-    },
-    {
-      "path": "vendor/kaspa/PROVENANCE.md",
-      "bytes": 447,
-      "sha256": "55c9dd379f81d5834026e9d67612042056740aec5717e3a097ef2d08de71eef6"
-    },
-    {
-      "path": "vendor/kaspa/SHA256SUMS.json",
-      "bytes": 422,
-      "sha256": "a74ba38db45702781d8f1ce3d1a1f88f8ecf0915ca69a9911f8a9e39c24384c0"
+      "path": "vendor/kaspa/kaspa_bg.wasm",
+      "bytes": 11463668,
+      "sha256": "c9657568610ae1d305bc2e1cf85208ceba0d1a7893c4057b38caa8add2ffb0f5"
     },
     {
       "path": "vendor/kaspa/kaspa.d.ts",
@@ -397,14 +407,24 @@
       "sha256": "6d92cb305d0cc2eb26de9e305b7f7a8c17daa130ad478f0b340b50490557dbcf"
     },
     {
-      "path": "vendor/kaspa/kaspa_bg.wasm",
-      "bytes": 11463668,
-      "sha256": "c9657568610ae1d305bc2e1cf85208ceba0d1a7893c4057b38caa8add2ffb0f5"
+      "path": "vendor/kaspa/LICENSE",
+      "bytes": 749,
+      "sha256": "fb06b99a835c4cdade7f2f180fd87c0198d552cf1e0cd14c34716411b009a92f"
     },
     {
       "path": "vendor/kaspa/package.json",
       "bytes": 372,
       "sha256": "8b61fefaba842c41b805291d95b2f9e81778ec590813a6c34eddcd316659b8d0"
+    },
+    {
+      "path": "vendor/kaspa/PROVENANCE.md",
+      "bytes": 447,
+      "sha256": "55c9dd379f81d5834026e9d67612042056740aec5717e3a097ef2d08de71eef6"
+    },
+    {
+      "path": "vendor/kaspa/SHA256SUMS.json",
+      "bytes": 422,
+      "sha256": "a74ba38db45702781d8f1ce3d1a1f88f8ecf0915ca69a9911f8a9e39c24384c0"
     },
     {
       "path": "viewer/compact-file-link.js",
@@ -420,16 +440,6 @@
       "path": "viewer/policy.js",
       "bytes": 7373,
       "sha256": "fd8648106d78499d6f2ccf5b23bfca8adc7548a08b499b93ad2db110f96da9d1"
-    },
-    {
-      "path": "windows/NodeWindow.cs",
-      "bytes": 41876,
-      "sha256": "f077fef28a05e467e00a31da3999fbb2fcde4b89d475f31014584ebc538dc68e"
-    },
-    {
-      "path": "windows/README.md",
-      "bytes": 4261,
-      "sha256": "d29f95870633ee68a7138a23fe304b506a56980b050e0a0ecbe3361931d18c67"
     },
     {
       "path": "windows/assets/kaspa.png",
@@ -452,9 +462,19 @@
       "sha256": "f693b4344f450b73be1859b6a8cf70897dfdd3d3de15b508809a5cf1f8909078"
     },
     {
+      "path": "windows/NodeWindow.cs",
+      "bytes": 41876,
+      "sha256": "f077fef28a05e467e00a31da3999fbb2fcde4b89d475f31014584ebc538dc68e"
+    },
+    {
       "path": "windows/operator.mjs",
       "bytes": 8193,
       "sha256": "7912a232fca00632238ac90861b9fec0ecb1a19372164ccf9bd238f7a5877e38"
+    },
+    {
+      "path": "windows/README.md",
+      "bytes": 4261,
+      "sha256": "d29f95870633ee68a7138a23fe304b506a56980b050e0a0ecbe3361931d18c67"
     },
     {
       "path": "windows/smoke.mjs",
