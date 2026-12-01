@@ -411,6 +411,10 @@ sealed class NodeWindow : Form {
         object raw;
         if (result.TryGetValue("publications", out raw)) {
             var rows = raw as object[];
+            if (rows == null) {
+                var list = raw as System.Collections.ArrayList;
+                if (list != null) rows = list.ToArray();
+            }
             if (rows != null) foreach (var row in rows) {
                 var item = row as Dictionary<string, object>;
                 if (item == null) continue;
