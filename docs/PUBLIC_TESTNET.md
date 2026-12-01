@@ -307,8 +307,11 @@ se o nó responde. Mantém o programa ligado. Não publiques o token, chaves ou 
 
 Public uploads are opt-in. Keep them off until you are ready to host public
 content. The operator controls the quota, per-file and per-wallet limits, the
-allowed app origin and read-only mode. A `blockedAuthors` array rejects future
-public uploads from specific author keys:
+allowed app origin and read-only mode. The node caps 8 connections per IP and
+128 upload challenges per minute per IP (using the first valid
+`X-Forwarded-For` behind Caddy); the global cap is 16 connections. Add firewall
+or proxy limits as well. A `blockedAuthors` array rejects future public uploads
+from specific author keys:
 
 ```json
 "blockedAuthors": ["<64 hexadecimal characters of the author public key>"]

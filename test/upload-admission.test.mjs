@@ -47,6 +47,10 @@ test('a wallet signs one-use node/origin/account-bound admission; replay, cross-
  const expired=await f.challenge(b);f.advance(120001);await assert.rejects(()=>b.request('uploadAuth',f.sign(expired)),/INVALID_UPLOAD_CHALLENGE/);
  assert.equal(f.store.jobs.size,0);
 });
+test('the node caps concurrent connections per IP',async t=>{
+ const f=await fixture(t);for(let i=0;i<8;i++)await f.connect();
+ await assert.rejects(()=>f.connect());
+});
 test('an operator can block a wallet from future public uploads',async t=>{
  const f=await fixture(t,{blockedAuthors:[owner(key).author_pubkey]});
  const p=await f.connect();await f.authenticate(p);const {args}=await f.publication('blocked wallet');

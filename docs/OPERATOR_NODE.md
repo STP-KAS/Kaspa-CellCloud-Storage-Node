@@ -136,6 +136,10 @@ remover, voltar a iniciar o nó.
 
 Uploads públicos continuam desligados por omissão. O operador controla a quota,
 os limites por ficheiro e por carteira, a origem da app e o modo só leitura.
+O nó limita 8 ligações por IP e 128 desafios de upload por minuto por IP; atrás
+de Caddy, usa o primeiro IP válido de `X-Forwarded-For`. O limite global é 16
+ligações. Configura também limites no firewall ou no proxy, porque o nó não
+substitui uma proteção de rede.
 Também pode bloquear chaves de autor concretas:
 
 ```json
