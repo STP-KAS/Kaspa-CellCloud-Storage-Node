@@ -52,18 +52,21 @@ The manifest records every relative path, size and SHA-256, plus a combined
 `payloadSha256`. It excludes itself and rejects links or special files. The build
 creates and verifies it before Inno Setup runs.
 
-The payload is deterministic and independently verifiable. In two builds of
-`testnet.23` the payload hash was identical (`f26adc9a…`, 3 826 files), while the
-installer wrapper differed in hash and size. The differing bytes are in the final
-embedded block, not in the staged payload.
+The payload is deterministic and independently verifiable. Two builds of the same
+commit, absolute checkout path and toolchain produced the identical installer
+SHA-256 (`be883266…`, 43 670 581 bytes) and the identical payload hash
+(`f26adc9a…`, 3 826 files). The build uses a fixed staging directory and fixed
+timestamps for files, directories and the payload manifest.
+
+A different absolute checkout path can change the embedded source path, so an
+independent rebuild should use the same path or a path-normalization step.
 
 ## What is still not reproducible
 
-- Inno Setup adds timestamps and an embedded block to the installer; the wrapper
-  is not bit-for-bit reproducible even when the payload is.
 - The installer embeds Node.js, Caddy and the k@sMail kit; their builds are not
   reproduced here.
 - Windows Authenticode signing is not present.
+- A different absolute checkout path can change the embedded source path.
 - A third party must still review the protocol and the threat model.
 
 The source bundle and provenance close the "what exactly was reviewed" gap. They
