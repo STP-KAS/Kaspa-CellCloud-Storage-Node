@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "a5b4fe7f3016fd068a19380d1564134eaf6098d6",
+  "sourceCommit": "56924047d0b373a99ba7042072f8f10d57f6f459",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -423,8 +423,8 @@
     },
     {
       "path": "windows/NodeWindow.cs",
-      "bytes": 41709,
-      "sha256": "2468fd82dab123ea635d7eb7f00275577dfcaa1e38f0665369991cd3f1d457ed"
+      "bytes": 41876,
+      "sha256": "f077fef28a05e467e00a31da3999fbb2fcde4b89d475f31014584ebc538dc68e"
     },
     {
       "path": "windows/README.md",
