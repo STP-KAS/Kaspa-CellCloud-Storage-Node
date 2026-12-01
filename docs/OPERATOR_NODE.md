@@ -113,6 +113,30 @@ replicação e não implementa remuneração, retenção contratual ou PoR.
 Enviar 95% para a pool não distribui automaticamente KAS aos peers. Não anunciar
 ganhos nem aceitar ficheiros únicos de terceiros com base nesta preparação.
 
+## Proteção e abuso
+
+Uploads públicos continuam desligados por omissão. O operador controla a quota,
+os limites por ficheiro e por carteira, a origem da app e o modo só leitura.
+Também pode bloquear chaves de autor concretas:
+
+```json
+"blockedAuthors": ["<64 caracteres hexadecimais da chave pública do autor>"]
+```
+
+A lista recusa **novos uploads públicos** dessas chaves. Não apaga conteúdo já
+guardado; para remover dados existentes, o operador tem de intervir no diretório
+de dados ou retirar o nó do serviço. O operador deve definir uma política de uso
+aceitável, responder a denúncias e manter o token privado.
+
+O nó vê o conteúdo público, os metadados e a carteira que autoriza o upload, além
+do IP e dos horários da ligação. Num Cofre, vê o blob cifrado e o tamanho, não a
+palavra-passe. Não há pagamento automático aos operadores, retenção garantida ou
+Proof of Retrievability.
+
+- Política de uso: <https://github.com/bananaishere/kaspacellcloud/blob/main/docs/ACCEPTABLE_USE.md>
+- Modelo de segurança: <https://github.com/bananaishere/kaspacellcloud/blob/main/docs/SECURITY_MODEL.md>
+- Denúncias: `[Abuse]` em <https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/issues/new?template=abuse.yml>
+
 ## Estado do laboratório
 
 Foram preparadas configurações privadas de diagnóstico em

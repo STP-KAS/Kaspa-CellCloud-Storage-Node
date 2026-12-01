@@ -22,10 +22,10 @@ export async function atomic(file,value){
  if(process.platform!=='win32'){const directory=await fs.open(path.dirname(file),'r');try{await directory.sync();}finally{await directory.close();}}
 }
 export class PeerStore{
- constructor({directory,network='testnet-10',quotaBytes=1024**3,rpc,now=()=>Date.now(),publicUploads,distributedUploads=false}){
+ constructor({directory,network='testnet-10',quotaBytes=1024**3,rpc,now=()=>Date.now(),publicUploads,blockedAuthors=[],distributedUploads=false}){
   if(!Number.isSafeInteger(quotaBytes)||quotaBytes<CELL*N)throw Error('INVALID_STORAGE_QUOTA');
   Object.assign(this,{directory:path.resolve(directory),network:networkId(network),quotaBytes,rpc,now});this.jobs=new Map();this.manifests=new Map();this.usedBytes=0;this.queue=Promise.resolve();
-  this.replicaPeers=[];this.replicaReservedBytes=0;this.distributedUploads=distributedUploads===true;
+  this.replicaPeers=[];this.replicaReservedBytes=0;this.distributedUploads=distributedUploads===true;this.blockedAuthors=new Set(blockedAuthors);
   this.publicUploads=publicUploadPolicy(publicUploads);if(this.publicUploads.enabled&&this.network!=='testnet-10')throw Error('PUBLIC_UPLOADS_TESTNET_ONLY');
  }
  async init(){
@@ -121,6 +121,7 @@ export class PeerStore{
    }
    if(admission){
     const p=this.publicUploads;if(!p.enabled||admission.author_pubkey!==manifest.author_pubkey||admission.address!==address)throw Error('UPLOAD_OWNER_REQUIRED');
+    if(this.blockedAuthors.has(admission.author_pubkey))throw Error('UPLOAD_WALLET_BLOCKED');
     const pending=[...this.jobs.values()].filter(j=>j.publicAdmission&&j.state!=='CONFIRMED');
     if(summary.sizeBytes>p.maxFileBytes)throw Error('PUBLIC_UPLOAD_SIZE_LIMIT');
     if(pending.filter(j=>j.manifest.author_pubkey===admission.author_pubkey).length>=p.maxPendingPerWallet||pending.length>=p.maxPendingTotal)throw Error('PUBLIC_UPLOAD_PENDING_LIMIT');

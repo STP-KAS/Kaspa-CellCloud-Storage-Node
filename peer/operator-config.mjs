@@ -10,7 +10,7 @@ import {viewerBase} from '../viewer/policy.js';
 import {publicUploadPolicy} from '../protocol/upload-admission.js';
 import {relayEndpoint,relayPeer} from '../protocol/relay-address.js';
 
-const allowed='version,network,host,port,data,quotaBytes,origins,viewerOrigins,peers,rpcUrl,logFile,publicUrl,expectedNodeId,syncIntervalMs,repairIntervalMs,reverseProxyTls,tls,publicUploads,relays'.split(',');
+const allowed='version,network,host,port,data,quotaBytes,origins,viewerOrigins,peers,rpcUrl,logFile,publicUrl,expectedNodeId,syncIntervalMs,repairIntervalMs,reverseProxyTls,tls,publicUploads,relays,blockedAuthors'.split(',');
 const loopback=host=>['127.0.0.1','localhost','::1'].includes(host);
 const check=(value,code)=>{if(!value)throw Error(code);};
 const interval=value=>Number.isSafeInteger(value)&&value>=250&&value<=3600000;
@@ -46,7 +46,9 @@ export function validateOperatorConfig(input,{directory=process.cwd()}={}){
  check(!relayValues.length||network==='testnet-10'&&loopback(host),'RELAY_REQUIRES_TESTNET_LOOPBACK');
  const relays=relayValues.map(value=>relayEndpoint(value,{secureContext:true}).url);
  check(new Set(relays).size===relays.length,'DUPLICATE_RELAY_ENDPOINT');
- return {version:1,network,host,port,data,quotaBytes:input.quotaBytes,origins:browserOrigins,viewerOrigins,peers,rpcUrl,logFile,publicUrl,expectedNodeId,syncIntervalMs,repairIntervalMs,reverseProxyTls,tls,publicUploads,relays};
+ const blockedAuthors=input.blockedAuthors??[];
+ check(Array.isArray(blockedAuthors)&&blockedAuthors.length<=64&&blockedAuthors.every(isDigest),'INVALID_BLOCKED_AUTHORS');
+ return {version:1,network,host,port,data,quotaBytes:input.quotaBytes,origins:browserOrigins,viewerOrigins,peers,rpcUrl,logFile,publicUrl,expectedNodeId,syncIntervalMs,repairIntervalMs,reverseProxyTls,tls,publicUploads,relays,blockedAuthors};
 }
 export async function readOperatorConfig(file){
  const absolute=path.resolve(file),stat=await fs.stat(absolute);check(stat.isFile()&&stat.size<=32768,'OPERATOR_CONFIG_LIMIT');let input;try{input=JSON.parse(await fs.readFile(absolute,'utf8'));}catch{throw Error('INVALID_OPERATOR_CONFIG_JSON');}
@@ -57,4 +59,4 @@ export async function operatorTls(config){
  try{cert=await fs.readFile(config.tls.certFile);key=await fs.readFile(config.tls.keyFile);createSecureContext({cert,key});}catch{throw Error('OPERATOR_TLS_FILES_INVALID');}
  return {cert,key};
 }
-export function operatorConfigReport(config){return {valid:true,network:config.network,host:config.host,port:config.port,data:config.data,quotaBytes:config.quotaBytes,origins:config.origins,viewerOrigins:config.viewerOrigins,replicationPeers:config.peers.length,publicUrl:config.publicUrl,tlsMode:config.tls?'direct':config.reverseProxyTls?'proxy':'loopback',identityPinned:Boolean(config.expectedNodeId),publicUploads:config.publicUploads,mainnetPayments:false,started:false,paymentRequested:false};}
+export function operatorConfigReport(config){return {valid:true,network:config.network,host:config.host,port:config.port,data:config.data,quotaBytes:config.quotaBytes,origins:config.origins,viewerOrigins:config.viewerOrigins,replicationPeers:config.peers.length,publicUrl:config.publicUrl,tlsMode:config.tls?'direct':config.reverseProxyTls?'proxy':'loopback',identityPinned:Boolean(config.expectedNodeId),publicUploads:config.publicUploads,blockedAuthors:config.blockedAuthors?.length??0,mainnetPayments:false,started:false,paymentRequested:false};}

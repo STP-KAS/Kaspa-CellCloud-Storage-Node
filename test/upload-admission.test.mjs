@@ -17,7 +17,8 @@ const origin='http://127.0.0.1:5191',key=new k.PrivateKey('01'.repeat(32)),other
 const owner=privateKey=>({address:privateKey.toPublicKey().toAddress('testnet').toString(),author_pubkey:privateKey.toPublicKey().toString().slice(-64)});
 async function fixture(t,options={}){
  const directory=await fs.mkdtemp(path.join(os.tmpdir(),'cellcloud-admission-'));let now=Date.now();
- const store=await new PeerStore({directory,rpc:{},publicUploads:{enabled:true,...options},now:()=>now}).init();
+ const {blockedAuthors,...uploadOptions}=options;
+ const store=await new PeerStore({directory,rpc:{},publicUploads:{enabled:true,...uploadOptions},blockedAuthors:blockedAuthors||[],now:()=>now}).init();
  const server=await startPeerServer({store,origins:[origin,'https://other.example'],viewerOrigins:['http://{site}.viewer.localhost:5192']});
  const clients=[];t.after(async()=>{for(const p of clients)p.close();await server.close();if(!directory.startsWith(path.join(os.tmpdir(),'cellcloud-admission-')))throw Error('UNSAFE_CLEANUP');await fs.rm(directory,{recursive:true,force:true});});
  async function connect(browserOrigin=origin){const p=new PeerClient({url:'ws://127.0.0.1:'+server.port+'/peer',pin:store.nodeId,socketFactory:url=>new WebSocket(url,{headers:{Origin:browserOrigin}}),timeoutMs:3000});clients.push(p);await p.connect();return p;}
@@ -30,6 +31,8 @@ async function fixture(t,options={}){
 test('public upload admission is opt-in, Testnet-only and strictly bounded in operator configuration',()=>{
  const base=operatorTemplate();assert.equal(validateOperatorConfig(base).publicUploads.enabled,false);
  assert.equal(validateOperatorConfig({...base,publicUploads:{enabled:true}}).publicUploads.maxPendingPerWallet,2);
+ assert.deepEqual(validateOperatorConfig({...base,blockedAuthors:[owner(key).author_pubkey]}).blockedAuthors,[owner(key).author_pubkey]);
+ assert.throws(()=>validateOperatorConfig({...base,blockedAuthors:['not-a-digest']}),/INVALID_BLOCKED_AUTHORS/);
  assert.throws(()=>validateOperatorConfig({...base,network:'mainnet',publicUploads:{enabled:true}}),/TESTNET_ONLY/);
  for(const value of [true,{enabled:'true'},{enabled:true,token:'x'},{maxPendingTotal:0},{maxPendingBytes:Infinity},{maxFileBytes:6*1024**3}])assert.throws(()=>publicUploadPolicy(value));
 });
@@ -42,6 +45,12 @@ test('a wallet signs one-use node/origin/account-bound admission; replay, cross-
  await assert.rejects(()=>a.request('uploadAuth',proof),/INVALID_UPLOAD_CHALLENGE/);
  const fresh=await f.challenge(a);await a.request('uploadAuth',f.sign(fresh));await assert.rejects(()=>a.request('uploadAuth',f.sign(fresh)),/INVALID_UPLOAD_CHALLENGE/);
  const expired=await f.challenge(b);f.advance(120001);await assert.rejects(()=>b.request('uploadAuth',f.sign(expired)),/INVALID_UPLOAD_CHALLENGE/);
+ assert.equal(f.store.jobs.size,0);
+});
+test('an operator can block a wallet from future public uploads',async t=>{
+ const f=await fixture(t,{blockedAuthors:[owner(key).author_pubkey]});
+ const p=await f.connect();await f.authenticate(p);const {args}=await f.publication('blocked wallet');
+ await assert.rejects(()=>p.request('open',args),/UPLOAD_WALLET_BLOCKED/);
  assert.equal(f.store.jobs.size,0);
 });
 test('wallet admission uploads bounded cells, keeps unpaid content inaccessible, and isolates resume/payment/head operations from other wallets',async t=>{

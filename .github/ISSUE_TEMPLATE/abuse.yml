@@ -1,0 +1,46 @@
+name: Report abuse
+description: Report illegal or harmful content hosted by a storage node
+title: "[Abuse] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form only for content hosted by a CellCloud storage node.
+        Do not include passwords, private keys, seeds, upload tokens or personal
+        data. For vulnerabilities, use the private security advisory instead.
+  - type: input
+    id: link
+    attributes:
+      label: Publication or node link
+      description: The public link or WSS endpoint involved.
+      placeholder: https://kaspacell.cloud/...
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - Illegal content
+        - Malware or phishing
+        - Copyright or trademark
+        - Non-consensual intimate content
+        - Personal data
+        - Spam or abuse
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should the operator review?
+      description: Facts only. Do not include private or sensitive data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I confirm this report is made in good faith and contains no private keys, seeds, tokens or personal data.
+          required: true

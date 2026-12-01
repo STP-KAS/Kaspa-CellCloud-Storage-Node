@@ -303,6 +303,29 @@ abre **Nós → Registar o meu nó**, preenche nome, endereço e identidade púb
 publica o formulário no GitHub. A app recolhe o registo automaticamente e verifica
 se o nó responde. Mantém o programa ligado. Não publiques o token, chaves ou backups.
 
+## Protection and acceptable use
+
+Public uploads are opt-in. Keep them off until you are ready to host public
+content. The operator controls the quota, per-file and per-wallet limits, the
+allowed app origin and read-only mode. A `blockedAuthors` array rejects future
+public uploads from specific author keys:
+
+```json
+"blockedAuthors": ["<64 hexadecimal characters of the author public key>"]
+```
+
+This blocks new uploads; it does not delete existing data. The operator sees
+public files, metadata, the authorising wallet, IP addresses and request times.
+A Vault exposes only its encrypted blob, size and wallet to the node.
+
+There is no automatic payment to operators, guaranteed retention or Proof of
+Retrievability. Define an acceptable-use policy, respond to reports and keep the
+upload token private.
+
+- Acceptable use: <https://github.com/bananaishere/kaspacellcloud/blob/main/docs/ACCEPTABLE_USE.md>
+- Security model: <https://github.com/bananaishere/kaspacellcloud/blob/main/docs/SECURITY_MODEL.md>
+- Abuse report: `[Abuse]` in <https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/issues/new?template=abuse.yml>
+
 ## Common questions
 
 ### Do I need to buy a VPS?
