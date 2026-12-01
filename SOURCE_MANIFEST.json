@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "d7dabad9bec2b28ece7dfec2ebbdef57092929a2",
+  "sourceCommit": "4447fdbee605a3983fbadede3444a70e79035546",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -533,8 +533,8 @@
     },
     {
       "path": "windows/build.ps1",
-      "bytes": 5704,
-      "sha256": "8d5c3b5d640a2357296dd980cc7a052f963d1fefd4a5c556dfa3ec4ad32fa428"
+      "bytes": 5869,
+      "sha256": "d2ebdaf0325933370e1066ced92129c12c8fa6cc9a0c165567c1c346aa948c3f"
     },
     {
       "path": "windows/installer.iss",
