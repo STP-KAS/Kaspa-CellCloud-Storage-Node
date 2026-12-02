@@ -100,19 +100,24 @@ sealed class NodeWindow : Form {
         }
         brandIcon = CreateBrandIcon(brandImage);
         Icon = brandIcon ?? SystemIcons.Application;
-        var frame = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(16), ColumnCount = 1, RowCount = 2, BackColor = Canvas };
+        var frame = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Canvas };
+        frame.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 236));
         frame.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        frame.RowStyles.Add(new RowStyle(SizeType.Absolute, 82));
-        frame.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         Controls.Add(frame);
+        var main = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, BackColor = Canvas, Padding = new Padding(16) };
+        main.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        main.RowStyles.Add(new RowStyle(SizeType.Absolute, 84));
+        main.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        frame.Controls.Add(main, 1, 0);
         var header = BuildHeader();
-        frame.Controls.Add(header, 0, 0);
+        main.Controls.Add(header, 0, 0);
         var scroll = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Canvas, Padding = new Padding(0, 10, 0, 0) };
-        frame.Controls.Add(scroll, 0, 1);
-        var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(24), ColumnCount = 2, BackColor = Surface };
+        main.Controls.Add(scroll, 0, 1);
+        var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(24), ColumnCount = 2, BackColor = Surface, Margin = new Padding(0, 0, 0, 14) };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 190));
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         layout.Width = 1080;
+        layout.Paint += (s, e) => { using (var pen = new Pen(Rule)) e.Graphics.DrawRectangle(pen, 0, 0, layout.Width - 1, layout.Height - 1); };
         scroll.Controls.Add(layout);
         scroll.Resize += (s, e) => { layout.Width = Math.Max(420, scroll.ClientSize.Width - 2); };
         var title = new Label { Text = L("Configuração do nó", "Node settings"), AutoSize = true, Font = new Font(Font.FontFamily, 18, FontStyle.Bold), ForeColor = Ink, Margin = new Padding(0, 0, 0, 14) };
@@ -184,7 +189,9 @@ sealed class NodeWindow : Form {
         StyleButton(refreshPublications, false); StyleButton(removePublication, false);
         publicationActions.Controls.Add(refreshPublications); publicationActions.Controls.Add(removePublication);
         Full(layout, publicationActions);
-        Full(layout, BuildHelpCard());
+        var helpCard = BuildHelpCard();
+        Full(layout, helpCard);
+        frame.Controls.Add(BuildSidebar(scroll, layout, publicationsTitle, helpCard), 0, 0);
         status.Text = L("Nó parado.", "Node stopped.");
         LoadSettings();
         using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run")) startup.Checked = key != null && key.GetValue("CellCloudNode") != null;
@@ -195,6 +202,7 @@ sealed class NodeWindow : Form {
             }
         };
         mode.SelectedIndexChanged += (s, e) => RefreshButtons();
+        port.ValueChanged += (s, e) => { if (mailPort.Value == port.Value) mailPort.Value = port.Value >= 65535 ? port.Value - 1 : port.Value + 1; };
         mailEnabled.CheckedChanged += (s, e) => RefreshButtons();
         start.Click += async (s, e) => await Run(StartNode);
         stop.Click += async (s, e) => await Run(StopNode);
@@ -243,6 +251,43 @@ sealed class NodeWindow : Form {
         return new Label { Text = text, AutoSize = true, Font = new Font("Consolas", 9, FontStyle.Bold), ForeColor = Teal, Margin = new Padding(0, 20, 0, 6) };
     }
 
+    Control BuildSidebar(ScrollableControl scroll, Control settings, Control publications, Control help) {
+        var side = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, BackColor = GuideSurface, Padding = new Padding(18) };
+        side.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        side.RowStyles.Add(new RowStyle(SizeType.Absolute, 132));
+        side.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        side.RowStyles.Add(new RowStyle(SizeType.Absolute, 92));
+        var brand = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Dock = DockStyle.Top, Margin = Padding.Empty };
+        if (brandImage != null) brand.Controls.Add(new PictureBox { Image = brandImage, SizeMode = PictureBoxSizeMode.Zoom, Size = new Size(46, 46), Margin = new Padding(0, 0, 0, 8) });
+        brand.Controls.Add(new Label { Text = "CellCloud", ForeColor = Ink, AutoSize = true, Font = new Font(Font.FontFamily, 17, FontStyle.Bold), Margin = Padding.Empty });
+        brand.Controls.Add(new Label { Text = "Testnet-10", ForeColor = Teal, AutoSize = true, Font = new Font("Consolas", 9, FontStyle.Bold), Margin = new Padding(1, 2, 0, 0) });
+        side.Controls.Add(brand, 0, 0);
+        var nav = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Dock = DockStyle.Top, Margin = new Padding(0, 18, 0, 0) };
+        nav.Controls.Add(NavButton(L("Visão geral", "Overview"), () => scroll.AutoScrollPosition = new Point(0, 0)));
+        nav.Controls.Add(NavButton(L("Configuração", "Settings"), () => scroll.AutoScrollPosition = new Point(0, 0)));
+        nav.Controls.Add(NavButton(L("Publicações", "Publications"), () => scroll.AutoScrollPosition = new Point(0, Math.Max(0, publications.Top - 8))));
+        nav.Controls.Add(NavButton(L("Ajuda", "Help"), () => scroll.AutoScrollPosition = new Point(0, Math.Max(0, help.Top - 8))));
+        side.Controls.Add(nav, 0, 1);
+        var foot = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Dock = DockStyle.Bottom, Margin = Padding.Empty };
+        foot.Controls.Add(NavButton(L("Abrir página Nós ↗", "Open Nodes page ↗"), () => Open(Guide)));
+        foot.Controls.Add(NavButton(L("Guia passo a passo", "Step-by-step guide"), ShowWalkthrough));
+        side.Controls.Add(foot, 0, 2);
+        return side;
+    }
+
+    Button NavButton(string text, Action action) {
+        var button = new Button {
+            Text = text, AutoSize = false, Width = 196, Height = 36, TextAlign = ContentAlignment.MiddleLeft,
+            FlatStyle = FlatStyle.Flat, BackColor = GuideSurface, ForeColor = Muted,
+            Font = new Font("Segoe UI", 9.5f), Padding = new Padding(10, 0, 0, 0), Margin = new Padding(0, 2, 0, 2)
+        };
+        button.FlatAppearance.BorderSize = 0;
+        button.FlatAppearance.MouseOverBackColor = ButtonSurface;
+        button.FlatAppearance.MouseDownBackColor = Surface;
+        button.Click += (s, e) => action();
+        return button;
+    }
+
     Control BuildHelpCard() {
         var card = new TableLayoutPanel {
             Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
@@ -280,22 +325,20 @@ sealed class NodeWindow : Form {
 
     Control BuildHeader() {
         var header = new TableLayoutPanel {
-            Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 12), Padding = new Padding(18, 8, 18, 8),
-            ColumnCount = 3, RowCount = 1, BackColor = Canvas
+            Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 12), Padding = new Padding(4, 4, 4, 4),
+            ColumnCount = 2, RowCount = 1, BackColor = Canvas
         };
-        header.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 56));
         header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         header.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        header.Controls.Add(new PictureBox { Image = brandImage, SizeMode = PictureBoxSizeMode.Zoom, Size = new Size(40, 40), Anchor = AnchorStyles.Left }, 0, 0);
         var identity = new FlowLayoutPanel { AutoSize = true, WrapContents = false, FlowDirection = FlowDirection.TopDown, Anchor = AnchorStyles.Left };
-        identity.Controls.Add(new Label { Text = "CellCloud Node", ForeColor = Ink, AutoSize = true, Font = new Font(Font.FontFamily, 18, FontStyle.Bold), Margin = Padding.Empty });
-        identity.Controls.Add(new Label { Text = "Kaspa Testnet-10", ForeColor = Mint, AutoSize = true, Font = new Font("Consolas", 9, FontStyle.Bold), Margin = new Padding(1, 1, 0, 0) });
-        header.Controls.Add(identity, 1, 0);
+        identity.Controls.Add(new Label { Text = L("Nó de armazenamento", "Storage node"), ForeColor = Ink, AutoSize = true, Font = new Font(Font.FontFamily, 18, FontStyle.Bold), Margin = Padding.Empty });
+        identity.Controls.Add(new Label { Text = L("Configuração, estado e publicações", "Settings, status and publications"), ForeColor = Muted, AutoSize = true, Font = new Font("Consolas", 9, FontStyle.Bold), Margin = new Padding(1, 2, 0, 0) });
+        header.Controls.Add(identity, 0, 0);
         connectionBadge.AutoSize = true;
         connectionBadge.Padding = new Padding(10, 5, 10, 5);
         connectionBadge.Anchor = AnchorStyles.Right;
-        header.Controls.Add(connectionBadge, 2, 0);
+        header.Controls.Add(connectionBadge, 1, 0);
         return header;
     }
 
@@ -606,7 +649,12 @@ sealed class NodeWindow : Form {
         }
     }
 
+    void NormalizeMailPort() {
+        if (mailPort.Value == port.Value) mailPort.Value = port.Value >= 65535 ? port.Value - 1 : port.Value + 1;
+    }
+
     Dictionary<string, object> NodeSettings() {
+        NormalizeMailPort();
         return new Dictionary<string, object> {
             {"isPublic", mode.SelectedIndex == 1}, {"name", name.Text.Trim()}, {"hostname", domain.Text.Trim().ToLowerInvariant()},
             {"folder", folder.Text.Trim()}, {"quotaGiB", (int)quota.Value}, {"port", (int)port.Value}, {"uploads", uploads.Checked},

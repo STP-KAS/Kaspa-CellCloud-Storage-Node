@@ -31,7 +31,8 @@ if(!Number.isInteger(quotaGiB)||quotaGiB<1||quotaGiB>1024||!path.isAbsolute(fold
 
 const url=isPublic?`wss://${hostname}/peer`:`ws://127.0.0.1:${port}/peer`;
 const state=path.resolve(folder,isPublic?'public-testnet':'private-testnet');
-const mail=['prepare','start','diagnose','check-mail'].includes(command)?mailSettings(options,state):null;
+const mailPort=Number.isInteger(options.mailPort)&&options.mailPort>=1024&&options.mailPort<=65535&&options.mailPort!==port?options.mailPort:(port<65535?port+1:port-1);
+const mail=['prepare','start','diagnose','check-mail'].includes(command)?mailSettings({...options,mailPort},state):null;
 const configFile=path.join(state,'node.json');
 const local={...operatorTemplate(),port,quotaBytes:quotaGiB*1024**3,data:path.join(state,'storage'),logFile:path.join(state,'logs','node.log'),
  publicUrl:url,reverseProxyTls:isPublic,publicUploads:{enabled:isPublic&&uploads===true}};
