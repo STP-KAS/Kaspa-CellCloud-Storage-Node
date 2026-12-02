@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "2fb725971ad8e7d77f1190c5bf7c714613167795",
+  "sourceCommit": "23065ffbb92414b572f933c03c5e809bde91e6db",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -39,7 +39,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "f1d115116cad15d55df0aefeefde772743dbb3334480494f12ca4be74890de38"
+      "sha256": "2e1c16c4b5c04d1d1020d52754000977c160e19bb8dd8609b52a28bb3d99f4ef"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -84,7 +84,7 @@
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 22553,
-      "sha256": "cf9442760b46a4fa5eb564f41a6298f89361f4dc9e64d75e654bf33e5af7b52e"
+      "sha256": "70e78ee9c32369589253fdeca85a4382cf63dc041988e6afc9c692488f786136"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -114,7 +114,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11170,
-      "sha256": "06d4771c709c8353807a6924518032d0992c18bd66f041d4c8b6f6c753a0e0ef"
+      "sha256": "54b9811e86ae4e5a12c69f0ca14b5c5113ce3dcdd4e6e461a253bc95c35a686f"
     },
     {
       "path": "lab/kaspa/payment.mjs",
@@ -359,7 +359,7 @@
     {
       "path": "README.md",
       "bytes": 6764,
-      "sha256": "2a012669d365e93ce62f5ec76e79fbe1201f885ef61a8c484ceeadd02573f59c"
+      "sha256": "3ab7113b25c3a20406f142d797a19e59ddd5bbc4920f51202afc954229a104b3"
     },
     {
       "path": "scripts/mail-directory.mjs",
@@ -564,7 +564,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "f799df0c23c6c10dc6a3f3f324355329f158c62416fa5f9cc9119cb40d93fc15"
+      "sha256": "6c4a2685f7bfa0b4625d54052d21044a088c2274afb28f24b2a9820a34ae819a"
     },
     {
       "path": "windows/mail.mjs",
@@ -573,8 +573,8 @@
     },
     {
       "path": "windows/NodeWindow.cs",
-      "bytes": 48556,
-      "sha256": "86b5ebb7b951291f29db452aeb2623e2164ad57598551352217cd73fc195df74"
+      "bytes": 52458,
+      "sha256": "c8d4ec242c8ca33d00cebc63cadff388e58771da5b9a6850c42b7346d3efc114"
     },
     {
       "path": "windows/normalize-pe.mjs",
@@ -583,8 +583,8 @@
     },
     {
       "path": "windows/operator.mjs",
-      "bytes": 8193,
-      "sha256": "7912a232fca00632238ac90861b9fec0ecb1a19372164ccf9bd238f7a5877e38"
+      "bytes": 8376,
+      "sha256": "e4eaea71a665f13f6dc815186c143449cc9e05bd9a782a5d77e2ee15dd3ba403"
     },
     {
       "path": "windows/payload.mjs",
