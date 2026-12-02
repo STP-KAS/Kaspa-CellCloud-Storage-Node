@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "d7285fbf847bcd6f1a8499d6fb0882e7ff8edb42",
+  "sourceCommit": "b92d59be53b1f287b7987c9ecfed926b2c103d82",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -198,8 +198,8 @@
     },
     {
       "path": "peer/payout.mjs",
-      "bytes": 2259,
-      "sha256": "41fc975413470aeaac7a16025a1c931aabb6000f74c46a1fb9f0bdd8fb73209b"
+      "bytes": 2243,
+      "sha256": "6c2c79707dd305c41f150e78f717cdbdccd386aa7ba0d9eff3fcdf609eb14eec"
     },
     {
       "path": "peer/por-monitor.mjs",
