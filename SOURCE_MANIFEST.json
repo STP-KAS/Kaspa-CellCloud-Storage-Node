@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "68364cbab54b62f93501672785dbede3c2732d1c",
+  "sourceCommit": "ecd7daab8eba562d9e1aa53a566520c9b23781b4",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -39,7 +39,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "12e8f830b27718c5d8cf9627ba3b03562799f45763c07ae3138e54f0f1c2d73e"
+      "sha256": "bbe110ce471aaaff6ab14aa27a6814c5d893ac0e56d8ced2c07fa34cf523df0d"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -79,7 +79,7 @@
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 22553,
-      "sha256": "a75cd641ae7b3930bc155665ac8c134b14a13fac6a558b35ef2364aca5700fa0"
+      "sha256": "d033233f25ff26e03229787f8abb759abda9db89726a21a6055d57427519bf31"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -104,7 +104,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11170,
-      "sha256": "0fe4b7ff809ee0fa7cb6f669d45adb15a5e98713a066d0390aee4d429fb1db2e"
+      "sha256": "49f69e9b19e986af4f0743145f0338e609730644ca719919f8cf6e86b7ae2c7b"
     },
     {
       "path": "lab/kaspa/payment.mjs",
@@ -344,7 +344,7 @@
     {
       "path": "README.md",
       "bytes": 6764,
-      "sha256": "7cda7eb61ba84efbb4c790800861e2dcc514e8753ca89c628d3143040a6a7689"
+      "sha256": "c4a9755df7be3364e080fbd78fb247fecf5c5e18c27fe1303c7cb787a19c9305"
     },
     {
       "path": "scripts/mail-directory.mjs",
@@ -544,7 +544,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "868371f23161c2973880e921f9811bdd59e7728d4605c9607f3b27d6102239fe"
+      "sha256": "a7988a9147b2ccabc31f5afbf53e45f3fa6df70e6e095182814da382f4544393"
     },
     {
       "path": "windows/mail.mjs",
@@ -553,8 +553,8 @@
     },
     {
       "path": "windows/NodeWindow.cs",
-      "bytes": 41876,
-      "sha256": "f077fef28a05e467e00a31da3999fbb2fcde4b89d475f31014584ebc538dc68e"
+      "bytes": 48556,
+      "sha256": "86b5ebb7b951291f29db452aeb2623e2164ad57598551352217cd73fc195df74"
     },
     {
       "path": "windows/normalize-pe.mjs",
