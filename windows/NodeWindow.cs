@@ -25,15 +25,157 @@ static class Program {
     }
 }
 
+sealed class Palette {
+    public Color Canvas, Ink, Surface, GuideSurface, Input, ButtonSurface, Muted, Teal, Rule, AccentText, TealHover, ButtonHover, ButtonDown;
+
+    public static Palette Dark() {
+        return new Palette {
+            Canvas = Color.FromArgb(18, 18, 20), Ink = Color.FromArgb(232, 233, 224),
+            Surface = Color.FromArgb(32, 32, 32), GuideSurface = Color.FromArgb(24, 25, 27),
+            Input = Color.Black, ButtonSurface = Color.FromArgb(42, 43, 45),
+            Muted = Color.FromArgb(174, 178, 169), Teal = Color.FromArgb(111, 199, 186),
+            Rule = Color.FromArgb(75, 78, 73), AccentText = Color.FromArgb(18, 45, 40),
+            TealHover = Color.FromArgb(138, 216, 204), ButtonHover = Color.FromArgb(52, 53, 56),
+            ButtonDown = Color.FromArgb(35, 36, 38)
+        };
+    }
+
+    public static Palette Light() {
+        return new Palette {
+            Canvas = Color.FromArgb(244, 245, 242), Ink = Color.FromArgb(23, 25, 26),
+            Surface = Color.FromArgb(255, 255, 255), GuideSurface = Color.FromArgb(236, 238, 234),
+            Input = Color.FromArgb(255, 255, 255), ButtonSurface = Color.FromArgb(230, 232, 227),
+            Muted = Color.FromArgb(88, 95, 88), Teal = Color.FromArgb(20, 126, 114),
+            Rule = Color.FromArgb(210, 214, 206), AccentText = Color.FromArgb(255, 255, 255),
+            TealHover = Color.FromArgb(27, 147, 132), ButtonHover = Color.FromArgb(218, 221, 215),
+            ButtonDown = Color.FromArgb(201, 205, 198)
+        };
+    }
+}
+
+sealed class DarkButton : Button {
+    public Color DisabledText = Color.FromArgb(150, 154, 147);
+
+    protected override void OnPaint(PaintEventArgs e) {
+        if (Enabled) { base.OnPaint(e); return; }
+        var g = e.Graphics;
+        using (var fill = new SolidBrush(BackColor)) g.FillRectangle(fill, ClientRectangle);
+        var border = FlatAppearance.BorderColor;
+        if (!border.IsEmpty && FlatAppearance.BorderSize > 0)
+            using (var pen = new Pen(border)) g.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
+        var flags = TextFormatFlags.NoPrefix | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis;
+        if (TextAlign == ContentAlignment.MiddleLeft) flags |= TextFormatFlags.Left;
+        else if (TextAlign == ContentAlignment.MiddleRight) flags |= TextFormatFlags.Right;
+        else flags |= TextFormatFlags.HorizontalCenter;
+        var area = ClientRectangle;
+        area.X += Padding.Left;
+        area.Width = Math.Max(0, area.Width - Padding.Horizontal);
+        TextRenderer.DrawText(g, Text, Font, area, DisabledText, flags);
+    }
+}
+
+sealed class ScrollView : Panel {
+    public readonly Control Body;
+    public bool LightTheme;
+    int offset;
+    bool dragging;
+    int dragStart, dragOrigin;
+
+    public ScrollView(Control body) {
+        Body = body;
+        BackColor = Color.Transparent;
+        DoubleBuffered = true;
+        Controls.Add(body);
+        body.Location = Point.Empty;
+        body.SizeChanged += (s, e) => { Clamp(); Invalidate(); };
+    }
+
+    int Max { get { return Math.Max(0, Body.Height - ClientSize.Height); } }
+
+    public void ScrollTo(int value) {
+        offset = Math.Max(0, Math.Min(Max, value));
+        Body.Top = -offset;
+        Invalidate();
+    }
+
+    void Clamp() {
+        if (offset > Max) { offset = Max; Body.Top = -offset; }
+    }
+
+    protected override void OnResize(EventArgs e) {
+        base.OnResize(e);
+        Body.Width = Math.Max(0, ClientSize.Width - 12);
+        Clamp();
+        Invalidate();
+    }
+
+    protected override void OnMouseWheel(MouseEventArgs e) {
+        ScrollTo(offset - e.Delta * 3 / 4);
+        base.OnMouseWheel(e);
+    }
+
+    public void WireWheel() { WireWheel(Body); }
+
+    void WireWheel(Control control) {
+        control.MouseWheel += (s, e) => ScrollTo(offset - e.Delta * 3 / 4);
+        foreach (Control child in control.Controls) WireWheel(child);
+    }
+
+    protected override void OnPaint(PaintEventArgs e) {
+        base.OnPaint(e);
+        if (Max <= 0) return;
+        int width = 6, x = ClientSize.Width - width - 3, top = 4, height = ClientSize.Height - 8;
+        if (height <= 10) return;
+        var trackColor = LightTheme ? Color.FromArgb(222, 225, 219) : Color.FromArgb(24, 28, 31);
+        var barColor = LightTheme ? Color.FromArgb(150, 156, 148) : Color.FromArgb(76, 84, 88);
+        using (var track = new SolidBrush(trackColor)) e.Graphics.FillRectangle(track, x, top, width, height);
+        int thumb = Math.Max(28, (int)((long)height * ClientSize.Height / Math.Max(1, Body.Height)));
+        int y = top + (int)((long)(height - thumb) * offset / Math.Max(1, Max));
+        using (var bar = new SolidBrush(barColor)) e.Graphics.FillRectangle(bar, x, y, width, thumb);
+    }
+
+    protected override void OnMouseDown(MouseEventArgs e) {
+        if (Max > 0 && e.X >= ClientSize.Width - 16) {
+            dragging = true;
+            dragStart = e.Y;
+            dragOrigin = offset;
+            Capture = true;
+        }
+        base.OnMouseDown(e);
+    }
+
+    protected override void OnMouseMove(MouseEventArgs e) {
+        if (dragging) {
+            int height = ClientSize.Height - 8;
+            int thumb = Math.Max(28, (int)((long)height * ClientSize.Height / Math.Max(1, Body.Height)));
+            int range = Math.Max(1, height - thumb);
+            ScrollTo(dragOrigin + (e.Y - dragStart) * Max / range);
+        }
+        base.OnMouseMove(e);
+    }
+
+    protected override void OnMouseUp(MouseEventArgs e) {
+        dragging = false;
+        Capture = false;
+        base.OnMouseUp(e);
+    }
+}
+
 sealed class NodeWindow : Form {
     const string Guide = "https://kaspacell.cloud/?operator-guide=1#nodes";
     const string Repository = "https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node";
-    static readonly Color Canvas = Color.FromArgb(18, 18, 20), Ink = Color.FromArgb(232, 233, 224);
-    static readonly Color Surface = Color.FromArgb(32, 32, 32), GuideSurface = Color.FromArgb(24, 25, 27);
-    static readonly Color Input = Color.Black, ButtonSurface = Color.FromArgb(42, 43, 45);
-    static readonly Color Muted = Color.FromArgb(174, 178, 169), Teal = Color.FromArgb(111, 199, 186);
-    static readonly Color Mint = Color.FromArgb(111, 199, 186), Rule = Color.FromArgb(75, 78, 73);
-    static readonly Color AccentText = Color.FromArgb(18, 45, 40);
+    Palette palette = Palette.Dark();
+    bool lightTheme;
+    Color Canvas { get { return palette.Canvas; } }
+    Color Ink { get { return palette.Ink; } }
+    Color Surface { get { return palette.Surface; } }
+    Color GuideSurface { get { return palette.GuideSurface; } }
+    Color Input { get { return palette.Input; } }
+    Color ButtonSurface { get { return palette.ButtonSurface; } }
+    Color Muted { get { return palette.Muted; } }
+    Color Teal { get { return palette.Teal; } }
+    Color Rule { get { return palette.Rule; } }
+    Color AccentText { get { return palette.AccentText; } }
     readonly bool pt = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pt";
     readonly string home, settings;
     readonly JavaScriptSerializer json = new JavaScriptSerializer();
@@ -44,13 +186,14 @@ sealed class NodeWindow : Form {
     readonly NumericUpDown mailPort = new NumericUpDown { Minimum = 1024, Maximum = 65535, Value = 8081 };
     readonly CheckBox uploads = new CheckBox { AutoSize = true }, startup = new CheckBox { AutoSize = true };
     readonly CheckBox mailEnabled = new CheckBox { AutoSize = true };
-    readonly Button start = new Button(), stop = new Button(), check = new Button(), register = new Button();
-    readonly Button checkMail = new Button(), registerMail = new Button();
-    readonly ListBox publications = new ListBox { Height = 150, IntegralHeight = false, Dock = DockStyle.Fill, BackColor = Input, ForeColor = Ink, BorderStyle = BorderStyle.FixedSingle };
-    readonly Button refreshPublications = new Button(), removePublication = new Button();
-    readonly Label publicationsHint = new Label { AutoSize = true, ForeColor = Muted };
-    readonly FlowLayoutPanel mailActions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, Margin = Padding.Empty };
-    readonly Button moveToTray = new Button();
+    readonly Button start = new DarkButton(), stop = new DarkButton(), check = new DarkButton(), register = new DarkButton();
+    readonly Button checkMail = new DarkButton(), registerMail = new DarkButton();
+    readonly DarkButton themeButton = new DarkButton();
+    readonly ListBox publications = new ListBox { Height = 150, IntegralHeight = false, Dock = DockStyle.Fill, BorderStyle = BorderStyle.FixedSingle };
+    readonly Button refreshPublications = new DarkButton(), removePublication = new DarkButton();
+    readonly Label publicationsHint = new Label { AutoSize = true };
+    readonly FlowLayoutPanel mailActions = new FlowLayoutPanel { AutoSize = true, Margin = Padding.Empty };
+    readonly Button moveToTray = new DarkButton();
     readonly Label status = new Label { AutoSize = true, MaximumSize = new Size(520, 0) };
     readonly Label connectionBadge = new Label();
     readonly TextBox details = new TextBox { ReadOnly = true, Multiline = true, ScrollBars = ScrollBars.Vertical, Height = 62 };
@@ -61,6 +204,7 @@ sealed class NodeWindow : Form {
     readonly Timer themeTimer = new Timer { Interval = 150 };
     readonly Icon brandIcon;
     readonly Image brandImage;
+    TableLayoutPanel controlBody;
     Process node, proxy;
     string payload, publicProfile, mailProfile;
     bool working, closing;
@@ -69,16 +213,92 @@ sealed class NodeWindow : Form {
 
     [DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr handle);
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
+    [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)] static extern int SetWindowTheme(IntPtr hwnd, string subApp, string subId);
+
+    void ThemeLate(Control control) {
+        Action apply = () => ThemeNative(control);
+        if (control.IsHandleCreated) apply(); else control.HandleCreated += (s, e) => apply();
+    }
+
+    static void Darken(Control control) {
+        Action apply = () => { try { SetWindowTheme(control.Handle, "DarkMode_Explorer", null); } catch { } };
+        if (control.IsHandleCreated) apply(); else control.HandleCreated += (s, e) => apply();
+    }
+
+    void ThemeNative(Control control) {
+        try { SetWindowTheme(control.Handle, lightTheme ? "Explorer" : "DarkMode_Explorer", null); } catch { }
+    }
+
+    static Color Map(Color value, Palette from, Palette to) {
+        if (value.IsEmpty) return value;
+        if (value == from.Canvas) return to.Canvas;
+        if (value == from.Ink) return to.Ink;
+        if (value == from.Surface) return to.Surface;
+        if (value == from.GuideSurface) return to.GuideSurface;
+        if (value == from.Input) return to.Input;
+        if (value == from.ButtonSurface) return to.ButtonSurface;
+        if (value == from.Muted) return to.Muted;
+        if (value == from.Teal) return to.Teal;
+        if (value == from.Rule) return to.Rule;
+        if (value == from.AccentText) return to.AccentText;
+        if (value == from.TealHover) return to.TealHover;
+        if (value == from.ButtonHover) return to.ButtonHover;
+        if (value == from.ButtonDown) return to.ButtonDown;
+        return value;
+    }
+
+    void ApplyTheme() {
+        var previous = palette;
+        palette = lightTheme ? Palette.Light() : Palette.Dark();
+        ApplyTheme(this, previous, palette);
+        themeButton.Text = lightTheme ? L("Tema escuro", "Dark theme") : L("Tema claro", "Light theme");
+        try {
+            var titleMode = lightTheme ? 0 : 1;
+            DwmSetWindowAttribute(Handle, 20, ref titleMode, sizeof(int));
+            DwmSetWindowAttribute(Handle, 19, ref titleMode, sizeof(int));
+        } catch { }
+        RefreshButtons();
+        Invalidate(true);
+    }
+
+    void ApplyTheme(Control control, Palette from, Palette to) {
+        if (control.BackColor != Color.Transparent) control.BackColor = Map(control.BackColor, from, to);
+        control.ForeColor = Map(control.ForeColor, from, to);
+        var scroll = control as ScrollView;
+        if (scroll != null) scroll.LightTheme = lightTheme;
+        var button = control as Button;
+        if (button != null) {
+            button.FlatAppearance.BorderColor = Map(button.FlatAppearance.BorderColor, from, to);
+            button.FlatAppearance.MouseOverBackColor = Map(button.FlatAppearance.MouseOverBackColor, from, to);
+            button.FlatAppearance.MouseDownBackColor = Map(button.FlatAppearance.MouseDownBackColor, from, to);
+            var dark = button as DarkButton;
+            if (dark != null) dark.DisabledText = to.Muted;
+        }
+        if (control is TextBox || control is ListBox || control is ComboBox || control is NumericUpDown) ThemeLate(control);
+        foreach (Control child in control.Controls) ApplyTheme(child, from, to);
+    }
 
     protected override void OnShown(EventArgs e) {
         base.OnShown(e);
+        var work = Screen.FromControl(this).WorkingArea;
+        var max = new Size(Math.Max(320, work.Width - 24), Math.Max(240, work.Height - 24));
+        if (Width > max.Width || Height > max.Height) {
+            MinimumSize = new Size(Math.Min(MinimumSize.Width, max.Width), Math.Min(MinimumSize.Height, max.Height));
+            Size = new Size(Math.Min(Width, max.Width), Math.Min(Height, max.Height));
+            CenterToScreen();
+        }
+        try {
+            var titleMode = lightTheme ? 0 : 1;
+            DwmSetWindowAttribute(Handle, 20, ref titleMode, sizeof(int));
+            DwmSetWindowAttribute(Handle, 19, ref titleMode, sizeof(int));
+        } catch { }
         foreach (var field in new Control[] { mode, name, domain, folder, quota, port, mailPort, details, publications }) StyleField(field);
     }
 
     protected override void OnHandleCreated(EventArgs e) {
         base.OnHandleCreated(e);
         try {
-            var dark = 1;
+            var dark = lightTheme ? 0 : 1;
             DwmSetWindowAttribute(Handle, 20, ref dark, sizeof(int));
             DwmSetWindowAttribute(Handle, 19, ref dark, sizeof(int));
         } catch { }
@@ -87,9 +307,14 @@ sealed class NodeWindow : Form {
     public NodeWindow(bool autoStart, System.Threading.EventWaitHandle showRequest, string payloadDirectory=null, string settingsFile=null) {
         home = payloadDirectory ?? AppDomain.CurrentDomain.BaseDirectory;
         settings = settingsFile ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CellCloudNode", "desktop.json");
+        try {
+            using (var key = Registry.CurrentUser.OpenSubKey(@"Software\CellCloudNode"))
+                lightTheme = key != null && string.Equals(Convert.ToString(key.GetValue("Theme")), "light", StringComparison.OrdinalIgnoreCase);
+        } catch { }
+        if (lightTheme) palette = Palette.Light();
         Text = "CellCloud Node · Testnet-10";
-        ClientSize = new Size(1180, 820);
-        MinimumSize = new Size(980, 700);
+        ClientSize = new Size(1180, 700);
+        MinimumSize = new Size(1000, 620);
         AutoScaleMode = AutoScaleMode.Dpi;
         BackColor = Canvas;
         ForeColor = Ink;
@@ -100,9 +325,10 @@ sealed class NodeWindow : Form {
         }
         brandIcon = CreateBrandIcon(brandImage);
         Icon = brandIcon ?? SystemIcons.Application;
-        var frame = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Canvas };
-        frame.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 236));
+        var frame = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 1, BackColor = Canvas };
+        frame.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 196));
         frame.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        frame.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 282));
         Controls.Add(frame);
         var main = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, BackColor = Canvas, Padding = new Padding(16) };
         main.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
@@ -111,87 +337,91 @@ sealed class NodeWindow : Form {
         frame.Controls.Add(main, 1, 0);
         var header = BuildHeader();
         main.Controls.Add(header, 0, 0);
-        var scroll = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Canvas, Padding = new Padding(0, 10, 0, 0) };
+        var cards = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, BackColor = Canvas, Padding = new Padding(0, 10, 0, 18), RowCount = 0 };
+        cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        var host = new Panel { BackColor = Canvas };
+        host.Controls.Add(cards);
+        cards.SizeChanged += (s, e) => { host.Height = cards.Height; };
+        var scroll = new ScrollView(host) { Dock = DockStyle.Fill, BackColor = Canvas };
         main.Controls.Add(scroll, 0, 1);
-        var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(24), ColumnCount = 2, BackColor = Surface, Margin = new Padding(0, 0, 0, 14) };
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 190));
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        layout.Width = 1080;
-        layout.Paint += (s, e) => { using (var pen = new Pen(Rule)) e.Graphics.DrawRectangle(pen, 0, 0, layout.Width - 1, layout.Height - 1); };
-        scroll.Controls.Add(layout);
-        scroll.Resize += (s, e) => { layout.Width = Math.Max(420, scroll.ClientSize.Width - 2); };
-        var title = new Label { Text = L("Configuração do nó", "Node settings"), AutoSize = true, Font = new Font(Font.FontFamily, 18, FontStyle.Bold), ForeColor = Ink, Margin = new Padding(0, 0, 0, 14) };
-        Full(layout, title);
-        Full(layout, Heading(L("LIGAÇÃO", "CONNECTION")));
+        TableLayoutPanel settingsContent;
+        var settingsCard = MakeCard(L("Ligação e armazenamento", "Connection and storage"), L("Modo, pasta, quota e portas", "Mode, folder, quota and ports"), out settingsContent, true);
+        AddCard(cards, settingsCard);
         mode.Items.AddRange(new object[] { L("Privado neste computador", "Private on this computer"), L("Público da comunidade", "Public community node") });
         mode.FlatStyle = FlatStyle.Flat;
         mode.SelectedIndex = 0;
-        Row(layout, L("Tipo de nó", "Node type"), mode);
-        Row(layout, L("Nome público", "Public name"), name);
-        Row(layout, L("Domínio público", "Public hostname"), domain);
+        Full(settingsContent, Heading(L("LIGAÇÃO", "CONNECTION")));
+        Row(settingsContent, L("Tipo de nó", "Node type"), mode);
+        Row(settingsContent, L("Nome público", "Public name"), name);
+        Row(settingsContent, L("Domínio público", "Public hostname"), domain);
         folder.Text = Path.Combine(Path.GetDirectoryName(settings), "data");
         foreach(var field in new Control[] { mode, name, domain, folder, quota, port, mailPort, details, publications }) StyleField(field);
         uploads.ForeColor = Ink; uploads.BackColor = Surface; uploads.FlatStyle = FlatStyle.Flat;
         startup.ForeColor = Ink; startup.BackColor = Surface; startup.FlatStyle = FlatStyle.Flat;
         mailEnabled.ForeColor = Ink; mailEnabled.BackColor = Surface; mailEnabled.FlatStyle = FlatStyle.Flat;
-        var browse = new Button { Text = L("Escolher…", "Browse…"), Dock = DockStyle.Right };
+        var browse = new DarkButton { Text = L("Escolher…", "Browse…"), Dock = DockStyle.Right };
         StyleButton(browse, false);
         browse.Click += (s, e) => { using(var dialog = new FolderBrowserDialog()) if(dialog.ShowDialog(this) == DialogResult.OK) folder.Text = dialog.SelectedPath; };
         var folderRow = new Panel { Height = 32 };
         folder.Dock = DockStyle.Fill;
         folderRow.Controls.Add(folder);
         folderRow.Controls.Add(browse);
-        Row(layout, L("Pasta de dados", "Data folder"), folderRow);
-        Row(layout, L("Espaço máximo (GiB)", "Storage limit (GiB)"), quota);
-        Row(layout, L("Porta local", "Local port"), port);
-        Full(layout, Heading(L("ARMAZENAMENTO E UPLOADS", "STORAGE AND UPLOADS")));
+        Row(settingsContent, L("Pasta de dados", "Data folder"), folderRow);
+        Row(settingsContent, L("Espaço máximo (GiB)", "Storage limit (GiB)"), quota);
+        Row(settingsContent, L("Porta local", "Local port"), port);
+        Full(settingsContent, Heading(L("ARMAZENAMENTO E UPLOADS", "STORAGE AND UPLOADS")));
         uploads.Text = L("Aceitar uploads da comunidade por carteira", "Accept wallet-authorized community uploads");
         startup.Text = L("Iniciar ao entrar no Windows", "Start when I sign into Windows");
-        Full(layout, uploads);
+        Full(settingsContent, uploads);
         mailEnabled.Text = L("Aceitar k@sMail (opcional)", "Accept k@sMail (optional)");
-        Full(layout, mailEnabled);
-        Row(layout, L("Porta local do correio", "Local mail port"), mailPort);
-        Full(layout, startup);
-        Full(layout, Heading(L("CONTROLO", "CONTROL")));
-        var actions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(0, 6, 0, 0) };
+        Full(settingsContent, mailEnabled);
+        Row(settingsContent, L("Porta local do correio", "Local mail port"), mailPort);
+        Full(settingsContent, startup);
+
+        TableLayoutPanel controlContent;
+        var controlCard = MakeCard(L("Controlo", "Control"), L("Iniciar, parar, verificar e diagnosticar", "Start, stop, check and diagnose"), out controlContent, false);
+        AddCard(cards, controlCard);
+        var actions = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = new Padding(0, 6, 0, 0) };
         foreach(var button in new[] { start, stop, check, register }) { StyleButton(button, button == start); actions.Controls.Add(button); }
         start.Text = L("Iniciar", "Start"); stop.Text = L("Parar", "Stop");
         check.Text = L("Verificar ligação", "Check connection"); register.Text = L("Abrir registo público", "Open public registration");
-        Full(layout, actions);
+        Full(controlContent, actions);
         checkMail.Text = L("Verificar k@sMail", "Check k@sMail");
         registerMail.Text = L("Abrir registo de correio", "Open mail registration");
         foreach (var button in new[] { checkMail, registerMail }) { StyleButton(button, false); mailActions.Controls.Add(button); }
-        Full(layout, mailActions);
+        controlBody = controlContent;
         status.ForeColor = Muted;
         status.MaximumSize = new Size(860, 0);
         status.Margin = new Padding(0, 10, 0, 8);
-        Full(layout, status);
+        Full(controlContent, status);
         details.Height = 90;
-        Full(layout, details);
-        var utilities = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(0, 7, 0, 0) };
-        var logs = new Button { Text = L("Pasta do nó", "Node folder") };
+        Full(controlContent, details);
+        var utilities = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = new Padding(0, 7, 0, 0) };
+        var logs = new DarkButton { Text = L("Pasta do nó", "Node folder") };
         logs.Click += (s, e) => { if (Directory.Exists(folder.Text)) Open(folder.Text); };
         moveToTray.Text = L("Minimizar junto ao relógio", "Minimize to tray");
         foreach(var button in new[] { logs, moveToTray }) { StyleButton(button, false); utilities.Controls.Add(button); }
-        Full(layout, utilities);
-        Full(layout, Heading(L("PUBLICAÇÕES", "PUBLICATIONS")));
-        var publicationsTitle = new Label { Text = L("Publicações no nó", "Publications on this node"), AutoSize = true, Font = new Font(Font.FontFamily, 12, FontStyle.Bold), ForeColor = Ink, Margin = new Padding(0, 0, 0, 6) };
-        Full(layout, publicationsTitle);
+        Full(controlContent, utilities);
+
+        TableLayoutPanel publicationsContent;
+        var publicationsCard = MakeCard(L("Publicações", "Publications"), L("Listar e remover publicações deste nó", "List and remove publications from this node"), out publicationsContent, false);
+        AddCard(cards, publicationsCard);
         publicationsHint.MaximumSize = new Size(860, 0);
+        publicationsHint.ForeColor = Muted;
         publicationsHint.Text = L("Para listar ou remover, para o nó primeiro. A remoção não apaga cópias noutros nós, backups ou na Vitrine.", "Stop the node first to list or remove. Removal does not delete copies on other nodes, backups or the Showcase.");
-        Full(layout, publicationsHint);
+        Full(publicationsContent, publicationsHint);
         var publicationsPanel = new Panel { Height = 160, Dock = DockStyle.Fill, BackColor = Input, Padding = new Padding(1) };
         publicationsPanel.Controls.Add(publications);
-        Full(layout, publicationsPanel);
-        var publicationActions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(0, 6, 0, 0) };
+        Full(publicationsContent, publicationsPanel);
+        var publicationActions = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 6, 0, 0) };
         refreshPublications.Text = L("Atualizar lista", "Refresh list");
         removePublication.Text = L("Remover publicação", "Remove publication");
         StyleButton(refreshPublications, false); StyleButton(removePublication, false);
         publicationActions.Controls.Add(refreshPublications); publicationActions.Controls.Add(removePublication);
-        Full(layout, publicationActions);
-        var helpCard = BuildHelpCard();
-        Full(layout, helpCard);
-        frame.Controls.Add(BuildSidebar(scroll, layout, publicationsTitle, helpCard), 0, 0);
+        Full(publicationsContent, publicationActions);
+        scroll.WireWheel();
+        frame.Controls.Add(BuildSidebar(scroll, settingsCard, publicationsCard, controlCard), 0, 0);
+        frame.Controls.Add(BuildHelpSidebar(), 2, 0);
         status.Text = L("Nó parado.", "Node stopped.");
         LoadSettings();
         using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run")) startup.Checked = key != null && key.GetValue("CellCloudNode") != null;
@@ -210,6 +440,13 @@ sealed class NodeWindow : Form {
         register.Click += (s, e) => Register();
         checkMail.Click += async (s,e) => await Run(CheckMailNode);
         registerMail.Click += (s,e) => RegisterMailNode();
+        themeButton.Click += (s,e) => {
+            lightTheme = !lightTheme;
+            try {
+                using (var key = Registry.CurrentUser.CreateSubKey(@"Software\CellCloudNode")) key.SetValue("Theme", lightTheme ? "light" : "dark");
+            } catch { }
+            ApplyTheme();
+        };
         moveToTray.Click += (s,e) => HideInTray();
         refreshPublications.Click += async (s,e) => await Run(LoadPublications);
         removePublication.Click += async (s,e) => await Run(RemovePublication);
@@ -226,6 +463,7 @@ sealed class NodeWindow : Form {
             foreach (var field in new Control[] { mode, name, domain, folder, quota, port, mailPort, details, publications }) StyleField(field);
         };
         themeTimer.Start();
+        ApplyTheme();
         if (autoStart) Shown += async (s, e) => { await Run(StartNode); if(node!=null) HideInTray(); };
     }
 
@@ -238,46 +476,99 @@ sealed class NodeWindow : Form {
         }
     }
 
-    static void StyleField(Control field) {
+    void StyleField(Control field) {
         if (field is TextBox) ((TextBox)field).BorderStyle = BorderStyle.FixedSingle;
         if (field is NumericUpDown) ((NumericUpDown)field).BorderStyle = BorderStyle.FixedSingle;
         if (field is ComboBox) ((ComboBox)field).FlatStyle = FlatStyle.Flat;
         if (field is ListBox) ((ListBox)field).BorderStyle = BorderStyle.FixedSingle;
         field.BackColor = Input;
         field.ForeColor = Ink;
+        if (field is ComboBox || field is NumericUpDown) ThemeLate(field);
     }
 
     Label Heading(string text) {
         return new Label { Text = text, AutoSize = true, Font = new Font("Consolas", 9, FontStyle.Bold), ForeColor = Teal, Margin = new Padding(0, 20, 0, 6) };
     }
 
-    Control BuildSidebar(ScrollableControl scroll, Control settings, Control publications, Control help) {
+    void AddCard(TableLayoutPanel panel, Control card) {
+        int row = panel.RowCount++;
+        panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        panel.Controls.Add(card, 0, row);
+    }
+
+    void FitBody(TableLayoutPanel body) {
+        if (!body.Visible) return;
+        int bottom = body.Padding.Top;
+        foreach (Control child in body.Controls) if (child.Visible) bottom = Math.Max(bottom, child.Bottom + child.Margin.Bottom);
+        int desired = bottom + body.Padding.Bottom;
+        if (desired <= body.Padding.Vertical) return;
+        if (body.AutoSize) body.AutoSize = false;
+        if (body.Height != desired) body.Height = desired;
+    }
+
+    TableLayoutPanel MakeCard(string title, string subtitle, out TableLayoutPanel content, bool expanded) {
+        var body = new TableLayoutPanel {
+            Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            ColumnCount = 2, BackColor = Surface, Padding = new Padding(24, 12, 24, 20), Visible = expanded, Width = 600
+        };
+        body.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180));
+        body.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        var card = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, BackColor = Surface, Margin = new Padding(0, 0, 0, 14) };
+        card.Dock = DockStyle.Top;
+        card.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        var header = new DarkButton {
+            Text = (expanded ? "▾  " : "▸  ") + title, TextAlign = ContentAlignment.MiddleLeft,
+            FlatStyle = FlatStyle.Flat, BackColor = Surface, ForeColor = Ink,
+            Font = new Font(Font.FontFamily, 11, FontStyle.Bold), Height = 46, Dock = DockStyle.Top,
+            Padding = new Padding(4, 0, 0, 0), Margin = Padding.Empty
+        };
+        header.FlatAppearance.BorderSize = 0;
+        header.FlatAppearance.MouseOverBackColor = ButtonSurface;
+        header.FlatAppearance.MouseDownBackColor = Input;
+        header.Click += (s, e) => {
+            body.Visible = !body.Visible;
+            header.Text = (body.Visible ? "▾  " : "▸  ") + title;
+            body.PerformLayout();
+            FitBody(body);
+            card.PerformLayout();
+            if (card.Parent != null) card.Parent.PerformLayout();
+        };
+        card.Controls.Add(header);
+        card.Controls.Add(new Label { Text = subtitle, AutoSize = true, ForeColor = Muted, Margin = new Padding(24, 0, 24, 8) });
+        card.Controls.Add(body);
+        body.Layout += (s, e) => FitBody(body);
+        card.Paint += (s, e) => { using (var pen = new Pen(Rule)) e.Graphics.DrawRectangle(pen, 0, 0, card.Width - 1, card.Height - 1); };
+        content = body;
+        return card;
+    }
+
+    Control BuildSidebar(ScrollView scroll, Control settings, Control publications, Control control) {
         var side = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, BackColor = GuideSurface, Padding = new Padding(18) };
         side.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         side.RowStyles.Add(new RowStyle(SizeType.Absolute, 132));
         side.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        side.RowStyles.Add(new RowStyle(SizeType.Absolute, 92));
+        side.RowStyles.Add(new RowStyle(SizeType.Absolute, 58));
         var brand = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Dock = DockStyle.Top, Margin = Padding.Empty };
         if (brandImage != null) brand.Controls.Add(new PictureBox { Image = brandImage, SizeMode = PictureBoxSizeMode.Zoom, Size = new Size(46, 46), Margin = new Padding(0, 0, 0, 8) });
         brand.Controls.Add(new Label { Text = "CellCloud", ForeColor = Ink, AutoSize = true, Font = new Font(Font.FontFamily, 17, FontStyle.Bold), Margin = Padding.Empty });
         brand.Controls.Add(new Label { Text = "Testnet-10", ForeColor = Teal, AutoSize = true, Font = new Font("Consolas", 9, FontStyle.Bold), Margin = new Padding(1, 2, 0, 0) });
         side.Controls.Add(brand, 0, 0);
         var nav = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Dock = DockStyle.Top, Margin = new Padding(0, 18, 0, 0) };
-        nav.Controls.Add(NavButton(L("Visão geral", "Overview"), () => scroll.AutoScrollPosition = new Point(0, 0)));
-        nav.Controls.Add(NavButton(L("Configuração", "Settings"), () => scroll.AutoScrollPosition = new Point(0, 0)));
-        nav.Controls.Add(NavButton(L("Publicações", "Publications"), () => scroll.AutoScrollPosition = new Point(0, Math.Max(0, publications.Top - 8))));
-        nav.Controls.Add(NavButton(L("Ajuda", "Help"), () => scroll.AutoScrollPosition = new Point(0, Math.Max(0, help.Top - 8))));
+        nav.Controls.Add(NavButton(L("Visão geral", "Overview"), () => scroll.ScrollTo(0)));
+        nav.Controls.Add(NavButton(L("Configuração", "Settings"), () => scroll.ScrollTo(settings.Top - 8)));
+        nav.Controls.Add(NavButton(L("Controlo", "Control"), () => scroll.ScrollTo(control.Top - 8)));
+        nav.Controls.Add(NavButton(L("Publicações", "Publications"), () => scroll.ScrollTo(publications.Top - 8)));
         side.Controls.Add(nav, 0, 1);
         var foot = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Dock = DockStyle.Bottom, Margin = Padding.Empty };
-        foot.Controls.Add(NavButton(L("Abrir página Nós ↗", "Open Nodes page ↗"), () => Open(Guide)));
-        foot.Controls.Add(NavButton(L("Guia passo a passo", "Step-by-step guide"), ShowWalkthrough));
+        foot.Controls.Add(new Label { Text = "v0.2.0", ForeColor = Muted, AutoSize = true, Font = new Font("Consolas", 8.5f, FontStyle.Bold), Margin = new Padding(0, 14, 0, 0) });
+        foot.Controls.Add(new Label { Text = "Testnet-10", ForeColor = Muted, AutoSize = true, Font = new Font("Consolas", 8.5f, FontStyle.Bold), Margin = new Padding(0, 2, 0, 0) });
         side.Controls.Add(foot, 0, 2);
         return side;
     }
 
     Button NavButton(string text, Action action) {
-        var button = new Button {
-            Text = text, AutoSize = false, Width = 196, Height = 36, TextAlign = ContentAlignment.MiddleLeft,
+        var button = new DarkButton {
+            Text = text, AutoSize = false, Width = 158, Height = 36, TextAlign = ContentAlignment.MiddleLeft,
             FlatStyle = FlatStyle.Flat, BackColor = GuideSurface, ForeColor = Muted,
             Font = new Font("Segoe UI", 9.5f), Padding = new Padding(10, 0, 0, 0), Margin = new Padding(0, 2, 0, 2)
         };
@@ -288,47 +579,72 @@ sealed class NodeWindow : Form {
         return button;
     }
 
-    Control BuildHelpCard() {
-        var card = new TableLayoutPanel {
-            Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            ColumnCount = 1, BackColor = GuideSurface, Padding = new Padding(18), Margin = new Padding(0, 24, 0, 0)
+    Control HelpAccordion(string title, string body, bool expanded) {
+        var item = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, BackColor = GuideSurface, Margin = new Padding(0, 0, 0, 1) };
+        item.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        var head = new DarkButton {
+            Text = (expanded ? "▾  " : "▸  ") + title, TextAlign = ContentAlignment.MiddleLeft, FlatStyle = FlatStyle.Flat,
+            BackColor = GuideSurface, ForeColor = Ink, Font = new Font(Font.FontFamily, 9.5f, FontStyle.Bold),
+            Height = 34, Dock = DockStyle.Top, Padding = new Padding(2, 0, 0, 0), Margin = Padding.Empty
         };
-        card.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        card.Controls.Add(new Label { Text = L("Como funciona", "How it works"), AutoSize = true, Font = new Font("Consolas", 10, FontStyle.Bold), ForeColor = Teal, Margin = new Padding(0, 0, 0, 10) });
-        var items = pt ? new[,] {
-            {"Escolher o modo", "Um nó privado guarda ficheiros neste PC. Um nó público partilha espaço com a comunidade."},
-            {"Ligar e verificar", "Para um nó público, configura o domínio e as portas 80 e 443. Verifica a ligação antes de registar."},
-            {"Receber deploys", "Ativa os uploads por carteira. As células são repartidas automaticamente se houver dois nós compatíveis ou mais."},
-            {"Deixar o nó ligado", "Fecha a janela e usa o ícone junto ao relógio para voltar a abrir, parar ou sair."}
-        } : new[,] {
-            {"Choose a mode", "A private node stores files on this PC. A public node shares storage with the community."},
-            {"Start and check", "For a public node, set up your hostname and ports 80 and 443. Check the connection before registering."},
-            {"Accept deployments", "Enable wallet-authorized uploads. CellCloud distributes cells when at least two compatible nodes are available."},
-            {"Keep the node running", "Close the window and use the icon by the clock to reopen, stop or exit."}
+        head.FlatAppearance.BorderSize = 0;
+        head.FlatAppearance.MouseOverBackColor = ButtonSurface;
+        head.FlatAppearance.MouseDownBackColor = Input;
+        var text = new Label { Text = body, AutoSize = true, ForeColor = Muted, MaximumSize = new Size(236, 0), Margin = new Padding(26, 0, 4, 9), Visible = expanded };
+        head.Click += (s, e) => {
+            text.Visible = !text.Visible;
+            head.Text = (text.Visible ? "▾  " : "▸  ") + title;
+            item.PerformLayout();
         };
-        for (var index = 0; index < items.GetLength(0); index++) {
-            card.Controls.Add(new Label { Text = items[index, 0], AutoSize = true, Font = new Font(Font.FontFamily, 10, FontStyle.Bold), ForeColor = Ink, Margin = new Padding(0, 2, 0, 4) });
-            card.Controls.Add(new Label { Text = items[index, 1], AutoSize = true, MaximumSize = new Size(860, 0), ForeColor = Muted, Margin = new Padding(0, 0, 0, 10) });
-        }
-        var actions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(0, 4, 0, 0) };
-        var guide = new Button { Text = L("Guia passo a passo", "Step-by-step guide") };
+        item.Controls.Add(head);
+        item.Controls.Add(text);
+        return item;
+    }
+
+    Control BuildHelpSidebar() {
+        var content = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, BackColor = GuideSurface, Padding = new Padding(18, 16, 4, 24) };
+        content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        var side = new ScrollView(content) { Dock = DockStyle.Fill, BackColor = GuideSurface };
+        content.Width = 268;
+        side.Resize += (s, e) => { content.Width = Math.Max(220, side.ClientSize.Width - 22); };
+        content.Controls.Add(new Label { Text = L("Como funciona", "How it works"), AutoSize = true, Font = new Font(Font.FontFamily, 16, FontStyle.Bold), ForeColor = Ink, Margin = new Padding(0, 0, 0, 2) });
+        content.Controls.Add(new Label { Text = L("Do zero ao primeiro deploy.", "From zero to the first deploy."), AutoSize = true, ForeColor = Muted, Margin = new Padding(0, 0, 0, 12) });
+        var actions = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Dock = DockStyle.Top, Margin = new Padding(0, 0, 0, 10) };
+        var guide = new DarkButton { Text = L("Guia passo a passo", "Step-by-step guide"), Width = 242, Height = 36 };
         StyleButton(guide, true);
         guide.Click += (s, e) => ShowWalkthrough();
-        var website = new Button { Text = L("Abrir página Nós ↗", "Open Nodes page ↗") };
+        var website = new DarkButton { Text = L("Abrir página Nós ↗", "Open Nodes page ↗"), Width = 242, Height = 36 };
         StyleButton(website, false);
         website.Click += (s, e) => Open(Guide);
-        actions.Controls.Add(guide);
-        actions.Controls.Add(website);
-        card.Controls.Add(actions);
-        return card;
+        actions.Controls.Add(guide); actions.Controls.Add(website);
+        content.Controls.Add(actions);
+        content.Controls.Add(HelpAccordion(L("1. O que é um nó", "1. What a node is"),
+            L("Um nó guarda células de 128 KiB, confirma o tamanho e o SHA-256, responde a leituras e pode replicar para peers. Precisa de disco, rede e um processo sempre ligado.", "A node stores 128 KiB cells, checks size and SHA-256, answers reads and can replicate to peers. It needs disk, network and a process that stays online."), true));
+        content.Controls.Add(HelpAccordion(L("2. Público ou privado", "2. Public or private"),
+            L("Privado guarda só neste PC e não precisa de domínio. Público precisa de um domínio, WSS válido e portas 80/443 encaminhadas; é o modo que a app usa para deploys da comunidade.", "Private stores only on this PC and needs no hostname. Public needs a hostname, valid WSS and forwarded ports 80/443; it is the mode the app uses for community deployments."), false));
+        content.Controls.Add(HelpAccordion(L("3. Instalar", "3. Install"),
+            L("Usa o instalador Windows x64. Escolhe uma pasta de dados própria, uma quota e mantém a identidade. Não copies a pasta de outro nó.", "Use the Windows x64 installer. Choose a dedicated data folder, a quota and keep the identity. Do not copy another node’s folder."), false));
+        content.Controls.Add(HelpAccordion(L("4. Configurar", "4. Configure"),
+            L("No modo público preenche nome e domínio. A porta local do nó não deve coincidir com a do k@sMail. Ativa uploads por carteira apenas se quiseres receber deploys.", "In public mode set the name and hostname. The local node port must differ from k@sMail. Enable wallet uploads only if you want deployments."), false));
+        content.Controls.Add(HelpAccordion(L("5. Ligar e verificar", "5. Start and check"),
+            L("Clica Iniciar, depois Verificar ligação. Confirma o Node ID com quem te deu o endereço. Para um nó público, abre o domínio por dados móveis antes de o registares.", "Click Start, then Check connection. Confirm the Node ID with whoever gave you the address. For a public node, open the hostname over mobile data before registering it."), false));
+        content.Controls.Add(HelpAccordion(L("6. Publicar", "6. Publish"),
+            L("Na app, liga uma carteira Testnet-10, escolhe o ficheiro e revê o pagamento. O deploy só conta depois de 10 confirmações. A pool recebe 90%; a plataforma 10%.", "In the app, connect a Testnet-10 wallet, choose the file and review the payment. A deployment counts after 10 confirmations. The pool receives 90%; the platform 10%."), false));
+        content.Controls.Add(HelpAccordion(L("7. Receber recompensas", "7. Receive rewards"),
+            L("Assina um endereço de payout com payout.mjs e entrega o JSON público. As rondas usam provas PoR, uma política publicada e um pagamento manual verificado no indexer. Não há rendimento garantido.", "Sign a payout address with payout.mjs and submit the public JSON. Rounds use PoR proofs, a published policy and a manual payment verified on the indexer. There is no guaranteed income."), false));
+        content.Controls.Add(HelpAccordion(L("8. Segurança", "8. Safety"),
+            L("Nunca envies seed ou chave privada. Guarda o token de upload em privado. A mainnet está desativada; este piloto é só Testnet-10.", "Never send a seed or private key. Keep the upload token private. Mainnet is disabled; this pilot is Testnet-10 only."), false));
+        side.WireWheel();
+        return side;
     }
 
     Control BuildHeader() {
         var header = new TableLayoutPanel {
             Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 12), Padding = new Padding(4, 4, 4, 4),
-            ColumnCount = 2, RowCount = 1, BackColor = Canvas
+            ColumnCount = 3, RowCount = 1, BackColor = Canvas
         };
         header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         header.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         var identity = new FlowLayoutPanel { AutoSize = true, WrapContents = false, FlowDirection = FlowDirection.TopDown, Anchor = AnchorStyles.Left };
@@ -339,6 +655,12 @@ sealed class NodeWindow : Form {
         connectionBadge.Padding = new Padding(10, 5, 10, 5);
         connectionBadge.Anchor = AnchorStyles.Right;
         header.Controls.Add(connectionBadge, 1, 0);
+        themeButton.Text = lightTheme ? L("Tema escuro", "Dark theme") : L("Tema claro", "Light theme");
+        StyleButton(themeButton, false);
+        themeButton.Font = new Font("Segoe UI", 9);
+        themeButton.Anchor = AnchorStyles.Right;
+        themeButton.Margin = new Padding(10, 0, 0, 0);
+        header.Controls.Add(themeButton, 2, 0);
         return header;
     }
 
@@ -355,11 +677,11 @@ sealed class NodeWindow : Form {
         tabs.TabPages.Add(SideGuidePage(false));
         tabs.SelectedIndex = pt ? 0 : 1;
         area.Controls.Add(tabs, 0, 1);
-        var guide = new Button { Text = L("Guia passo a passo", "Step-by-step guide"), Dock = DockStyle.Fill, Margin = new Padding(0, 7, 0, 0) };
+        var guide = new DarkButton { Text = L("Guia passo a passo", "Step-by-step guide"), Dock = DockStyle.Fill, Margin = new Padding(0, 7, 0, 0) };
         StyleButton(guide, true);
         guide.Click += (s,e) => ShowWalkthrough();
         area.Controls.Add(guide, 0, 2);
-        var website = new Button { Text = L("Abrir página Nós ↗", "Open Nodes page ↗"), Dock = DockStyle.Fill, Margin = new Padding(0, 5, 0, 0) };
+        var website = new DarkButton { Text = L("Abrir página Nós ↗", "Open Nodes page ↗"), Dock = DockStyle.Fill, Margin = new Padding(0, 5, 0, 0) };
         StyleButton(website, false);
         website.Click += (s,e) => Open(Guide);
         area.Controls.Add(website, 0, 3);
@@ -389,7 +711,7 @@ sealed class NodeWindow : Form {
         return panel;
     }
 
-    static void StyleButton(Button button, bool primary) {
+    void StyleButton(Button button, bool primary) {
         button.AutoSize = true;
         button.MinimumSize = new Size(0, 34);
         button.Padding = new Padding(11, 4, 11, 4);
@@ -399,8 +721,8 @@ sealed class NodeWindow : Form {
         button.BackColor = primary ? Teal : ButtonSurface;
         button.ForeColor = primary ? AccentText : Ink;
         button.FlatAppearance.BorderColor = primary ? Teal : Rule;
-        button.FlatAppearance.MouseOverBackColor = primary ? Color.FromArgb(138, 216, 204) : Color.FromArgb(52, 53, 56);
-        button.FlatAppearance.MouseDownBackColor = primary ? Color.FromArgb(95, 179, 167) : Color.FromArgb(35, 36, 38);
+        button.FlatAppearance.MouseOverBackColor = primary ? palette.TealHover : palette.ButtonHover;
+        button.FlatAppearance.MouseDownBackColor = primary ? Color.FromArgb(95, 179, 167) : palette.ButtonDown;
     }
 
     void SetUpTray() {
@@ -465,6 +787,7 @@ sealed class NodeWindow : Form {
 
     void Full(TableLayoutPanel panel, Control control) {
         int row = panel.RowCount++;
+        panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         panel.Controls.Add(control, 0, row);
         panel.SetColumnSpan(control, 2);
         if (control is TextBox) control.Dock = DockStyle.Fill;
@@ -472,6 +795,7 @@ sealed class NodeWindow : Form {
 
     void Row(TableLayoutPanel panel, string label, Control field) {
         int row = panel.RowCount++;
+        panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         panel.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left }, 0, row);
         field.Dock = DockStyle.Fill;
         panel.Controls.Add(field, 1, row);
@@ -587,6 +911,20 @@ sealed class NodeWindow : Form {
         await LoadPublications();
     }
 
+    void SyncMailActions() {
+        bool show = mode.SelectedIndex == 1 && mailEnabled.Checked;
+        if (show && mailActions.Parent == null) { Full(controlBody, mailActions); FitBody(controlBody); }
+        if (!show && mailActions.Parent != null) {
+            controlBody.Controls.Remove(mailActions);
+            controlBody.PerformLayout();
+            var card = controlBody.Parent;
+            if (card != null) {
+                card.PerformLayout();
+                if (card.Parent != null) card.Parent.PerformLayout();
+            }
+        }
+    }
+
     void RefreshButtons() {
         bool idle = !working && node == null;
         foreach (var control in new Control[] { mode, folder.Parent, quota, port }) control.Enabled = idle;
@@ -595,7 +933,7 @@ sealed class NodeWindow : Form {
         register.Enabled = !working && node != null && publicProfile != null;
         mailEnabled.Enabled = idle && mode.SelectedIndex == 1;
         mailPort.Enabled = mailEnabled.Enabled && mailEnabled.Checked;
-        mailActions.Visible = mode.SelectedIndex == 1 && mailEnabled.Checked;
+        SyncMailActions();
         publications.Enabled = idle;
         refreshPublications.Enabled = idle;
         removePublication.Enabled = idle && publications.SelectedItem != null;

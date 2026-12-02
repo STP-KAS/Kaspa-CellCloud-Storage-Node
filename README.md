@@ -14,8 +14,10 @@ It does not contain the React dApp, browser wallet extensions or laboratory data
 
 **[Guia passo a passo em português](docs/START_HERE.pt.md)** · **[Windows installer guide](windows/README.md)** · **[Releases](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases)**
 
-**[Download the Windows x64 test installer](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/windows-testnet.28/CellCloud-Node-Testnet-0.2.0-testnet.24-Windows-x64.exe)** ·
-[Release notes and SHA-256](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/tag/windows-testnet.28)
+**[Download the Windows x64 test installer](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/windows-testnet.29/CellCloud-Node-Testnet-0.2.0-testnet.29-Windows-x64.exe)** ·
+[Release notes and SHA-256](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/tag/windows-testnet.29)
+
+The Windows app ships with a dark theme and a light theme toggle in the header.
 
 Run the node on your own machine. For a public node, configure a reachable WSS endpoint and register its profile once through the app or this repository's issue form. For private use, connect through the local app. The app
 automatically collects registrations and checks which nodes are active. Each

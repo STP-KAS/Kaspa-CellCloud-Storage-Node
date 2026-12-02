@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const INPUTS = ['windows/build.ps1', 'windows/installer.iss', 'windows/NodeWindow.cs', 'windows/smoke.mjs', 'package.json', 'pnpm-lock.yaml', 'SOURCE_MANIFEST.json'];
+const INPUTS = ['windows/build.ps1', 'windows/installer.iss', 'windows/NodeWindow.cs', 'windows/app.manifest', 'windows/smoke.mjs', 'package.json', 'pnpm-lock.yaml', 'SOURCE_MANIFEST.json'];
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 async function source(root) {
