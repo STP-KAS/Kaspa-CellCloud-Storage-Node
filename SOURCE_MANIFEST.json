@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "b92d59be53b1f287b7987c9ecfed926b2c103d82",
+  "sourceCommit": "68364cbab54b62f93501672785dbede3c2732d1c",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -48,8 +48,8 @@
     },
     {
       "path": "docs/ECONOMICS.md",
-      "bytes": 3853,
-      "sha256": "ae0903d7aa7daacc29fe8a45381ac74edc2244832afc91a8e6bdfcfe648f5173"
+      "bytes": 4346,
+      "sha256": "f29cae72c745295529dbfecf6699aaf5ddc097076f3f54b87c31f2fed2f3d633"
     },
     {
       "path": "docs/MAINNET_READINESS.md",
@@ -98,8 +98,8 @@
     },
     {
       "path": "docs/ROUND.md",
-      "bytes": 1919,
-      "sha256": "d7ffaf20a1694b9330d7b15d42a0a00215223b5f02fe701f3855097a76d775c9"
+      "bytes": 2488,
+      "sha256": "03b38f381e1456262f1d1a32806aedcd2fd47208c1c4646d186046eae582f2ab"
     },
     {
       "path": "docs/START_HERE.pt.md",
@@ -218,8 +218,8 @@
     },
     {
       "path": "peer/replica-data.mjs",
-      "bytes": 9914,
-      "sha256": "c5175ae496bd5350ffb804d38eabeaa328615b891ec61863b3850a872c065a38"
+      "bytes": 10329,
+      "sha256": "d58cef0ec2350ac9d92ca0cf59fc3050037e6333daa63626641d265027984fe3"
     },
     {
       "path": "peer/replication.mjs",
@@ -233,8 +233,8 @@
     },
     {
       "path": "peer/round.mjs",
-      "bytes": 5263,
-      "sha256": "43ac10b9d7e1d4037f42e770e4e045033d7e21e70d6de913d6c8c1afeb914b3c"
+      "bytes": 7922,
+      "sha256": "3edcdad7b7d6580c20fa975d10e6645f455ec27001cd1d23e0b44cd4cf44d825"
     },
     {
       "path": "peer/server.mjs",
@@ -273,8 +273,8 @@
     },
     {
       "path": "protocol/kaspa-client.js",
-      "bytes": 10281,
-      "sha256": "029f0b5411c08824523b92e538e0d6d7f8d5db69019b143cebd804b89357a4dc"
+      "bytes": 10295,
+      "sha256": "45e4d03d89f3424bca4d1f41517eecc3541b73e157ce5ab360fb28bcba92fa7e"
     },
     {
       "path": "protocol/manifest.js",
@@ -293,8 +293,8 @@
     },
     {
       "path": "protocol/payment-engine.js",
-      "bytes": 7693,
-      "sha256": "202f834d8ece18223e6bc1f1a620e2e83ad6eaedc074b4ad1ddcc3695e9043fd"
+      "bytes": 7707,
+      "sha256": "874530c6556d23ff62c56959249fe28823775d666a69159ba25b7bbb5d1be04c"
     },
     {
       "path": "protocol/payout-address.js",
@@ -433,8 +433,8 @@
     },
     {
       "path": "src/wallet-verifier.js",
-      "bytes": 6184,
-      "sha256": "532431ce6928239e5adb2949e77ebad7b7c715f536cf98f13c4ee1075c224d64"
+      "bytes": 6330,
+      "sha256": "d6fcb76c373383bfee01f0491d4f4902f8b9754978c4ec7710f727efe8246390"
     },
     {
       "path": "src/wallets.js",
