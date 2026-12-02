@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "7ca1e29624cdc83f1a53160cd9d7cef08d38a05c",
+  "sourceCommit": "eb80ce4f667737ec4d83fbab5029bf9dec233954",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -39,7 +39,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "eb0e3691a655e4e9335f0dafb4a1452b671b97ba6f09b166e8fe0ac1e16f4bd5"
+      "sha256": "47e78686282f76c9313994f4b803092e17d76e785b5ce095a836356e9d59c2bd"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -74,7 +74,7 @@
     {
       "path": "docs/POR_MONITOR.md",
       "bytes": 2831,
-      "sha256": "2b3b8452c2575e9c7942edef7992430b8103cf76badc3f8cf500e82499cb0e32"
+      "sha256": "c32c6c7b9fc88e514effe689fd71b75ccf3a7a39a797d2980d0c0f97a0986568"
     },
     {
       "path": "docs/POR.md",
@@ -84,7 +84,7 @@
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 23786,
-      "sha256": "89db190f9edebe0d1f99dc9b7d98b2b7f772c9d94e6a784b31a3367aa032f5f8"
+      "sha256": "c86397e277d96e3f25073eb188422449fa3b7f284212e446b22036477090ae24"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -114,7 +114,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11642,
-      "sha256": "ee8dd78224cd35055df11231aefe61d62bf0c0f96d313689208efdceeebd616d"
+      "sha256": "1af3d7166d2bf53736d9a479662bf383cc1a25bb1c0281e98fa0e43c48682149"
     },
     {
       "path": "docs/UPDATES.md",
@@ -369,7 +369,7 @@
     {
       "path": "README.md",
       "bytes": 8356,
-      "sha256": "a6656b235f952a2de8444f03702518fb78ed3765f736b2f200cef5181f84fd7b"
+      "sha256": "a0bab21f6b2763b0f3012d23c7b9343b91d477fb9f3d9643c717dbffd0f631f3"
     },
     {
       "path": "scripts/auto-update.ps1",
@@ -609,7 +609,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "0c507f89fd5ad752145f2dbca89987cb51bb9e3cd52a2b61cffe8e92a4f605c0"
+      "sha256": "4e30e54ec78bdd3a91100cfd8daa70798f4c8edb579ad67151370d3bb902dd3d"
     },
     {
       "path": "windows/mail.mjs",
@@ -618,8 +618,8 @@
     },
     {
       "path": "windows/NodeWindow.cs",
-      "bytes": 70801,
-      "sha256": "3a982fa9fca023f7ec2626c3c8a1951d0055106b27f4aeec337ae534aee765d4"
+      "bytes": 73902,
+      "sha256": "8a45e53be76e295eb68c3c8231d007c842c2a1162f647af98f8348a0c26caed1"
     },
     {
       "path": "windows/normalize-pe.mjs",
