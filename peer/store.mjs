@@ -24,7 +24,7 @@ export async function atomic(file,value){
 export class PeerStore{
  constructor({directory,network='testnet-10',quotaBytes=1024**3,rpc,now=()=>Date.now(),publicUploads,blockedAuthors=[],distributedUploads=false}){
   if(!Number.isSafeInteger(quotaBytes)||quotaBytes<CELL*N)throw Error('INVALID_STORAGE_QUOTA');
-  Object.assign(this,{directory:path.resolve(directory),network:networkId(network),quotaBytes,rpc,now});this.jobs=new Map();this.manifests=new Map();this.usedBytes=0;this.queue=Promise.resolve();
+  Object.assign(this,{directory:path.resolve(directory),network:networkId(network),quotaBytes,rpc,now});this.startedAt=this.now();this.jobs=new Map();this.manifests=new Map();this.usedBytes=0;this.queue=Promise.resolve();
   this.replicaPeers=[];this.replicaReservedBytes=0;this.distributedUploads=distributedUploads===true;this.blockedAuthors=new Set(blockedAuthors);this.removed=new Set();
   this.publicUploads=publicUploadPolicy(publicUploads);if(this.publicUploads.enabled&&this.network!=='testnet-10')throw Error('PUBLIC_UPLOADS_TESTNET_ONLY');
  }
@@ -75,7 +75,7 @@ export class PeerStore{
  auth(token){if(typeof token!=='string'||!isDigest(token)||!timingSafeEqual(Buffer.from(hash(token)),Buffer.from(this.tokenHash)))throw Error('UPLOAD_AUTHORIZATION_REQUIRED');return true;}
  hello(nonce){
   if(!isDigest(nonce))throw Error('INVALID_HELLO_NONCE');
-  const body={protocol:PROTOCOL,networkId:this.network,nodeId:this.nodeId,publicKey:this.publicKey,nonce,cellBytes:CELL,data:K,total:N,quotaBytes:this.quotaBytes,usedBytes:this.usedBytes,paymentVerification:Boolean(this.rpc),writesEnabled:!this.recoveryReadOnly&&this.network==='testnet-10'&&Boolean(this.rpc),paymentContext:this.network==='testnet-10'?paymentContext(this.network):null,timestamp:this.now(),replicaChallenge:randomBytes(32).toString('hex'),replicas:this.replicaPeers};
+  const body={protocol:PROTOCOL,networkId:this.network,nodeId:this.nodeId,publicKey:this.publicKey,nonce,cellBytes:CELL,data:K,total:N,quotaBytes:this.quotaBytes,usedBytes:this.usedBytes,paymentVerification:Boolean(this.rpc),writesEnabled:!this.recoveryReadOnly&&this.network==='testnet-10'&&Boolean(this.rpc),paymentContext:this.network==='testnet-10'?paymentContext(this.network):null,startedAt:this.startedAt,timestamp:this.now(),replicaChallenge:randomBytes(32).toString('hex'),replicas:this.replicaPeers};
   body.publicUploads=this.publicUploads;
   if(this.distributedUploads&&body.writesEnabled&&this.publicUploads.enabled)body.cellPlacementVersion=1;
   if(body.writesEnabled&&this.publicUploads.enabled)body.vaultVersion=1;
