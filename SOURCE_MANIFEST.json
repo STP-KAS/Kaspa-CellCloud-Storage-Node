@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "9921107b571c67f05bd831e686565f8db423e38f",
+  "sourceCommit": "d7285fbf847bcd6f1a8499d6fb0882e7ff8edb42",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -68,8 +68,8 @@
     },
     {
       "path": "docs/POR_MONITOR.md",
-      "bytes": 2232,
-      "sha256": "3c22464d4fbf152a580c2c7fcba4f623db5bd9f5440c527af3c11b40495deb0b"
+      "bytes": 2831,
+      "sha256": "45cbd280aea4d095ad5cf90b99c1693fda45483452e13ae100082276051a6c33"
     },
     {
       "path": "docs/POR.md",
@@ -203,8 +203,8 @@
     },
     {
       "path": "peer/por-monitor.mjs",
-      "bytes": 6722,
-      "sha256": "2bd78c5a82daec371340585c09627291c5669f7ae3a971fd418ee29a09e95422"
+      "bytes": 6830,
+      "sha256": "a9c5a2d33937a8de83bad49325d005ebb2392a3cc955eb57b70c9747f5364adb"
     },
     {
       "path": "peer/relay-node.mjs",
