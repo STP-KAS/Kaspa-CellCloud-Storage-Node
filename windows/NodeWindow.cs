@@ -180,6 +180,8 @@ sealed class NodeWindow : Form {
     readonly string home, settings;
     readonly JavaScriptSerializer json = new JavaScriptSerializer();
     readonly ComboBox mode = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+    readonly DarkButton privateChoice = new DarkButton(), publicChoice = new DarkButton();
+    TableLayoutPanel publicFields;
     readonly TextBox name = new TextBox(), domain = new TextBox(), folder = new TextBox();
     readonly NumericUpDown quota = new NumericUpDown { Minimum = 1, Maximum = 1024, Value = 1 };
     readonly NumericUpDown port = new NumericUpDown { Minimum = 1024, Maximum = 65535, Value = 8080 };
@@ -318,7 +320,7 @@ sealed class NodeWindow : Form {
         AutoScaleMode = AutoScaleMode.Dpi;
         BackColor = Canvas;
         ForeColor = Ink;
-        Font = new Font("Segoe UI", 10);
+        Font = new Font("Segoe UI", 11);
         StartPosition = FormStartPosition.CenterScreen;
         using (var stream = typeof(NodeWindow).Assembly.GetManifestResourceStream("CellCloud.NodeIcon.png")) {
             if (stream != null) using(var original = Image.FromStream(stream)) brandImage = new Bitmap(original);
@@ -344,69 +346,101 @@ sealed class NodeWindow : Form {
         cards.SizeChanged += (s, e) => { host.Height = cards.Height; };
         var scroll = new ScrollView(host) { Dock = DockStyle.Fill, BackColor = Canvas };
         main.Controls.Add(scroll, 0, 1);
-        TableLayoutPanel settingsContent;
-        var settingsCard = MakeCard(L("Ligação e armazenamento", "Connection and storage"), L("Modo, pasta, quota e portas", "Mode, folder, quota and ports"), out settingsContent, true);
-        AddCard(cards, settingsCard);
+        TableLayoutPanel startContent;
+        var startCard = MakeCard(L("Começar", "Get started"), L("Três passos para ligar o nó", "Three steps to start the node"), out startContent, true);
+        AddCard(cards, startCard);
         mode.Items.AddRange(new object[] { L("Privado neste computador", "Private on this computer"), L("Público da comunidade", "Public community node") });
         mode.FlatStyle = FlatStyle.Flat;
         mode.SelectedIndex = 0;
-        Full(settingsContent, Heading(L("LIGAÇÃO", "CONNECTION")));
-        Row(settingsContent, L("Tipo de nó", "Node type"), mode);
-        Row(settingsContent, L("Nome público", "Public name"), name);
-        Row(settingsContent, L("Domínio público", "Public hostname"), domain);
-        folder.Text = Path.Combine(Path.GetDirectoryName(settings), "data");
-        foreach(var field in new Control[] { mode, name, domain, folder, quota, port, mailPort, details, publications }) StyleField(field);
+        mode.Visible = false;
+
+        Full(startContent, Heading(L("1. ESCOLHE O MODO", "1. CHOOSE A MODE")));
+        var choices = new TableLayoutPanel { AutoSize = true, Dock = DockStyle.Top, ColumnCount = 2, RowCount = 1, BackColor = Surface, Margin = new Padding(0, 4, 0, 6) };
+        choices.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        choices.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        privateChoice.Text = L("Privado\nSó neste computador", "Private\nThis computer only");
+        publicChoice.Text = L("Público\nPara a comunidade", "Public\nFor the community");
+        foreach (var choice in new[] { privateChoice, publicChoice }) {
+            StyleButton(choice, false);
+            choice.AutoSize = false;
+            choice.Height = 68;
+            choice.Dock = DockStyle.Fill;
+            choice.TextAlign = ContentAlignment.MiddleLeft;
+            choice.Font = new Font("Segoe UI", 10.5f, FontStyle.Bold);
+            choice.UseCompatibleTextRendering = true;
+            choice.Margin = choice == privateChoice ? new Padding(0, 0, 8, 0) : new Padding(8, 0, 0, 0);
+        }
+        privateChoice.Click += (s, e) => mode.SelectedIndex = 0;
+        publicChoice.Click += (s, e) => mode.SelectedIndex = 1;
+        choices.Controls.Add(privateChoice, 0, 0);
+        choices.Controls.Add(publicChoice, 1, 0);
+        Full(startContent, choices);
+        Full(startContent, new Label {
+            Text = L("Privado: só neste PC, sem domínio. Público: aceita deploys, com domínio e WSS.", "Private: this PC only, no hostname. Public: accepts deployments, with a hostname and WSS."),
+            AutoSize = true, ForeColor = Muted, MaximumSize = new Size(820, 0), Margin = new Padding(0, 0, 0, 10)
+        });
+
+        publicFields = new TableLayoutPanel { AutoSize = true, Dock = DockStyle.Top, ColumnCount = 2, BackColor = Surface, Margin = new Padding(0, 0, 0, 8) };
+        publicFields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180));
+        publicFields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        Row(publicFields, L("Nome público", "Public name"), name);
+        Row(publicFields, L("Domínio público", "Public hostname"), domain);
+        uploads.Text = L("Aceitar uploads da comunidade por carteira", "Accept wallet-authorized community uploads");
         uploads.ForeColor = Ink; uploads.BackColor = Surface; uploads.FlatStyle = FlatStyle.Flat;
-        startup.ForeColor = Ink; startup.BackColor = Surface; startup.FlatStyle = FlatStyle.Flat;
-        mailEnabled.ForeColor = Ink; mailEnabled.BackColor = Surface; mailEnabled.FlatStyle = FlatStyle.Flat;
+        Full(publicFields, uploads);
+        Full(startContent, publicFields);
+
+        Full(startContent, Heading(L("2. PASTA E ESPAÇO", "2. FOLDER AND SPACE")));
+        folder.Text = Path.Combine(Path.GetDirectoryName(settings), "data");
         var browse = new DarkButton { Text = L("Escolher…", "Browse…"), Dock = DockStyle.Right };
         StyleButton(browse, false);
         browse.Click += (s, e) => { using(var dialog = new FolderBrowserDialog()) if(dialog.ShowDialog(this) == DialogResult.OK) folder.Text = dialog.SelectedPath; };
-        var folderRow = new Panel { Height = 32 };
+        var folderRow = new Panel { Height = 34, Margin = new Padding(0, 2, 0, 2) };
         folder.Dock = DockStyle.Fill;
         folderRow.Controls.Add(folder);
         folderRow.Controls.Add(browse);
-        Row(settingsContent, L("Pasta de dados", "Data folder"), folderRow);
-        Row(settingsContent, L("Espaço máximo (GiB)", "Storage limit (GiB)"), quota);
-        Row(settingsContent, L("Porta local", "Local port"), port);
-        Full(settingsContent, Heading(L("ARMAZENAMENTO E UPLOADS", "STORAGE AND UPLOADS")));
-        uploads.Text = L("Aceitar uploads da comunidade por carteira", "Accept wallet-authorized community uploads");
-        startup.Text = L("Iniciar ao entrar no Windows", "Start when I sign into Windows");
-        Full(settingsContent, uploads);
-        mailEnabled.Text = L("Aceitar k@sMail (opcional)", "Accept k@sMail (optional)");
-        Full(settingsContent, mailEnabled);
-        Row(settingsContent, L("Porta local do correio", "Local mail port"), mailPort);
-        Full(settingsContent, startup);
+        Row(startContent, L("Pasta de dados", "Data folder"), folderRow);
+        Row(startContent, L("Espaço máximo (GiB)", "Storage limit (GiB)"), quota);
 
-        TableLayoutPanel controlContent;
-        var controlCard = MakeCard(L("Controlo", "Control"), L("Iniciar, parar, verificar e diagnosticar", "Start, stop, check and diagnose"), out controlContent, false);
-        AddCard(cards, controlCard);
-        var actions = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = new Padding(0, 6, 0, 0) };
+        Full(startContent, Heading(L("3. LIGAR", "3. START")));
+        var actions = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = new Padding(0, 8, 0, 0) };
         foreach(var button in new[] { start, stop, check, register }) { StyleButton(button, button == start); actions.Controls.Add(button); }
-        start.Text = L("Iniciar", "Start"); stop.Text = L("Parar", "Stop");
+        start.Text = L("Iniciar nó", "Start node"); stop.Text = L("Parar", "Stop");
         check.Text = L("Verificar ligação", "Check connection"); register.Text = L("Abrir registo público", "Open public registration");
-        Full(controlContent, actions);
-        checkMail.Text = L("Verificar k@sMail", "Check k@sMail");
-        registerMail.Text = L("Abrir registo de correio", "Open mail registration");
-        foreach (var button in new[] { checkMail, registerMail }) { StyleButton(button, false); mailActions.Controls.Add(button); }
-        controlBody = controlContent;
+        Full(startContent, actions);
         status.ForeColor = Muted;
-        status.MaximumSize = new Size(860, 0);
-        status.Margin = new Padding(0, 10, 0, 8);
-        Full(controlContent, status);
-        details.Height = 90;
-        Full(controlContent, details);
-        var utilities = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = new Padding(0, 7, 0, 0) };
+        status.MaximumSize = new Size(820, 0);
+        status.Margin = new Padding(0, 12, 0, 8);
+        Full(startContent, status);
+        details.Height = 74;
+        Full(startContent, details);
+        var utilities = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = new Padding(0, 8, 0, 0) };
         var logs = new DarkButton { Text = L("Pasta do nó", "Node folder") };
         logs.Click += (s, e) => { if (Directory.Exists(folder.Text)) Open(folder.Text); };
         moveToTray.Text = L("Minimizar junto ao relógio", "Minimize to tray");
         foreach(var button in new[] { logs, moveToTray }) { StyleButton(button, false); utilities.Controls.Add(button); }
-        Full(controlContent, utilities);
+        Full(startContent, utilities);
+
+        TableLayoutPanel advancedContent;
+        var advancedCard = MakeCard(L("Avançado", "Advanced"), L("Portas, k@sMail e arranque automático", "Ports, k@sMail and autostart"), out advancedContent, false);
+        AddCard(cards, advancedCard);
+        Row(advancedContent, L("Porta local", "Local port"), port);
+        mailEnabled.Text = L("Aceitar k@sMail (opcional)", "Accept k@sMail (optional)");
+        mailEnabled.ForeColor = Ink; mailEnabled.BackColor = Surface; mailEnabled.FlatStyle = FlatStyle.Flat;
+        Full(advancedContent, mailEnabled);
+        Row(advancedContent, L("Porta local do correio", "Local mail port"), mailPort);
+        startup.Text = L("Iniciar ao entrar no Windows", "Start when I sign into Windows");
+        startup.ForeColor = Ink; startup.BackColor = Surface; startup.FlatStyle = FlatStyle.Flat;
+        Full(advancedContent, startup);
+        checkMail.Text = L("Verificar k@sMail", "Check k@sMail");
+        registerMail.Text = L("Abrir registo de correio", "Open mail registration");
+        foreach (var button in new[] { checkMail, registerMail }) { StyleButton(button, false); mailActions.Controls.Add(button); }
+        controlBody = advancedContent;
 
         TableLayoutPanel publicationsContent;
         var publicationsCard = MakeCard(L("Publicações", "Publications"), L("Listar e remover publicações deste nó", "List and remove publications from this node"), out publicationsContent, false);
         AddCard(cards, publicationsCard);
-        publicationsHint.MaximumSize = new Size(860, 0);
+        publicationsHint.MaximumSize = new Size(820, 0);
         publicationsHint.ForeColor = Muted;
         publicationsHint.Text = L("Para listar ou remover, para o nó primeiro. A remoção não apaga cópias noutros nós, backups ou na Vitrine.", "Stop the node first to list or remove. Removal does not delete copies on other nodes, backups or the Showcase.");
         Full(publicationsContent, publicationsHint);
@@ -419,8 +453,10 @@ sealed class NodeWindow : Form {
         StyleButton(refreshPublications, false); StyleButton(removePublication, false);
         publicationActions.Controls.Add(refreshPublications); publicationActions.Controls.Add(removePublication);
         Full(publicationsContent, publicationActions);
+        foreach(var field in new Control[] { mode, name, domain, folder, quota, port, mailPort, details, publications }) StyleField(field);
         scroll.WireWheel();
-        frame.Controls.Add(BuildSidebar(scroll, settingsCard, publicationsCard, controlCard), 0, 0);
+        frame.Controls.Add(BuildSidebar(scroll, startCard, publicationsCard, advancedCard), 0, 0);
+
         frame.Controls.Add(BuildHelpSidebar(), 2, 0);
         status.Text = L("Nó parado.", "Node stopped.");
         LoadSettings();
@@ -483,6 +519,8 @@ sealed class NodeWindow : Form {
         if (field is ListBox) ((ListBox)field).BorderStyle = BorderStyle.FixedSingle;
         field.BackColor = Input;
         field.ForeColor = Ink;
+        field.Font = new Font("Segoe UI", 10.5f);
+        if (field is TextBox || field is NumericUpDown) field.MinimumSize = new Size(0, 30);
         if (field is ComboBox || field is NumericUpDown) ThemeLate(field);
     }
 
@@ -511,7 +549,7 @@ sealed class NodeWindow : Form {
             Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
             ColumnCount = 2, BackColor = Surface, Padding = new Padding(24, 12, 24, 20), Visible = expanded, Width = 600
         };
-        body.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180));
+        body.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 200));
         body.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         var card = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, BackColor = Surface, Margin = new Padding(0, 0, 0, 14) };
         card.Dock = DockStyle.Top;
@@ -555,8 +593,8 @@ sealed class NodeWindow : Form {
         side.Controls.Add(brand, 0, 0);
         var nav = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Dock = DockStyle.Top, Margin = new Padding(0, 18, 0, 0) };
         nav.Controls.Add(NavButton(L("Visão geral", "Overview"), () => scroll.ScrollTo(0)));
-        nav.Controls.Add(NavButton(L("Configuração", "Settings"), () => scroll.ScrollTo(settings.Top - 8)));
-        nav.Controls.Add(NavButton(L("Controlo", "Control"), () => scroll.ScrollTo(control.Top - 8)));
+        nav.Controls.Add(NavButton(L("Começar", "Get started"), () => scroll.ScrollTo(settings.Top - 8)));
+        nav.Controls.Add(NavButton(L("Avançado", "Advanced"), () => scroll.ScrollTo(control.Top - 8)));
         nav.Controls.Add(NavButton(L("Publicações", "Publications"), () => scroll.ScrollTo(publications.Top - 8)));
         side.Controls.Add(nav, 0, 1);
         var foot = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Dock = DockStyle.Bottom, Margin = Padding.Empty };
@@ -713,11 +751,11 @@ sealed class NodeWindow : Form {
 
     void StyleButton(Button button, bool primary) {
         button.AutoSize = true;
-        button.MinimumSize = new Size(0, 34);
-        button.Padding = new Padding(11, 4, 11, 4);
+        button.MinimumSize = new Size(0, 38);
+        button.Padding = new Padding(12, 5, 12, 5);
         button.FlatStyle = FlatStyle.Flat;
         button.UseVisualStyleBackColor = false;
-        button.Font = new Font("Segoe UI Semibold", 9.5f);
+        button.Font = new Font("Segoe UI Semibold", 10);
         button.BackColor = primary ? Teal : ButtonSurface;
         button.ForeColor = primary ? AccentText : Ink;
         button.FlatAppearance.BorderColor = primary ? Teal : Rule;
@@ -796,7 +834,7 @@ sealed class NodeWindow : Form {
     void Row(TableLayoutPanel panel, string label, Control field) {
         int row = panel.RowCount++;
         panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        panel.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left }, 0, row);
+        panel.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Font = new Font("Segoe UI", 10.5f) }, 0, row);
         field.Dock = DockStyle.Fill;
         panel.Controls.Add(field, 1, row);
     }
@@ -925,7 +963,21 @@ sealed class NodeWindow : Form {
         }
     }
 
+    void RefreshModeButtons() {
+        bool isPublic = mode.SelectedIndex == 1;
+        var selected = isPublic ? publicChoice : privateChoice;
+        foreach (var choice in new[] { privateChoice, publicChoice }) {
+            bool on = choice == selected;
+            choice.BackColor = on ? Teal : ButtonSurface;
+            choice.ForeColor = on ? AccentText : Ink;
+            choice.FlatAppearance.BorderColor = on ? Teal : Rule;
+            choice.FlatAppearance.MouseOverBackColor = on ? palette.TealHover : palette.ButtonHover;
+        }
+        if (publicFields != null) publicFields.Visible = isPublic;
+    }
+
     void RefreshButtons() {
+        RefreshModeButtons();
         bool idle = !working && node == null;
         foreach (var control in new Control[] { mode, folder.Parent, quota, port }) control.Enabled = idle;
         foreach (var control in new Control[] { name, domain, uploads }) control.Enabled = idle && mode.SelectedIndex == 1;
