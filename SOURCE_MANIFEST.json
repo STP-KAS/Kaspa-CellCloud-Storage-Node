@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "fabf62528edef5d89501f6b89bf69535a3fcbb2e",
+  "sourceCommit": "a3bd8490885838834504bd98f268c3e913d0a6a6",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -39,7 +39,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "9283f0b9885c2fc99e00b0189384d4ecbab85bb73c0bb0a2cb91da535af5773a"
+      "sha256": "861cb717ac17432797fa86953e35ec9c3a5c4cb84ca96ccef35bdb0b11db5d3e"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -74,7 +74,7 @@
     {
       "path": "docs/POR_MONITOR.md",
       "bytes": 2831,
-      "sha256": "bede4c31cd4774344c90e122137f265a96fd98313cb65a6074d599d4d04cba12"
+      "sha256": "17c51b5fd2d8ebd0771c8f80b92827aa6a057747e3dd5f708c3ea0640c33ca4f"
     },
     {
       "path": "docs/POR.md",
@@ -84,7 +84,7 @@
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 23786,
-      "sha256": "9debdda850eb1754ceb87be9ccb7fe841b96434b52c4678dcf67fc859da2b184"
+      "sha256": "f19144ac7e3a9bce51e32c16856d75214607668a4bbce7e4b54bd207e68b94f8"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -114,7 +114,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11642,
-      "sha256": "bb329d55513cbecd5bb00861c8fe34bbd9882e2cc36bdd32efb779d4b097c0cd"
+      "sha256": "96df92bf07df0c4f9fe2550d79dfaf9ebde5faec25d22998ac540f8d343b42c7"
     },
     {
       "path": "lab/kaspa/payment.mjs",
@@ -258,8 +258,8 @@
     },
     {
       "path": "peer/store.mjs",
-      "bytes": 24403,
-      "sha256": "73d2bbebbe7ff9a8a062256dfd9e1a7d5a8a02719d40b3c1e8725dd293de5255"
+      "bytes": 24495,
+      "sha256": "483ce1187635aaee64a6c482a89931d797885b77fe92d424328cc23de0702c18"
     },
     {
       "path": "pnpm-lock.yaml",
@@ -298,8 +298,8 @@
     },
     {
       "path": "protocol/network.js",
-      "bytes": 958,
-      "sha256": "b6ddd519018896c979acd7e2a9d2b4b6d0da2f5d5c3dfe956c92b07d55d54751"
+      "bytes": 1183,
+      "sha256": "44aa1ec86a016a51d9f6355be000714b02cb065dff82bb03e6763c628ceb0985"
     },
     {
       "path": "protocol/operator-template.js",
@@ -359,7 +359,7 @@
     {
       "path": "README.md",
       "bytes": 8356,
-      "sha256": "87b6814ef9e08c9c9163e33759ba85f79fa0ddb9e9d4f464b2d4b377e014b398"
+      "sha256": "04e193d38ee034716ec748eb27e1c314672480e7ed99f77822b6eb4643d64b4c"
     },
     {
       "path": "scripts/mail-directory.mjs",
@@ -579,7 +579,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "fb6360a9af6a80aa735c24d5f3547639ee40707b6f9d35aebdddff7383d3e946"
+      "sha256": "400bc6fc791cdf1c2f653c2ed3fa32a2e3d54473da7329a2e9ac6d9fb44cb5f1"
     },
     {
       "path": "windows/mail.mjs",
