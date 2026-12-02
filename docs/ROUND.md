@@ -3,6 +3,10 @@
 A round bundles the policy, plan, signed payout addresses, distribution manifest
 and verification report for one payout window.
 
+Payout attestations are collected as described in [PAYOUTS.md](PAYOUTS.md). Each
+operator signs an address; the platform stores the public JSON and never asks for
+a private key.
+
 ## Prerequisites
 
 1. A monitor ledger with enough valid PoR proofs for the policy.

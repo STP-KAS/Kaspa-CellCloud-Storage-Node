@@ -112,8 +112,8 @@ em [PUBLIC_TESTNET.md](PUBLIC_TESTNET.md). Esse registo não autoriza uploads ou
 replicação e não implementa remuneração, retenção contratual ou PoR contínuo.
 Enviar 90% para a pool não distribui automaticamente KAS aos peers. Não anunciar
 ganhos nem aceitar ficheiros únicos de terceiros com base nesta preparação. Vê
-[Retention evidence and rewards](REWARDS.md), [Economics](ECONOMICS.md) e
-[Release audit](AUDIT.md).
+[Retention evidence and rewards](REWARDS.md), [Economics](ECONOMICS.md),
+[Payout addresses](PAYOUTS.md) e [Release audit](AUDIT.md).
 
 ## Remover uma publicação
 

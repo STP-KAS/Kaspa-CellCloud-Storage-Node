@@ -1,0 +1,51 @@
+name: Payout address
+description: Register a signed Testnet-10 payout address for a storage node.
+title: "[Payout] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This registers a **public** payout address. Never include a seed phrase,
+        private key or wallet password. The address is signed by the node and is
+        only used for verified Testnet-10 reward rounds.
+  - type: input
+    id: node-id
+    attributes:
+      label: Node ID
+      description: The 64-character hexadecimal node identity.
+      placeholder: f311a58993c61c32bcb89fb6154cd2c3d806b072e768fcd7d938c681744fe12a
+    validations:
+      required: true
+  - type: input
+    id: node-url
+    attributes:
+      label: Public node URL
+      description: The WSS endpoint registered for this node.
+      placeholder: wss://node.example/peer
+    validations:
+      required: true
+  - type: input
+    id: payout-address
+    attributes:
+      label: Testnet-10 payout address
+      description: A dedicated kaspatest address controlled by the operator.
+      placeholder: kaspatest:...
+    validations:
+      required: true
+  - type: textarea
+    id: attestation
+    attributes:
+      label: Signed attestation JSON
+      description: Output of `node peer/payout.mjs --config ... --address ...`.
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I control this Testnet-10 address and understand it is public on-chain.
+          required: true
+        - label: I did not include a private key, seed phrase or password.
+          required: true
