@@ -36,14 +36,14 @@ async function attestationsFor(directory, nodeIds) {
   return found;
 }
 
-export async function runRoundCycle({config, now = Date.now(), runMonitor = true} = {}) {
+export async function runRoundCycle({config, now = Date.now(), runMonitor = true, monitor: runMonitorOnce = monitorOnce} = {}) {
   const settings = validate(config);
   const ledger = path.resolve(ROOT, settings.ledger);
   const policy = JSON.parse(await fs.readFile(path.resolve(ROOT, settings.policy), 'utf8'));
   let monitor = null;
   if (runMonitor && settings.monitorConfig) {
     const monitorConfig = JSON.parse(await fs.readFile(path.resolve(ROOT, settings.monitorConfig), 'utf8'));
-    monitor = await monitorOnce({config: monitorConfig, now});
+    monitor = await runMonitorOnce({config: monitorConfig, now: () => now});
   }
   const evidence = await evidenceFromLedger(ledger);
   if (!evidence.length) throw Error('NO_VALID_PROOFS');

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "a041c407968aeb56b07ddd70eeb9dcbc2ae96e12",
+  "sourceCommit": "165652d2d01a0434feeec068cf321b635e9cff38",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -39,7 +39,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "c26b171f25beb55fac881b004a0bd74f1b42bcf190d049b4e859acba21508705"
+      "sha256": "aab7c7abb5ace401b408da88d21b8e16b0b2bdb70e4b0e3fc8ed9dad3d6539d2"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -84,7 +84,7 @@
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 22553,
-      "sha256": "c7b0808f62b253c1a70dee8cfa555bbd417dfa7fd87ffce61273759f766f7f92"
+      "sha256": "488753c3076c043ef1732373dc286d4bbbfb9754d1a510c40e7c6f3f8bb0f6a5"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -103,8 +103,8 @@
     },
     {
       "path": "docs/ROUND_CYCLE.md",
-      "bytes": 2076,
-      "sha256": "3a8a40a854c878b4f872163eb494c7ecffea95f1d9abaffabb88d61b7fac08a7"
+      "bytes": 2453,
+      "sha256": "118f06bab59df3374e6a8d744f1d30e66539f07227a1b53673e95d4779958df8"
     },
     {
       "path": "docs/ROUND.md",
@@ -114,7 +114,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11170,
-      "sha256": "dc08814b62de29cace55642d8ed8409a3d146d32f428f82c271f3bf2b8112a55"
+      "sha256": "29584dd6800b916365715bfd1f0a090eb666ebc3c471028284049c54cc4a26a7"
     },
     {
       "path": "lab/kaspa/payment.mjs",
@@ -359,7 +359,7 @@
     {
       "path": "README.md",
       "bytes": 6845,
-      "sha256": "1fbb06f3a743e1de924fc03070d907a7a50a7ff7eac428cf8ebcee79448eb555"
+      "sha256": "56a63d904e26516b640ecc8f7eaf753fb1337f642dbd4f53b69c4a6dc6c78839"
     },
     {
       "path": "scripts/mail-directory.mjs",
@@ -388,8 +388,13 @@
     },
     {
       "path": "scripts/round-cycle.mjs",
-      "bytes": 4142,
-      "sha256": "83fbf98d5dad6d957c3c1ce4bb7a67a978567c43a677c0487f741bcc7c59ad71"
+      "bytes": 4195,
+      "sha256": "a4a4af1e739971c10d22d628da474dd9eaffa67df00d4f82f87c854bd29fa743"
+    },
+    {
+      "path": "scripts/schedule-round-cycle.ps1",
+      "bytes": 1547,
+      "sha256": "ebb9f0e16a4062f1e1fcfc77159042b63f5d35c9d50b19c4e7454898656e0ab2"
     },
     {
       "path": "scripts/source-bundle.mjs",
@@ -497,6 +502,11 @@
       "sha256": "581f0ac56e021e8be81edf7450a83f650d23dc04b4acaef699a6d3bc40e1f09a"
     },
     {
+      "path": "test/round-cycle.test.mjs",
+      "bytes": 1464,
+      "sha256": "04057cce5c90041f43d2e3a9916db7d0f98fedbd7c4d9ae662b9ac31d22af1ed"
+    },
+    {
       "path": "test/upload-admission.test.mjs",
       "bytes": 12311,
       "sha256": "1fade734aad0a3a7511a2a30463b84d5c48c683d72f29dc81d98e8f2d833e392"
@@ -569,7 +579,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "f67601ee3984914b8f258396e58df5fd4f5a6e1b16f32f3893269a5c81acf572"
+      "sha256": "3117e482ccbbf7a825c224c129eeb84a423a95238899780917d271223318dcaf"
     },
     {
       "path": "windows/mail.mjs",

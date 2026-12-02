@@ -49,6 +49,18 @@ Arguments: C:\path\to\kaspa-cellcloud-node\scripts\round-cycle.mjs --config C:\p
 Start in:  C:\path\to\kaspa-cellcloud-node
 ```
 
+Or use the helper, which previews the command first and only registers the task
+with `-Register`:
+
+```powershell
+.\scripts\schedule-round-cycle.ps1 -Config .local\round-banana\round-cycle.json
+.\scripts\schedule-round-cycle.ps1 -Config .local\round-banana\round-cycle.json -Register
+```
+
+It writes `.local/round-cycle-run.cmd` and appends output to
+`.local/round-cycle.log`.
+
+
 Linux/macOS cron:
 
 ```cron
