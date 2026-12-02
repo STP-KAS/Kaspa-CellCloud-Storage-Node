@@ -85,6 +85,9 @@ The current Testnet-10 pool is
 Its balance can be checked at
 `https://api-tn10.kaspa.org/addresses/kaspatest:qq33w2hqc6te7t90vry9n2l4lylz8ktpp96tvn806hqccxjusgnzzdp9l4z38/balance`.
 
+The platform treasury is
+`kaspatest:qrcr94cg97wttesqe666c0tedchgsla8v0t0xtz36h0kq4c9sra7sg874r00y`.
+
 This is how operators gain confidence before mainnet. It does not create a
 contractual right, a fixed rate or a guarantee that a round will happen.
 
