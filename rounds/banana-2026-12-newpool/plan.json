@@ -1,0 +1,38 @@
+{
+  "protocol": "cellcloud-reward-plan",
+  "version": 1,
+  "generatedAt": 1796236461103,
+  "network": "testnet-10",
+  "window": {
+    "from": 1796150061103,
+    "to": 1796236461103,
+    "milliseconds": 86400000
+  },
+  "poolSompi": "10000000000",
+  "distributedSompi": "10000000000",
+  "remainderSompi": "0",
+  "capPerNode": 288,
+  "minProofs": 2,
+  "policy": {
+    "version": 1,
+    "network": "testnet-10",
+    "windowHours": 24,
+    "minProofs": 2,
+    "maxProofsPerNode": 288,
+    "poolSompi": "10000000000",
+    "hash": "8d9f5d4f0f68c971c88974934272e7d4e9b0f5f9cd78c891a3f149a157c27470"
+  },
+  "note": "Dry-run plan from signed proofs. It does not move funds, reserve KAS or guarantee a payout.",
+  "nodes": [
+    {
+      "nodeId": "f311a58993c61c32bcb89fb6154cd2c3d806b072e768fcd7d938c681744fe12a",
+      "proofs": 4,
+      "cells": 600,
+      "lastCheckedAt": 1796236454157,
+      "weight": 4,
+      "shareSompi": "10000000000"
+    }
+  ],
+  "excluded": [],
+  "rejected": []
+}

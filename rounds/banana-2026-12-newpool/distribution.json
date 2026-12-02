@@ -1,0 +1,31 @@
+{
+  "protocol": "cellcloud-distribution",
+  "version": 1,
+  "network": "testnet-10",
+  "generatedAt": 1796236461103,
+  "policyHash": "8d9f5d4f0f68c971c88974934272e7d4e9b0f5f9cd78c891a3f149a157c27470",
+  "poolAddress": "kaspatest:qq33w2hqc6te7t90vry9n2l4lylz8ktpp96tvn806hqccxjusgnzzdp9l4z38",
+  "totalSompi": "10000000000",
+  "payouts": [
+    {
+      "nodeId": "f311a58993c61c32bcb89fb6154cd2c3d806b072e768fcd7d938c681744fe12a",
+      "address": "kaspatest:qq4rqeh3dfex69687lcyddad0cltns97y920z0een9gsn6d8vn89zwj63wtmg",
+      "amountSompi": "10000000000",
+      "txId": "64758ba97aa64a786e15528e9ff65765262440ad20bb8fcfa8afda6610c130fe",
+      "attestation": {
+        "body": {
+          "protocol": "cellcloud-payout-address",
+          "version": 1,
+          "networkId": "testnet-10",
+          "nodeId": "f311a58993c61c32bcb89fb6154cd2c3d806b072e768fcd7d938c681744fe12a",
+          "publicKey": "2f88af3be7fdcefcc906521f1a2363d57b389b888d7412a51664f72536506cd6",
+          "address": "kaspatest:qq4rqeh3dfex69687lcyddad0cltns97y920z0een9gsn6d8vn89zwj63wtmg",
+          "issuedAt": 1796173809475,
+          "expiresAt": 1803949809475
+        },
+        "signature": "ba4bb993cf4712787267581e9aab404f859d1983b3f1c6da9e01100a79a044b2a1d1374d6c24bf6362bf2b9aa47a22cb358169aebc9a33fd0429b3c7fa065f00"
+      }
+    }
+  ],
+  "note": "Public distribution manifest. Fill txId after sending. Verification does not custody or move funds."
+}
