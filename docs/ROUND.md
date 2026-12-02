@@ -5,7 +5,7 @@ and verification report for one payout window.
 
 Payout attestations are collected as described in [PAYOUTS.md](PAYOUTS.md). Each
 operator signs an address; the platform stores the public JSON and never asks for
-a private key.
+a private key. For a scheduled cycle, see [ROUND_CYCLE.md](ROUND_CYCLE.md).
 
 ## Prerequisites
 
