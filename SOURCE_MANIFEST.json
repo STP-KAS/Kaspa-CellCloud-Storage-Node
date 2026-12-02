@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "f1e45d75227d70ae00e30df964387d087ee7e670",
+  "sourceCommit": "7ca1e29624cdc83f1a53160cd9d7cef08d38a05c",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -39,7 +39,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "1ffb825ab5d2963107f33a21598aac746efc6310df2da0217323d1f329cc837c"
+      "sha256": "eb0e3691a655e4e9335f0dafb4a1452b671b97ba6f09b166e8fe0ac1e16f4bd5"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -74,7 +74,7 @@
     {
       "path": "docs/POR_MONITOR.md",
       "bytes": 2831,
-      "sha256": "625bdb691e8a313a0d9ec0f801dd63dbe9237b8329c85b676cba32d38e6c5a43"
+      "sha256": "2b3b8452c2575e9c7942edef7992430b8103cf76badc3f8cf500e82499cb0e32"
     },
     {
       "path": "docs/POR.md",
@@ -84,7 +84,7 @@
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 23786,
-      "sha256": "3ef321a9eb30faa0efbcbe954c077001f66678f822ffb2663a8503c54e541022"
+      "sha256": "89db190f9edebe0d1f99dc9b7d98b2b7f772c9d94e6a784b31a3367aa032f5f8"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -114,7 +114,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11642,
-      "sha256": "74098ed753ab46fdfc7016041c4de613197882d8966f9fd25f3a954dedd13724"
+      "sha256": "ee8dd78224cd35055df11231aefe61d62bf0c0f96d313689208efdceeebd616d"
     },
     {
       "path": "docs/UPDATES.md",
@@ -369,12 +369,12 @@
     {
       "path": "README.md",
       "bytes": 8356,
-      "sha256": "2045155a0e4ecc90b3e7f7a58109128edcfa2432d85bca258267e29b116c11c2"
+      "sha256": "a6656b235f952a2de8444f03702518fb78ed3765f736b2f200cef5181f84fd7b"
     },
     {
       "path": "scripts/auto-update.ps1",
-      "bytes": 3318,
-      "sha256": "403c3f46c84bdbc3b3eed2677bf7eb9e3aea6409f66d976a73c6cd911adb50fc"
+      "bytes": 3326,
+      "sha256": "70531ec263b64a89192dde8959fd4438317da75d9e320f8b8912d06f4456907f"
     },
     {
       "path": "scripts/mail-directory.mjs",
@@ -609,7 +609,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "b41029fdb656006ead43ca90b950cc7b374843d05efe0631c329bdc60a23c0bc"
+      "sha256": "0c507f89fd5ad752145f2dbca89987cb51bb9e3cd52a2b61cffe8e92a4f605c0"
     },
     {
       "path": "windows/mail.mjs",
