@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "f4e5d4d7474064230d9d803405e42490bcb15f56",
+  "sourceCommit": "585aa1ad90293e128841106e74908faa039c51f6",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -39,7 +39,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "c6689ae48dbb260fa8ca80b04e8711748659317fcd34119e4440d01b876c575a"
+      "sha256": "f1d115116cad15d55df0aefeefde772743dbb3334480494f12ca4be74890de38"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -48,8 +48,8 @@
     },
     {
       "path": "docs/ECONOMICS.md",
-      "bytes": 4346,
-      "sha256": "c520b19594fdc40dafb3f70f991f1a965735c3df8adc37f5a3d2bb5ddeedd512"
+      "bytes": 4447,
+      "sha256": "8a49748f135fc2d2d7b8995e64194540e805dc9c326b1bf990d17541cd504672"
     },
     {
       "path": "docs/MAINNET_READINESS.md",
@@ -84,7 +84,7 @@
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 22553,
-      "sha256": "9a1a84d9da14ec5c4eb66f7a6a92b117e5eb8265bc5ce73f29593fb7942cb6ea"
+      "sha256": "cf9442760b46a4fa5eb564f41a6298f89361f4dc9e64d75e654bf33e5af7b52e"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -109,7 +109,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11170,
-      "sha256": "5a248a22b8ceb04171b07d1c716daea8c7cb9db2dc7e6cbc6168d3ecb2c95c90"
+      "sha256": "06d4771c709c8353807a6924518032d0992c18bd66f041d4c8b6f6c753a0e0ef"
     },
     {
       "path": "lab/kaspa/payment.mjs",
@@ -294,7 +294,7 @@
     {
       "path": "protocol/network.js",
       "bytes": 958,
-      "sha256": "fe63b37d826f2b2c91746c4d96f2890e83aab3c46b5f5ea4a0e5460509b23729"
+      "sha256": "b6ddd519018896c979acd7e2a9d2b4b6d0da2f5d5c3dfe956c92b07d55d54751"
     },
     {
       "path": "protocol/operator-template.js",
@@ -354,7 +354,7 @@
     {
       "path": "README.md",
       "bytes": 6764,
-      "sha256": "e5fc7ecb927a303134dff7e0ab278318abb2b656353051e448c515211e6a2e27"
+      "sha256": "2a012669d365e93ce62f5ec76e79fbe1201f885ef61a8c484ceeadd02573f59c"
     },
     {
       "path": "scripts/mail-directory.mjs",
@@ -554,7 +554,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "f9ce693aa8d83994ec2417cc6c8b2d4def28d63ad8d060a470afd76300eaa6f3"
+      "sha256": "f799df0c23c6c10dc6a3f3f324355329f158c62416fa5f9cc9119cb40d93fc15"
     },
     {
       "path": "windows/mail.mjs",
