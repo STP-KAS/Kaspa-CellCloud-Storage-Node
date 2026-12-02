@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "4696e38461050cf1ae65660fdf6559bdf2f38a51",
+  "sourceCommit": "c9388cf2b51bf1600d30f6d1b1739bb5d92e7424",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -420,6 +420,11 @@
       "path": "scripts/update-check.mjs",
       "bytes": 2996,
       "sha256": "51d197cd8f159f7bcf658ec94e839a60a2168454795d3a7d49c8d3be8826332a"
+    },
+    {
+      "path": "scripts/update-download.mjs",
+      "bytes": 1694,
+      "sha256": "d1fd9c0a4307e341954c18e54fb5d158cd21e722744520f18b9bae5429ec24f4"
     },
     {
       "path": "scripts/update-mail-directory.mjs",
