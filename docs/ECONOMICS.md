@@ -81,9 +81,9 @@ Testnet rewards are a rehearsal, not income:
 - tKAS has no monetary value.
 
 The current Testnet-10 pool is
-`kaspatest:qzjcjy6emyjjayp44tqzdaflqja54ckxkqrcvwfejqyhgpkq8ukj6hmdrrqa2`.
+`kaspatest:qq33w2hqc6te7t90vry9n2l4lylz8ktpp96tvn806hqccxjusgnzzdp9l4z38`.
 Its balance can be checked at
-`https://api-tn10.kaspa.org/addresses/kaspatest:qzjcjy6emyjjayp44tqzdaflqja54ckxkqrcvwfejqyhgpkq8ukj6hmdrrqa2/balance`.
+`https://api-tn10.kaspa.org/addresses/kaspatest:qq33w2hqc6te7t90vry9n2l4lylz8ktpp96tvn806hqccxjusgnzzdp9l4z38/balance`.
 
 This is how operators gain confidence before mainnet. It does not create a
 contractual right, a fixed rate or a guarantee that a round will happen.
