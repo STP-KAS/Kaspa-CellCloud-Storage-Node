@@ -30,7 +30,9 @@
     "provenance": "node scripts/provenance.mjs create",
     "provenance:verify": "node scripts/provenance.mjs verify",
     "payout": "node peer/payout.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "update-check": "node scripts/update-check.mjs",
+    "update-manifest": "node scripts/update-manifest.mjs"
   },
   "dependencies": {
     "@noble/curves": "2.4.0",

@@ -60,6 +60,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not normalize the desktop executable.' }
 if ($LASTEXITCODE -ne 0) { throw 'The standalone payload failed its private node check.' }
 
 $sourceCommit = (& git -C $root rev-parse HEAD).Trim()
+$appVersion = ((Select-String -LiteralPath (Join-Path $PSScriptRoot 'installer.iss') -Pattern '^AppVersion=(.+)$').Matches[0].Groups[1].Value).Trim()
+if ($appVersion -notmatch '^(0\.2\.0-testnet\.)(\d+)$') { throw 'Unexpected installer version.' }
+$buildNumber = [int]$Matches[2]
+$buildInfo = [ordered]@{ release = "windows-testnet.$buildNumber"; appVersion = $appVersion; build = $buildNumber; sourceCommit = $sourceCommit } | ConvertTo-Json
+Set-Content -LiteralPath (Join-Path $payload 'build.json') -Encoding utf8 -Value $buildInfo
 $epoch = [DateTimeOffset]::FromUnixTimeSeconds([long]((& git -C $root show -s --format=%ct HEAD).Trim())).UtcDateTime
 & $NodeExe (Join-Path $PSScriptRoot 'payload.mjs') create --root $payload --source-commit $sourceCommit
 if ($LASTEXITCODE -ne 0) { throw 'Could not create the payload manifest.' }
