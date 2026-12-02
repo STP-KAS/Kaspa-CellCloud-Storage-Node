@@ -19,7 +19,7 @@ export const uploadAdmissionMessage=body=>'Kaspa CellCloud Testnet upload access
 export function verifyUploadChallenge(challenge,expected,{now=Date.now()}={}){
  const b=challenge?.body,fields='address,author_pubkey,expiresAt,issuedAt,networkId,nodeId,nonce,origin,policy,protocol,version';
  if(!b||Object.keys(b).sort().join(',')!==fields||b.protocol!=='cellcloud-upload-access'||b.version!==1||b.networkId!=='testnet-10'||!isDigest(b.nodeId)||!isDigest(b.author_pubkey)||!isDigest(b.nonce)||!Number.isSafeInteger(b.issuedAt)||!Number.isSafeInteger(b.expiresAt)||challenge.message!==uploadAdmissionMessage(b))throw Error('INVALID_UPLOAD_CHALLENGE');
- if(b.issuedAt>now+1000)throw Error('INVALID_UPLOAD_CHALLENGE');
+ if(b.issuedAt>now+60000)throw Error('INVALID_UPLOAD_CHALLENGE');
  if(b.expiresAt<=now)throw Error('UPLOAD_CHALLENGE_EXPIRED');
  const ttl=b.expiresAt-b.issuedAt;if(ttl<UPLOAD_CHALLENGE_MIN_TTL_MS||ttl>UPLOAD_CHALLENGE_MAX_TTL_MS)throw Error('INVALID_UPLOAD_CHALLENGE');
  if(!expected||['nodeId','origin','address','author_pubkey'].some(k=>b[k]!==expected[k]))throw Error('UPLOAD_CHALLENGE_CONTEXT_CHANGED');
