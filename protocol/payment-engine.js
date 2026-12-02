@@ -58,7 +58,7 @@ function prepareTestnetPayment({networkId,address,treasuryAddress,poolAddress,ma
   if(fee<estimatedFee(measured,feeRate))throw Error('FEE_DID_NOT_CONVERGE');
   if(!k.updateTransactionMass(NETWORK,tx,1))throw Error('TRANSACTION_MASS_LIMIT');tx.finalize();
   const unsignedJson=tx.serializeToSafeJSON();
-  return {version:1,mode:'OFFLINE_TESTNET_DRAFT',networkId:NETWORK,tier,manifestId,payloadHex:payload,address:owner.address,treasuryAddress:treasury.address,poolAddress:pool.address,totalSompi:total.toString(),treasurySompi:founder.toString(),poolSompi:p2p.toString(),feeSompi:fee.toString(),changeSompi:(inputTotal-total-fee).toString(),mass:measured.mass.toString(),unsignedJson,unsignedSha256:hash(unsignedJson),transactionId:tx.id,signInputs:tx.inputs.map((_,index)=>({index,sighashType:1})),chainVerified:false,broadcastEnabled:false};
+  return {version:1,mode:'OFFLINE_TESTNET_DRAFT',networkId:NETWORK,tier,manifestId,split:'90/10',payloadHex:payload,address:owner.address,treasuryAddress:treasury.address,poolAddress:pool.address,totalSompi:total.toString(),treasurySompi:founder.toString(),poolSompi:p2p.toString(),feeSompi:fee.toString(),changeSompi:(inputTotal-total-fee).toString(),mass:measured.mass.toString(),unsignedJson,unsignedSha256:hash(unsignedJson),transactionId:tx.id,signInputs:tx.inputs.map((_,index)=>({index,sighashType:1})),chainVerified:false,broadcastEnabled:false};
   }finally{tx?.free();}
 }
 function immutable(serialized){const value=JSON.parse(serialized);delete value.id;for(const input of value.inputs)input.signatureScript='';return value;}

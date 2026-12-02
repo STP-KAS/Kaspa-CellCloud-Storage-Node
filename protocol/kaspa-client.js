@@ -55,7 +55,7 @@ export class DirectKaspaClient{
    return {networkId:this.network,address,virtualDaaScore:String(daa),utxos,feeRate,balanceSompi:String(utxos.reduce((sum,u)=>sum+BigInt(u.amount),0n)),checkedAt:Date.now()};
   }catch(error){await this.close();throw error;}
  }
- expected({address,manifestId,sizeBytes,update}){const config=requirePaymentNetwork(this.network);return {address,manifestId,sizeBytes,tier:update?'UPDATE':recommendedTier(sizeBytes),treasuryAddress:config.treasury,poolAddress:config.pool,...(update?{updateIntent:updateIntent(update)}:{})};}
+ expected({address,manifestId,sizeBytes,update}){const config=requirePaymentNetwork(this.network);return {address,manifestId,sizeBytes,tier:update?'UPDATE':recommendedTier(sizeBytes),split:'90/10',treasuryAddress:config.treasury,poolAddress:config.pool,...(update?{updateIntent:updateIntent(update)}:{})};}
  async prepare(args){
   const expected=this.expected(args),snapshot=await this.snapshot(args.address);
   const plan=this.engine.prepareTestnetPayment({...expected,...snapshot,networkId:this.network,...(expected.updateIntent?{update:{...expected.updateIntent,sizeBytes:expected.sizeBytes}}:{})});

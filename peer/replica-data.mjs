@@ -73,6 +73,11 @@ export class ReplicaData{
    for(const item of record.updateChain)s.heads.bind(item.body);
   }
   const expected=s.rpc.expected({address:record.address,manifestId:record.id,sizeBytes:meta.sizeBytes,update});
+  if(record.plan&&record.plan.totalSompi&&record.plan.treasurySompi){
+   const total=BigInt(record.plan.totalSompi),treasury=BigInt(record.plan.treasurySompi);
+   const split=record.plan.split||(total>0n&&treasury*100n/total===5n?'95/5':'90/10');
+   Object.assign(expected,{split,treasuryAddress:record.plan.treasuryAddress||expected.treasuryAddress,poolAddress:record.plan.poolAddress||expected.poolAddress});
+  }
   verifyPaymentReview({...record.plan,expiresAt:s.now()+120000},expected,{now:s.now()});
   if(hash(record.plan.unsignedJson)!==record.plan.unsignedSha256)throw Error('PLAN_CHANGED');
   s.rpc.engine.validateSignedPaymentSignatures(record.plan,record.signedJson);

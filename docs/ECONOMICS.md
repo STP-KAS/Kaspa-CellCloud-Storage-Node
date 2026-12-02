@@ -88,6 +88,18 @@ Its balance can be checked at
 This is how operators gain confidence before mainnet. It does not create a
 contractual right, a fixed rate or a guarantee that a round will happen.
 
+## First round
+
+On 2 December 2026 the first Testnet-10 round paid **100 tKAS** to the Banana
+node after two PoR proofs:
+
+- transaction `3265f350efb1bf13679d951831f1926d3d9a815c0b971264a4c25e500bb2d433`;
+- report: `ok: true`, `paidSompi: 10000000000`;
+- public record: [rounds/banana-2026-12](../rounds/banana-2026-12/README.md).
+
+The round used `qzqcp…` as the funding pool. The app's default Testnet-10 pool
+remains `qzjc…` until the migration with legacy-record compatibility is done.
+
 ## Mainnet
 
 The same 90/10 split and price table are intended for mainnet. Mainnet payments

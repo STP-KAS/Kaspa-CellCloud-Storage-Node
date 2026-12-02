@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "network": "testnet-10",
+  "windowHours": 24,
+  "minProofs": 2,
+  "maxProofsPerNode": 288,
+  "poolSompi": "10000000000"
+}

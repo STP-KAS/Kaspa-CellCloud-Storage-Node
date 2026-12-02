@@ -53,6 +53,29 @@ This uses the public Testnet-10 indexer by default and writes `report.json`.
 `node peer/round.mjs status --dir rounds/2026-12-01` prints the same report without
 writing it.
 
+## Payout sheet and marking a payment
+
+Export a CSV for the wallet or a spreadsheet:
+
+```sh
+node peer/round.mjs export --dir rounds/2026-12-01
+```
+
+It writes `payouts.csv` with `nodeId,address,amountSompi,amountKas,txId`.
+
+After sending one payout, verify it and record the transaction:
+
+```sh
+node peer/round.mjs mark-paid \
+  --dir rounds/2026-12-01 \
+  --node <NODE_ID> \
+  --txid <TRANSACTION_ID>
+```
+
+`mark-paid` checks the transaction on the indexer, writes the `txId` into
+`distribution.json` and updates `report.json`. It refuses a missing or invalid
+payment.
+
 Publish the directory contents, the policy and the report, then keep a dispute
 window.
 

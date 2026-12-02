@@ -1,0 +1,15 @@
+{
+  "protocol": "cellcloud-round-preflight",
+  "version": 1,
+  "roundId": "1022d5766a0338de595c6f9148011d0828fe87023da0ce10f844c632b70173ae",
+  "createdAt": 1796174437201,
+  "network": "testnet-10",
+  "planHash": "314ee8ad37c9be59e88a7ace0a070be6bf75b6c91a9ae58fdfac7ce739321e46",
+  "distributionHash": "06fddc95365fade9f0f8d47843c96b51793504012f15657ba14241cf0ecdb2a9",
+  "policyHash": "8d9f5d4f0f68c971c88974934272e7d4e9b0f5f9cd78c891a3f149a157c27470",
+  "poolAddress": "kaspatest:qzqcp96z7vkmt47a9r7jtqqgvhahcp43a7ymdyu6a88q37dghj3hkd859mulf",
+  "totalSompi": "10000000000",
+  "pending": 1,
+  "ok": true,
+  "note": "Attestations and manifest verified. No funds moved. Fill txId after sending."
+}

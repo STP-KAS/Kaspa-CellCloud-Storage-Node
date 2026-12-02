@@ -1,0 +1,22 @@
+{
+  "protocol": "cellcloud-distribution-report",
+  "version": 1,
+  "checkedAt": 1796174518192,
+  "network": "testnet-10",
+  "poolAddress": "kaspatest:qzqcp96z7vkmt47a9r7jtqqgvhahcp43a7ymdyu6a88q37dghj3hkd859mulf",
+  "totalSompi": "10000000000",
+  "paidSompi": "10000000000",
+  "ok": true,
+  "pending": [],
+  "invalid": [],
+  "transactions": [
+    {
+      "nodeId": "f311a58993c61c32bcb89fb6154cd2c3d806b072e768fcd7d938c681744fe12a",
+      "txId": "3265f350efb1bf13679d951831f1926d3d9a815c0b971264a4c25e500bb2d433",
+      "address": "kaspatest:qq4rqeh3dfex69687lcyddad0cltns97y920z0een9gsn6d8vn89zwj63wtmg",
+      "amountSompi": "10000000000",
+      "acceptingBlockHash": "c0ad55a951f6773cd35d6150452df1723ffcfcfcc1142e952ff8d36a50ed3c2d"
+    }
+  ],
+  "balances": []
+}
