@@ -27,7 +27,7 @@ const plan={
  nodes:[{nodeId:first.store.nodeId,shareSompi:'600'},{nodeId:second.store.nodeId,shareSompi:'300'}],
 };
 
-function fetcher({amounts={},balances={},dist=distribution}={}){
+function fetcher({amounts={},balances={},dist=distribution,source=poolAddress}={}){
  return async url=>{
   if(url.includes('/addresses/')){
    const address=decodeURIComponent(url.split('/addresses/')[1].split('/balance')[0]);
@@ -35,8 +35,9 @@ function fetcher({amounts={},balances={},dist=distribution}={}){
   }
   const txId=url.split('/').pop();
   const payout=dist.payouts.find(row=>row.txId===txId);
+  if(!payout)return {ok:true,json:async()=>({transaction_id:txId,is_accepted:true,outputs:[{script_public_key_address:source,amount:1000000000000}]})};
   const value=amounts[txId]??payout.amountSompi;
-  return {ok:true,json:async()=>({transaction_id:txId,is_accepted:true,accepting_block_hash:'cd'.repeat(32),outputs:[{script_public_key_address:payout.address,amount:Number(value)}]})};
+  return {ok:true,json:async()=>({transaction_id:txId,is_accepted:true,accepting_block_hash:'cd'.repeat(32),inputs:[{previous_outpoint_hash:'ee'.repeat(32),previous_outpoint_index:0}],outputs:[{script_public_key_address:payout.address,amount:Number(value)}]})};
  };
 }
 
@@ -67,6 +68,15 @@ test('a fully paid distribution verifies against the indexer',async()=>{
  assert.equal(report.paidSompi,'900');
  assert.equal(report.pending.length,0);
  assert.equal(report.invalid.length,0);
+ assert.equal(report.transactions.every(row=>row.sourceFromPool),true);
+});
+
+test('a payout not funded by the pool is reported',async()=>{
+ distribution.payouts[0].txId='11'.repeat(32);distribution.payouts[1].txId='12'.repeat(32);
+ const report=await verifyDistribution({plan,distribution,apiBase:'https://indexer.test',fetchImpl:fetcher({source:'kaspatest:'+'z'.repeat(61)}),now});
+ assert.equal(report.ok,false);
+ assert.equal(report.invalid.length,2);
+ assert.equal(report.invalid[0].error,'PAYOUT_NOT_FROM_POOL');
 });
 
 test('a pending payout keeps the report open',async()=>{

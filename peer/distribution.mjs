@@ -22,6 +22,30 @@ async function addressBalance(address, apiBase, fetchImpl) {
   return BigInt(Math.trunc(body.balance));
 }
 
+async function previousTransaction(txId, apiBase, fetchImpl, cache) {
+  if (!cache.has(txId)) {
+    const response = await fetchImpl(apiBase.replace(/\/$/, '') + '/transactions/' + txId);
+    if (!response.ok) throw Error('SOURCE_TRANSACTION_NOT_FOUND');
+    cache.set(txId, await response.json());
+  }
+  return cache.get(txId);
+}
+
+async function inputAddresses(tx, apiBase, fetchImpl, cache) {
+  const sources = new Set();
+  for (const input of tx.inputs || []) {
+    const index = typeof input?.previous_outpoint_index === 'string' && /^[0-9]+$/.test(input.previous_outpoint_index)
+      ? Number(input.previous_outpoint_index) : input?.previous_outpoint_index;
+    if (!input || !isDigest(input.previous_outpoint_hash) || !Number.isSafeInteger(index) || index < 0) throw Error('INVALID_TRANSACTION_INPUT');
+    const previous = await previousTransaction(input.previous_outpoint_hash, apiBase, fetchImpl, cache);
+    const output = Array.isArray(previous.outputs) ? previous.outputs[index] : null;
+    if (!output || typeof output.script_public_key_address !== 'string') throw Error('INVALID_TRANSACTION_INPUT');
+    sources.add(output.script_public_key_address);
+  }
+  if (!sources.size) throw Error('PAYMENT_WITHOUT_INPUTS');
+  return sources;
+}
+
 export function buildDistribution({plan, attestations, poolAddress, now = Date.now()}) {
   if (!plan || plan.protocol !== 'cellcloud-reward-plan' || plan.version !== 1 ||
       !Array.isArray(plan.nodes) || !plan.nodes.length) throw Error('INVALID_REWARD_PLAN');
@@ -75,7 +99,7 @@ export async function verifyDistribution({plan, distribution, fetchImpl = fetch,
     total += BigInt(payout.amountSompi);
   }
   if (total !== amount(distribution.totalSompi) || total !== amount(plan.distributedSompi)) throw Error('DISTRIBUTION_TOTAL_MISMATCH');
-  const pending = [], invalid = [], transactions = [];
+  const pending = [], invalid = [], transactions = [], sourceCache = new Map();
   for (const payout of distribution.payouts) {
     if (!payout.txId) { pending.push({nodeId: payout.nodeId, address: payout.address, amountSompi: payout.amountSompi}); continue; }
     try {
@@ -87,9 +111,12 @@ export async function verifyDistribution({plan, distribution, fetchImpl = fetch,
         .filter(output => output.script_public_key_address === payout.address)
         .reduce((sum, output) => sum + BigInt(output.amount), 0n);
       if (paid !== BigInt(payout.amountSompi)) throw Error('PAYOUT_AMOUNT_MISMATCH');
+      const sources = await inputAddresses(tx, apiBase, fetchImpl, sourceCache);
+      if (!sources.has(distribution.poolAddress)) throw Error('PAYOUT_NOT_FROM_POOL');
       transactions.push({
         nodeId: payout.nodeId, txId: payout.txId, address: payout.address,
         amountSompi: payout.amountSompi, acceptingBlockHash: tx.accepting_block_hash || null,
+        sourceFromPool: true,
       });
     } catch (error) {
       invalid.push({nodeId: payout.nodeId, txId: payout.txId, error: error.message});

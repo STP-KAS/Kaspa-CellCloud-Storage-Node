@@ -14,7 +14,7 @@ Second public Testnet-10 round, funded by the new storage pool.
 | Amount | 100 tKAS (`10000000000` sompi) |
 | Transaction | `64758ba97aa64a786e15528e9ff65765262440ad20bb8fcfa8afda6610c130fe` |
 | Accepting block | `70512d789305cc2cfc2fa9cf0b7c0ff3838a3bb1dee88a30d52c0c5771d59963` |
-| Verification | `ok: true`, `paidSompi: 10000000000` |
+| Verification | `ok: true`, `paidSompi: 10000000000`, `sourceFromPool: true` |
 
 ## Verify
 

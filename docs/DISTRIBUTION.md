@@ -57,6 +57,8 @@ The verifier checks:
 - every payout amount against the plan;
 - every payout address against its signed attestation;
 - every transaction is accepted and pays the exact amount to the address;
+- every payout transaction has at least one input from the distribution pool
+  address, so the report also proves the source of funds;
 - when the policy sets `minPayoutBalanceSompi`, every payout address holds at
   least that balance at verification time.
 
@@ -81,7 +83,8 @@ of guessing a balance.
 - A minimum payout balance is not a locked bond; it can be moved after the check.
 - Not a substitute for an independent audit.
 - The public indexer is trusted for transaction inclusion and amounts; compare it
-  with a node or a second indexer when the amount matters.
+  with a node or a second indexer when the amount matters. Source-of-funds checks
+  resolve the previous transaction of every input through the same indexer.
 
 Before relying on a distribution, publish the policy, the plan, the distribution,
 the transaction IDs and the verification report, and keep a dispute window.

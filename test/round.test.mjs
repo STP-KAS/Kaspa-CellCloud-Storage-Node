@@ -45,7 +45,8 @@ test('a round verifies and writes its report',async()=>{
  await fs.writeFile(path.join(dir,'distribution.json'),JSON.stringify(distribution,null,2));
  const report=await verifyRound({dir,apiBase:'https://indexer.test',write:true,now,
   fetchImpl:async url=>{const txId=url.split('/').pop(),payout=distribution.payouts.find(row=>row.txId===txId);
-   return {ok:true,json:async()=>({transaction_id:txId,is_accepted:true,outputs:[{script_public_key_address:payout.address,amount:Number(payout.amountSompi)}]})};}});
+   if(!payout)return {ok:true,json:async()=>({transaction_id:txId,is_accepted:true,outputs:[{script_public_key_address:distribution.poolAddress,amount:1000000000000}]})};
+   return {ok:true,json:async()=>({transaction_id:txId,is_accepted:true,inputs:[{previous_outpoint_hash:'ee'.repeat(32),previous_outpoint_index:0}],outputs:[{script_public_key_address:payout.address,amount:Number(payout.amountSompi)}]})};}});
  assert.equal(report.ok,true);
  assert.equal(report.paidSompi,'900');
  await fs.access(path.join(dir,'report.json'));
