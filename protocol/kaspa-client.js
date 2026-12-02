@@ -68,7 +68,8 @@ export class DirectKaspaClient{
   const snapshot=await this.snapshot(expected.address),available=new Map(snapshot.utxos.map(u=>[u.outpoint.transactionId+':'+u.outpoint.index,u]));
   const tx=JSON.parse(plan.unsignedJson);
   for(const input of tx.inputs){const actual=available.get(input.transactionId+':'+input.index);if(!actual||actual.amount!==input.utxo.amount||actual.blockDaaScore!==input.utxo.blockDaaScore||'0000'+actual.scriptPublicKey.script!==input.utxo.scriptPublicKey)throw Error('PAYMENT_INPUT_SPENT_OR_CHANGED');}
-  if(BigInt(plan.feeSompi)<this.engine.requiredFeeForReview(plan.unsignedJson,snapshot.feeRate))throw Error('PAYMENT_FEE_CHANGED');
+  const requiredFee=this.engine.requiredFeeForReview(plan.unsignedJson,snapshot.feeRate),feeTolerance=requiredFee/5n;
+  if(BigInt(plan.feeSompi)+feeTolerance<requiredFee)throw Error('PAYMENT_FEE_CHANGED');
   return {checked:true};
  }
  async validate(plan,expected,signedJson){await this.recheck(plan,expected);return this.engine.validateSignedPaymentSignatures(plan,signedJson);}

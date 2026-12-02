@@ -51,9 +51,9 @@ function prepareTestnetPayment({networkId,address,treasuryAddress,poolAddress,ma
     const change=inputTotal-total-fee;
     tx?.free();tx=null;
     tx=k.createTransaction(selected,[{address:treasury.address,amount:founder},{address:pool.address,amount:p2p},{address:owner.address,amount:change}],0n,payload,1);
-    measured=measure(tx);const required=estimatedFee(measured,feeRate);
+    measured=measure(tx);const required=estimatedFee(measured,feeRate),buffered=required+required/5n,target=buffered>MAX_FEE?required:buffered;
     if(required>MAX_FEE)throw Error('FEE_CAP_EXCEEDED');
-    if(fee>=required)break;fee=required;
+    if(fee>=target)break;fee=target;
   }
   if(fee<estimatedFee(measured,feeRate))throw Error('FEE_DID_NOT_CONVERGE');
   if(!k.updateTransactionMass(NETWORK,tx,1))throw Error('TRANSACTION_MASS_LIMIT');tx.finalize();

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "098b73a9666eb013eb95b72ff68ac18ca54aab3b",
+  "sourceCommit": "fabf62528edef5d89501f6b89bf69535a3fcbb2e",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -288,8 +288,8 @@
     },
     {
       "path": "protocol/kaspa-client.js",
-      "bytes": 10295,
-      "sha256": "45e4d03d89f3424bca4d1f41517eecc3541b73e157ce5ab360fb28bcba92fa7e"
+      "bytes": 10369,
+      "sha256": "7302fb6127975904c4846cfc46eb12592771dfe3089df7bb2e280ec511d8a21e"
     },
     {
       "path": "protocol/manifest.js",
@@ -308,8 +308,8 @@
     },
     {
       "path": "protocol/payment-engine.js",
-      "bytes": 7707,
-      "sha256": "874530c6556d23ff62c56959249fe28823775d666a69159ba25b7bbb5d1be04c"
+      "bytes": 7775,
+      "sha256": "bfb46a384e403bc3cfe69f226b47d08f243dcc2e47f41204ed53188f24059dc0"
     },
     {
       "path": "protocol/payout-address.js",
