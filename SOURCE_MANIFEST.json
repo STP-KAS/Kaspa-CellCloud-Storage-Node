@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "4aec721a67d810b3e5c4a561fab5feec7621943e",
+  "sourceCommit": "098b73a9666eb013eb95b72ff68ac18ca54aab3b",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -348,8 +348,8 @@
     },
     {
       "path": "protocol/upload-admission.js",
-      "bytes": 3627,
-      "sha256": "d71dc2d63ec2cbebe66fc7891e3572d92afdbf391c9acff1ba12bcafc87e7899"
+      "bytes": 3628,
+      "sha256": "3cebec1e9971d6944175d5f9067c230065b6fb2c85123decf052cdf1cd1cb1dd"
     },
     {
       "path": "protocol/wire.js",
@@ -508,8 +508,8 @@
     },
     {
       "path": "test/upload-admission.test.mjs",
-      "bytes": 12311,
-      "sha256": "0312572a2379dbbce444cbe3e6e766bc003b59a97a4c57b3c98ccb865c85291b"
+      "bytes": 12572,
+      "sha256": "0c638a8fb81d0d5ca28c843f83b5694203f85334e33377c660e07a51535537b8"
     },
     {
       "path": "vendor/kaspa/kaspa_bg.wasm",
