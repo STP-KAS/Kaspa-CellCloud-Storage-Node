@@ -4,9 +4,10 @@ This page describes what exists today. It is not an offer of income.
 
 ## Current payment split
 
-A Testnet-10 upload pays 5% to the treasury and 95% to the pool address. Sending
-95% to a pool does **not** distribute KAS to storage nodes. There is no automatic
-payout, no escrow contract and no on-chain reward schedule.
+A Testnet-10 upload pays 10% to the platform treasury and 90% to the pool address.
+Sending 90% to a pool does **not** pay storage nodes immediately. The pool is
+distributed in rounds after PoR verification. There is no automatic payout per
+upload, no escrow contract and no on-chain reward schedule.
 
 ## What exists now
 

@@ -21,7 +21,7 @@ export function verifyPaymentReview(plan,expected,{now=Date.now()}={}){
   if(expected.sizeBytes!==undefined){check(Number.isSafeInteger(expected.sizeBytes)&&expected.sizeBytes>=0&&(updating||recommendedTier(expected.sizeBytes)===expected.tier),'PLANO_INCOMPATÍVEL_COM_O_TAMANHO');check(plan.billing?.operation===(updating?'UPDATE':'PUBLISH')&&plan.billing.manifestId===expected.manifestId&&plan.billing.tier===expected.tier&&plan.billing.sizeBytes===expected.sizeBytes,'COBRANÇA_DIFERENTE_DA_PUBLICAÇÃO');}
   check(Number.isFinite(plan.expiresAt)&&plan.expiresAt>now&&plan.expiresAt<=now+180000,'REVISÃO_EXPIRADA');
   const price=BigInt(updating?updatePrice(expected.sizeBytes):deploymentPrice(expected.tier,expected.sizeBytes));
-  const total=price*100000000n,treasury=total*5n/100n,pool=total-treasury,own=accountScript(expected.address,{testnetOnly:true});
+  const total=price*100000000n,treasury=total*10n/100n,pool=total-treasury,own=accountScript(expected.address,{testnetOnly:true});
   const scripts=[accountScript(expected.treasuryAddress,{testnetOnly:true}),accountScript(expected.poolAddress,{testnetOnly:true}),own];check(new Set(scripts).size===3);
   check(typeof plan.unsignedJson==='string'&&plan.unsignedJson.length<=200000);const tx=JSON.parse(plan.unsignedJson);
   check(tx.version===0&&tx.subnetworkId==='00'.repeat(20)&&tx.lockTime==='0'&&tx.gas==='0'&&Array.isArray(tx.inputs)&&tx.inputs.length>0&&tx.inputs.length<=32&&tx.outputs?.length===3);

@@ -29,7 +29,7 @@ function prepareTestnetPayment({networkId,address,treasuryAddress,poolAddress,ma
   const owner=account(address),treasury=account(treasuryAddress),pool=account(poolAddress);
   if(new Set([owner.address,treasury.address,pool.address]).size!==3)throw Error('DISTINCT_PAYMENT_ADDRESSES_REQUIRED');
   if(update){updateIntent(update);if(tier!=='UPDATE')throw Error('UPDATE_TIER_REQUIRED');}
-  const total=BigInt(update?updatePrice(update.sizeBytes):deploymentPrice(tier,sizeBytes))*SOMPI,founder=total*5n/100n,p2p=total-founder,daa=BigInt(virtualDaaScore);
+  const total=BigInt(update?updatePrice(update.sizeBytes):deploymentPrice(tier,sizeBytes))*SOMPI,founder=total*10n/100n,p2p=total-founder,daa=BigInt(virtualDaaScore);
   if(daa<=0n||!Array.isArray(utxos)||!utxos.length||utxos.length>1000)throw Error('INVALID_UTXO_SET');
   const seen=new Set(),available=[];
   for(const u of utxos){
