@@ -44,7 +44,7 @@ test('a wallet signs one-use node/origin/account-bound admission; replay, cross-
  await assert.rejects(()=>a.request('uploadAuth',{...proof,signature:k.signMessage({message:c.message,privateKey:other})}),/SIGNATURE_INVALID/);
  await assert.rejects(()=>a.request('uploadAuth',proof),/INVALID_UPLOAD_CHALLENGE/);
  const fresh=await f.challenge(a);await a.request('uploadAuth',f.sign(fresh));await assert.rejects(()=>a.request('uploadAuth',f.sign(fresh)),/INVALID_UPLOAD_CHALLENGE/);
- const expired=await f.challenge(b);f.advance(120001);await assert.rejects(()=>b.request('uploadAuth',f.sign(expired)),/INVALID_UPLOAD_CHALLENGE/);
+ const expired=await f.challenge(b);f.advance(300001);await assert.rejects(()=>b.request('uploadAuth',f.sign(expired)),/UPLOAD_CHALLENGE_EXPIRED/);
  assert.equal(f.store.jobs.size,0);
 });
 test('the node caps concurrent connections per IP',async t=>{
