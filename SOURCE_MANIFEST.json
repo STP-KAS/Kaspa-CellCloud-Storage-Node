@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "23065ffbb92414b572f933c03c5e809bde91e6db",
+  "sourceCommit": "cd52da37098c1d249bb35ab1d7dc57e037593535",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -598,8 +598,8 @@
     },
     {
       "path": "windows/smoke.mjs",
-      "bytes": 6329,
-      "sha256": "ab919aa49c3f1ad7573089f729b7258412d5e04aeaecfcb3750fa2953de7ae2e"
+      "bytes": 6426,
+      "sha256": "d2e06578687cc119226e1bb75f7930e1f46f3233a4b4ec0d883989c0d0c3dae5"
     }
   ]
 }
