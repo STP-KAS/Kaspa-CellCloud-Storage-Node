@@ -47,30 +47,89 @@ if (!$Install) {
 $installer = $report.downloaded.file
 if (!(Test-Path -LiteralPath $installer)) { throw "Downloaded installer not found: $installer" }
 
-Log 'stopping CellCloud app, node and proxy'
-Get-Process CellCloudNode -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-Get-CimInstance Win32_Process | Where-Object {
-    ($_.Name -in @('node.exe', 'caddy.exe')) -and
-    ($_.CommandLine -like "*$InstallDir*" -or $_.CommandLine -like '*cellcloud-start*' -or $_.CommandLine -like '*operator.mjs start*')
-} | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-Start-Sleep -Seconds 3
+$knownGood = Join-Path $updateDir ("known-good-" + $CurrentBuild + ".exe")
+if (!(Test-Path -LiteralPath $knownGood)) {
+    try {
+        Log "saving known-good installer for build $CurrentBuild"
+        & $node (Join-Path $InstallDir 'app\scripts\update-download.mjs') --build $CurrentBuild --dir $updateDir | Out-Null
+        if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $knownGood)) { throw 'download failed' }
+    } catch {
+        Log "known-good installer unavailable: $($_.Exception.Message)"
+    }
+}
 
-Log "installing $($report.release)"
-$process = Start-Process -FilePath $installer -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS' -Wait -PassThru
-if ($process.ExitCode -ne 0) {
-    Log "installer failed with exit $($process.ExitCode); starting the previous app"
-    Start-Process -FilePath (Join-Path $InstallDir 'CellCloudNode.exe') | Out-Null
-    throw "Installer failed with exit $($process.ExitCode)."
+function Stop-CellCloud {
+    Get-Process CellCloudNode -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Get-CimInstance Win32_Process | Where-Object {
+        ($_.Name -in @('node.exe', 'caddy.exe')) -and
+        ($_.CommandLine -like "*$InstallDir*" -or $_.CommandLine -like '*cellcloud-start*' -or $_.CommandLine -like '*operator.mjs start*')
+    } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    Start-Sleep -Seconds 3
+}
+
+function Start-CellCloud {
+    Start-Process -FilePath (Join-Path $InstallDir 'CellCloudNode.exe') -ArgumentList '--start' | Out-Null
+}
+
+function Wait-ForNode([int]$timeoutSeconds = 60) {
+    for ($i = 0; $i -lt $timeoutSeconds / 2; $i++) {
+        Start-Sleep -Seconds 2
+        if (Get-NetTCPConnection -State Listen -LocalPort 8080 -ErrorAction SilentlyContinue) { return $true }
+    }
+    return $false
+}
+
+function InstalledBuild {
+    $file = Join-Path $InstallDir 'build.json'
+    if (!(Test-Path -LiteralPath $file)) { return 0 }
+    return [int](Get-Content -LiteralPath $file -Raw | ConvertFrom-Json).build
+}
+
+function Install-Package([string]$file, [string]$label) {
+    Log "installing $label"
+    $process = Start-Process -FilePath $file -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS' -Wait -PassThru
+    if ($process.ExitCode -ne 0) { throw "Installer failed with exit $($process.ExitCode)." }
+}
+
+Log 'stopping CellCloud app, node and proxy'
+Stop-CellCloud
+
+try {
+    Install-Package $installer $report.release
+} catch {
+    Log "install failed: $($_.Exception.Message); starting the previous app"
+    Start-CellCloud | Out-Null
+    throw
 }
 
 Start-Sleep -Seconds 2
 Log 'starting updated app'
-Start-Process -FilePath (Join-Path $InstallDir 'CellCloudNode.exe') -ArgumentList '--start' | Out-Null
-Start-Sleep -Seconds 12
-
-$listening = Get-NetTCPConnection -State Listen -LocalPort 8080 -ErrorAction SilentlyContinue
-if (!$listening) {
-    Log 'warning: node did not start on 8080 after the update; check the app'
-} else {
-    Log 'update complete; node is listening on 8080'
+Start-CellCloud
+$healthy = Wait-ForNode 60
+$runningBuild = InstalledBuild
+if ($healthy -and $runningBuild -eq $report.build) {
+    Log "update complete; build $runningBuild is listening on 8080"
+    exit 0
 }
+
+Log "update health check failed (build=$runningBuild, listening=$healthy)"
+if (Test-Path -LiteralPath $knownGood) {
+    Log "rolling back to build $CurrentBuild"
+    Stop-CellCloud
+    try {
+        Install-Package $knownGood ("rollback build " + $CurrentBuild)
+        Start-Sleep -Seconds 2
+        Start-CellCloud
+        if (Wait-ForNode 60) {
+            Log "rollback complete; build $CurrentBuild is listening on 8080"
+            exit 0
+        }
+    } catch {
+        Log "rollback failed: $($_.Exception.Message)"
+    }
+} else {
+    Log 'no known-good installer available for rollback'
+}
+Log 'manual intervention required'
+throw 'Update did not become healthy.'
+

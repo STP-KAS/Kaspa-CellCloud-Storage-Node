@@ -35,7 +35,7 @@ publicErrors.add('POR_PARTIAL_STORAGE');
 for(const code of ['INVALID_CELL_PLACEMENT','CELL_PLACEMENT_UNAVAILABLE','CELL_PLACEMENT_CHANGED','CELL_ASSIGNED_TO_ANOTHER_NODE','PLACEMENT_RECEIPTS_REQUIRED','INVALID_PLACEMENT_RECEIPT','PLACEMENT_COORDINATOR_REQUIRED','INVALID_PLACEMENT_HEAD','REPLICA_PARTIAL_STORAGE'])publicErrors.add(code);
 publicErrors.add('ROLLBACK_TARGET_NOT_IN_HISTORY');
 publicErrors.add('RECOVERY_VERIFICATION_ONLY');
-for(const code of ['PUBLIC_UPLOADS_DISABLED','PUBLIC_UPLOADS_TESTNET_ONLY','UPLOAD_SIGNATURE_INVALID','INVALID_UPLOAD_CHALLENGE','UPLOAD_CHALLENGE_EXPIRED','UPLOAD_CHALLENGE_WALLET_MISMATCH','UPLOAD_CHALLENGE_CONTEXT_CHANGED','UPLOAD_OWNER_REQUIRED','UPLOAD_SESSION_EXPIRED','UPLOAD_AUTH_RATE_LIMIT','PUBLIC_UPLOAD_SIZE_LIMIT','PUBLIC_UPLOAD_PENDING_LIMIT','PUBLIC_UPLOAD_PENDING_BYTES_LIMIT'])publicErrors.add(code);
+for(const code of ['PUBLIC_UPLOADS_DISABLED','PUBLIC_UPLOADS_TESTNET_ONLY','UPLOAD_SIGNATURE_INVALID','INVALID_UPLOAD_CHALLENGE','UPLOAD_CHALLENGE_EXPIRED','UPLOAD_CHALLENGE_WALLET_MISMATCH','UPLOAD_CHALLENGE_CONTEXT_CHANGED','UPLOAD_OWNER_REQUIRED','UPLOAD_SESSION_EXPIRED','UPLOAD_AUTH_RATE_LIMIT','PUBLIC_UPLOAD_SIZE_LIMIT','PUBLIC_UPLOAD_PENDING_LIMIT','PUBLIC_UPLOAD_PENDING_BYTES_LIMIT','MORE_CONFIRMED_TEST_KAS_REQUIRED','FEE_CAP_EXCEEDED','RPC_INVALID_FEE_RATE','UTXO_RESPONSE_LIMIT','INVALID_UTXO_SET','INVALID_FEE_RATE','HEAD_SEQUENCE_CONFLICT','HEAD_REVIEW_EXPIRED','HEAD_HISTORY_LIMIT','ORIGINAL_PAYMENT_REQUIRED','UPDATE_PAYMENT_REQUIRED','HEAD_CONFIRMED_PAYMENT_REQUIRED','INVALID_HEAD_TIME','INVALID_HEAD_RECORD','INVALID_HEAD_SEQUENCE','ORIGINAL_AUTHOR_REQUIRED'])publicErrors.add(code);
 export async function startPeerServer({store,host='127.0.0.1',port=0,origins=[],viewerOrigins=[],tls,log=()=>{}}){
  const replicas=new ReplicaData(store);let authWindow=0,authCount=0;const ipConnections=new Map(),ipChallenges=new Map();
  const allowed=new Set(origins.map(origin=>{const parsed=new URL(origin);if(parsed.origin!==origin||parsed.username||parsed.password||!['https:','http:'].includes(parsed.protocol)||parsed.protocol==='http:'&&!['localhost','127.0.0.1','[::1]'].includes(parsed.hostname))throw Error('INVALID_ALLOWED_ORIGIN');return origin;}));
@@ -146,7 +146,7 @@ export async function startPeerServer({store,host='127.0.0.1',port=0,origins=[],
      send({id,ok:true,result});
      if(['confirm','headAuthorize'].includes(request.operation))store.replicationWake?.();
      if(['open','authorize','confirm','headAuthorize'].includes(request.operation))log({event:request.operation,networkId:store.network,nodeId:store.nodeId,manifestId:args.id||args.manifestId,state:result?.state});
-    }catch(error){const code=publicErrors.has(error.message)?error.message:'PEER_REQUEST_REJECTED';send({id,ok:false,error:code});log({event:'request-rejected',code});}
+    }catch(error){const code=publicErrors.has(error.message)?error.message:'PEER_REQUEST_REJECTED';send({id,ok:false,error:code});log({event:'request-rejected',code,...(code==='PEER_REQUEST_REJECTED'?{detail:String(error&&error.message||error)}:{})});}
     finally{waiting--;}
    }).catch(()=>ws.close(1011,'PEER_FAILURE'));
    const task=queue;tasks.add(task);task.then(()=>tasks.delete(task));

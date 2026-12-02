@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "eb80ce4f667737ec4d83fbab5029bf9dec233954",
+  "sourceCommit": "c9388cf2b51bf1600d30f6d1b1739bb5d92e7424",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -39,7 +39,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "47e78686282f76c9313994f4b803092e17d76e785b5ce095a836356e9d59c2bd"
+      "sha256": "677aebff46a1e64cc2496445cbde356c9d0a61077a522949866d2069dfd9e457"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -74,7 +74,7 @@
     {
       "path": "docs/POR_MONITOR.md",
       "bytes": 2831,
-      "sha256": "c32c6c7b9fc88e514effe689fd71b75ccf3a7a39a797d2980d0c0f97a0986568"
+      "sha256": "ebbca6af18f57836a2e098bd5931a3afef2686fa7e409cd6ad4b5c18f4e39b7d"
     },
     {
       "path": "docs/POR.md",
@@ -84,7 +84,7 @@
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 23786,
-      "sha256": "c86397e277d96e3f25073eb188422449fa3b7f284212e446b22036477090ae24"
+      "sha256": "261d828cb81521c2135bdfe9059ac00c0fcc2a64e0e85b091b6aa818ddacdcb7"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -114,7 +114,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11642,
-      "sha256": "1af3d7166d2bf53736d9a479662bf383cc1a25bb1c0281e98fa0e43c48682149"
+      "sha256": "79e6cde5142a5ba53efb5a2169f8dde11956f899a289b9686a459c0d1d50983c"
     },
     {
       "path": "docs/UPDATES.md",
@@ -258,13 +258,13 @@
     },
     {
       "path": "peer/server.mjs",
-      "bytes": 15390,
-      "sha256": "8832441af06408b9c06a95d558e9f5484c836f4b658edc14776ab872d52b9ec2"
+      "bytes": 15860,
+      "sha256": "4662f863049a614fdd6b82e3ead1383b1b874254f269c5e97cecb8702d2c915b"
     },
     {
       "path": "peer/store.mjs",
-      "bytes": 24495,
-      "sha256": "483ce1187635aaee64a6c482a89931d797885b77fe92d424328cc23de0702c18"
+      "bytes": 24546,
+      "sha256": "1cb0f0e1eaaeadf88e189a11225905c2fa060a3d584fa82e76ea7a207f2c5d0c"
     },
     {
       "path": "pnpm-lock.yaml",
@@ -369,12 +369,12 @@
     {
       "path": "README.md",
       "bytes": 8356,
-      "sha256": "a0bab21f6b2763b0f3012d23c7b9343b91d477fb9f3d9643c717dbffd0f631f3"
+      "sha256": "0edf87f435d9b30fab8c34a75d79514980062fcb32b06a8a6dfe38e886f621b2"
     },
     {
       "path": "scripts/auto-update.ps1",
-      "bytes": 3326,
-      "sha256": "70531ec263b64a89192dde8959fd4438317da75d9e320f8b8912d06f4456907f"
+      "bytes": 5095,
+      "sha256": "64aa2d1864aed36f682ae3be9a3f502a29e1abf17e740909d1d228a39ce41f04"
     },
     {
       "path": "scripts/mail-directory.mjs",
@@ -420,6 +420,11 @@
       "path": "scripts/update-check.mjs",
       "bytes": 2996,
       "sha256": "51d197cd8f159f7bcf658ec94e839a60a2168454795d3a7d49c8d3be8826332a"
+    },
+    {
+      "path": "scripts/update-download.mjs",
+      "bytes": 1694,
+      "sha256": "d1fd9c0a4307e341954c18e54fb5d158cd21e722744520f18b9bae5429ec24f4"
     },
     {
       "path": "scripts/update-mail-directory.mjs",
@@ -609,7 +614,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "4e30e54ec78bdd3a91100cfd8daa70798f4c8edb579ad67151370d3bb902dd3d"
+      "sha256": "b43d07f5e32a4b2b6b4d0ac68948ec68424116bc575d62f1582716205f06f6c5"
     },
     {
       "path": "windows/mail.mjs",
