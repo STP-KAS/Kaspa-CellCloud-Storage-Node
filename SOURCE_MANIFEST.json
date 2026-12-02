@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "585aa1ad90293e128841106e74908faa039c51f6",
+  "sourceCommit": "2fb725971ad8e7d77f1190c5bf7c714613167795",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -102,9 +102,14 @@
       "sha256": "69590037e565d991107ae834d3aa52b9eedaac0d23e260aed1d13ef71e6ec9ff"
     },
     {
+      "path": "docs/ROUND_CYCLE.md",
+      "bytes": 2076,
+      "sha256": "3a8a40a854c878b4f872163eb494c7ecffea95f1d9abaffabb88d61b7fac08a7"
+    },
+    {
       "path": "docs/ROUND.md",
-      "bytes": 2667,
-      "sha256": "dcfeb7904caee7e25cf7b1e6aefba21ed830d6974649b4371a11fb48c002381b"
+      "bytes": 2728,
+      "sha256": "ba7245b69eb598f4b4309dd2742d20035f4a0e3b2bc6ff23ddb94feadfab18a5"
     },
     {
       "path": "docs/START_HERE.pt.md",
@@ -158,8 +163,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 1590,
-      "sha256": "3f536d265a2ea0d0ac18c90c0921e3e24e474f25c1b40bb3b3f1a2f5a486b58b"
+      "bytes": 1641,
+      "sha256": "22d451dc3ba95818db091f9ed1f78111d0cc28ca6d1d5b020fa740a3f5b247cc"
     },
     {
       "path": "payouts/README.md",
@@ -380,6 +385,11 @@
       "path": "scripts/provenance.mjs",
       "bytes": 4454,
       "sha256": "648d1dd6dd9b5ea0d584021b2fbc59b93734b0defbaa6fdcc5906ab1363bf7c0"
+    },
+    {
+      "path": "scripts/round-cycle.mjs",
+      "bytes": 4142,
+      "sha256": "83fbf98d5dad6d957c3c1ce4bb7a67a978567c43a677c0487f741bcc7c59ad71"
     },
     {
       "path": "scripts/source-bundle.mjs",
