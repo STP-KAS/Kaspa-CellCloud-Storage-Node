@@ -25,14 +25,14 @@ if ($CurrentBuild -le 0) {
         $CurrentBuild = [int](Get-Content -LiteralPath $buildFile -Raw | ConvertFrom-Json).build
     }
 }
-if ($CurrentBuild -le 0) throw 'Could not determine the installed build.'
+if ($CurrentBuild -le 0) { throw 'Could not determine the installed build.' }
 
 Log "checking updates for build $CurrentBuild"
 $raw = & $node $checker --manifest $ManifestUrl --current-build $CurrentBuild --download --dir $updateDir 2>&1
 $code = $LASTEXITCODE
 $text = ($raw | Out-String).Trim()
 Log $text
-if ($code -ne 0) throw 'Update check failed.'
+if ($code -ne 0) { throw 'Update check failed.' }
 $report = $text | ConvertFrom-Json
 if ($report.update -ne $true) {
     Log 'already up to date'
