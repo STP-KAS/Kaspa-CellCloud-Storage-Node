@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "1b512bdf7ae4fe0e5bcdb8efe70905cb08ac9eec",
+  "sourceCommit": "4d05c04855fdf6f1a0de985588c2c4378a651467",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -47,6 +47,11 @@
       "sha256": "2a2e920930bd992a4d42c27596c1712dc69209fcb15380b8b59b9acaecebd710"
     },
     {
+      "path": "docs/ECONOMICS.md",
+      "bytes": 3853,
+      "sha256": "ae0903d7aa7daacc29fe8a45381ac74edc2244832afc91a8e6bdfcfe648f5173"
+    },
+    {
       "path": "docs/MAINNET_READINESS.md",
       "bytes": 2070,
       "sha256": "f240b71e4d114429f1b6c243235eb5a10157063e2a115453d9acab7b5f0a5018"
@@ -58,8 +63,8 @@
     },
     {
       "path": "docs/OPERATOR_NODE.md",
-      "bytes": 11479,
-      "sha256": "b0ec528644b947ff752808c55b13491f080a826a113b0aa6c6422270fd17d4cc"
+      "bytes": 11506,
+      "sha256": "40a774670b6124d60357d34f013070836e697b2baedc5c730d393c9ee5742c5e"
     },
     {
       "path": "docs/POR_MONITOR.md",
@@ -88,8 +93,8 @@
     },
     {
       "path": "docs/REWARDS.md",
-      "bytes": 2856,
-      "sha256": "7461b890e5e7f710dae6874ba1cc0799112a02f1d3684fea4fe6b1c3a105816d"
+      "bytes": 2933,
+      "sha256": "69590037e565d991107ae834d3aa52b9eedaac0d23e260aed1d13ef71e6ec9ff"
     },
     {
       "path": "docs/ROUND.md",
@@ -288,8 +293,8 @@
     },
     {
       "path": "protocol/payment-engine.js",
-      "bytes": 7692,
-      "sha256": "d3937b007fa8c78d54722945a7d1eb7095ed41680f565b4c948b7aa82c494e8e"
+      "bytes": 7693,
+      "sha256": "202f834d8ece18223e6bc1f1a620e2e83ad6eaedc074b4ad1ddcc3695e9043fd"
     },
     {
       "path": "protocol/payout-address.js",
@@ -428,8 +433,8 @@
     },
     {
       "path": "src/wallet-verifier.js",
-      "bytes": 6183,
-      "sha256": "76f17a1e365a085341fca3af873c679102219c8d6cacbf92295551113420a670"
+      "bytes": 6184,
+      "sha256": "532431ce6928239e5adb2949e77ebad7b7c715f536cf98f13c4ee1075c224d64"
     },
     {
       "path": "src/wallets.js",
