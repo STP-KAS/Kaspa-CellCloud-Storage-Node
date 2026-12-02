@@ -55,6 +55,17 @@ node peer/rewards.mjs --ledger por-ledger.jsonl --policy rewards-policy.json
 
 The planner verifies every receipt again. The ledger is evidence, not a payment.
 
+## Troubleshooting
+
+| Ledger error | Meaning |
+| --- | --- |
+| `UPLOAD_AUTHORIZATION_REQUIRED` at stage `por` | The node is running an older build where PoR is still behind upload auth. Update it to `windows-testnet.24` or the current repository. |
+| `UNKNOWN_PEER_OPERATION` | The node predates the PoR operation. Update it. |
+| `PEER_IDENTITY_CHANGED` | The pinned `nodeId` does not match the node. Check the endpoint and identity. |
+| `POR_RATE_LIMIT` | More than eight PoR requests on one connection. Wait and retry. |
+
+The ledger includes the failing `stage` (`connect`, `manifest` or `por`).
+
 ## Limits
 
 - The monitor needs an allowed origin on the target node.

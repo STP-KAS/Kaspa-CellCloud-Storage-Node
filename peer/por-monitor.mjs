@@ -46,16 +46,19 @@ export async function monitorOnce({config, now = Date.now, clientFactory = defau
   for (const target of settings.targets) {
     for (const manifestId of target.manifestIds) {
       const at = now(), line = {at, network: settings.network, nodeId: target.nodeId, url: target.url, manifestId, ok: false};
+      let stage = 'connect';
       const client = clientFactory({
         url: target.url, pin: target.nodeId, network: settings.network,
         secureContext: target.url.startsWith('wss:'), timeoutMs: settings.timeoutMs, origin: settings.origin,
       });
       try {
         await client.connect();
+        stage = 'manifest';
         const publication = await client.request('manifest', {manifestId});
         if (publication?.state !== 'CONFIRMED' || !isDigest(publication.transactionId)) throw Error('PUBLICATION_NOT_CONFIRMED');
         const metadata = validateManifest(publication.manifest, manifestId);
         const nonce = randomBytes(32).toString('hex');
+        stage = 'por';
         const result = await client.request('por', {manifestId, nonce});
         if (!result || !Array.isArray(result.cells) || !result.receipt) throw Error('INVALID_POR_RESPONSE');
         const bytes = new Map();
@@ -72,6 +75,7 @@ export async function monitorOnce({config, now = Date.now, clientFactory = defau
           checkedAt: body.checkedAt, cells: body.cells, samples: body.samples.length, receipt: result.receipt,
         });
       } catch (error) {
+        line.stage = stage;
         line.error = error.message;
       } finally {
         client.close();
