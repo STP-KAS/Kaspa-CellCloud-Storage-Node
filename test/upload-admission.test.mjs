@@ -39,12 +39,13 @@ test('public upload admission is opt-in, Testnet-only and strictly bounded in op
 test('a wallet signs one-use node/origin/account-bound admission; replay, cross-session/origin, wrong key and expired challenges fail',async t=>{
  const f=await fixture(t),a=await f.connect(),b=await f.connect(),c=await f.challenge(a),proof=f.sign(c);
  assert.equal(a.hello.publicUploads.enabled,true);assert.equal(verifyUploadChallenge(c,{nodeId:f.store.nodeId,origin,...owner(key)}).address,owner(key).address);
+ const skew={nodeId:f.store.nodeId,origin,...owner(key)};assert.equal(verifyUploadChallenge(c,skew,{now:c.body.issuedAt-30000}).address,owner(key).address);assert.throws(()=>verifyUploadChallenge(c,skew,{now:c.body.issuedAt-61000}),/INVALID_UPLOAD_CHALLENGE/);
  await assert.rejects(()=>b.request('uploadAuth',proof),/INVALID_UPLOAD_CHALLENGE/);
  const cross=await f.connect('https://other.example');await f.challenge(cross);await assert.rejects(()=>cross.request('uploadAuth',proof),/INVALID_UPLOAD_CHALLENGE/);
  await assert.rejects(()=>a.request('uploadAuth',{...proof,signature:k.signMessage({message:c.message,privateKey:other})}),/SIGNATURE_INVALID/);
  await assert.rejects(()=>a.request('uploadAuth',proof),/INVALID_UPLOAD_CHALLENGE/);
  const fresh=await f.challenge(a);await a.request('uploadAuth',f.sign(fresh));await assert.rejects(()=>a.request('uploadAuth',f.sign(fresh)),/INVALID_UPLOAD_CHALLENGE/);
- const expired=await f.challenge(b);f.advance(120001);await assert.rejects(()=>b.request('uploadAuth',f.sign(expired)),/INVALID_UPLOAD_CHALLENGE/);
+ const expired=await f.challenge(b);f.advance(300001);await assert.rejects(()=>b.request('uploadAuth',f.sign(expired)),/UPLOAD_CHALLENGE_EXPIRED/);
  assert.equal(f.store.jobs.size,0);
 });
 test('the node caps concurrent connections per IP',async t=>{
