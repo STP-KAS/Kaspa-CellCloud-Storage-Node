@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "18ac6bda2da35f2be4a121bba0cbd8e7d3ffc52d",
+  "sourceCommit": "f4e5d4d7474064230d9d803405e42490bcb15f56",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -63,8 +63,13 @@
     },
     {
       "path": "docs/OPERATOR_NODE.md",
-      "bytes": 11506,
-      "sha256": "40a774670b6124d60357d34f013070836e697b2baedc5c730d393c9ee5742c5e"
+      "bytes": 11538,
+      "sha256": "68d33fea013bf6658a01a53629ebe6e56be59d52cb54faa7dd604070c8427975"
+    },
+    {
+      "path": "docs/PAYOUTS.md",
+      "bytes": 2269,
+      "sha256": "4821c03843ec7b28c6e4000fca879e651932914512801d85b0d31190d5196e76"
     },
     {
       "path": "docs/POR_MONITOR.md",
@@ -98,8 +103,8 @@
     },
     {
       "path": "docs/ROUND.md",
-      "bytes": 2488,
-      "sha256": "03b38f381e1456262f1d1a32806aedcd2fd47208c1c4646d186046eae582f2ab"
+      "bytes": 2667,
+      "sha256": "dcfeb7904caee7e25cf7b1e6aefba21ed830d6974649b4371a11fb48c002381b"
     },
     {
       "path": "docs/START_HERE.pt.md",
@@ -155,6 +160,11 @@
       "path": "package.json",
       "bytes": 1590,
       "sha256": "3f536d265a2ea0d0ac18c90c0921e3e24e474f25c1b40bb3b3f1a2f5a486b58b"
+    },
+    {
+      "path": "payouts/README.md",
+      "bytes": 554,
+      "sha256": "9ccde09702209530d810dc24f6c19ac30f8096d3ec272dfd233c8c626d28ecef"
     },
     {
       "path": "peer/audit.mjs",
