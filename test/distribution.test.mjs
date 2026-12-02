@@ -120,9 +120,8 @@ test('reserves are read from the default testnet indexer',async()=>{
 
 test('an operator signs a payout address from its identity file',async()=>{
  const directory=await fs.mkdtemp(path.join(os.tmpdir(),'cellcloud-payout-'));
- await fs.mkdir(path.join(directory,'testnet-10'),{recursive:true});
  const secret=hexToBytes('91'.repeat(32));
- await fs.writeFile(path.join(directory,'testnet-10','identity.private.json'),JSON.stringify({version:1,secret:bytesToHex(secret)}));
+ await fs.writeFile(path.join(directory,'identity.private.json'),JSON.stringify({version:1,secret:bytesToHex(secret)}));
  const attestation=await attestPayoutAddress({config:{data:directory,network:'testnet-10'},address:addresses[0]});
  const body=verifyPayoutAddress(attestation,{networkId:'testnet-10',nodeId:hash(hexToBytes(bytesToHex(ed25519.getPublicKey(secret)))),address:addresses[0]});
  assert.equal(body.address,addresses[0]);

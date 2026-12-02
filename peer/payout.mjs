@@ -10,7 +10,7 @@ import {readOperatorConfig} from './operator-config.mjs';
 export async function attestPayoutAddress({config, address, days = 90, now = Date.now()}) {
   if (!validPayoutAddress(address, config.network)) throw Error('INVALID_PAYOUT_ADDRESS');
   if (!Number.isSafeInteger(days) || days < 1 || days > 365) throw Error('INVALID_ATTESTATION_DAYS');
-  const identityPath = path.join(config.data, config.network, 'identity.private.json');
+  const identityPath = path.join(config.data, 'identity.private.json');
   let identity;
   try { identity = JSON.parse(await fs.readFile(identityPath, 'utf8')); }
   catch (error) { throw Error(error.code === 'ENOENT' ? 'NODE_IDENTITY_NOT_FOUND' : 'NODE_IDENTITY_UNREADABLE'); }
